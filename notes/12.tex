@@ -1,0 +1,317 @@
+\section{Tests on the full set of input laws}
+We derive necessary conditions for optimality over all stationary input laws, including changes of active signs and scale.
+
+A matching strip is the connected lift of a finite cell over $\mathbb Z$ with finite edge range and positive ordinary activities. One edge orbit has activities from $\{u,v\}$ in each cell, where $u=aqs$, $v=as$, $0<q<1$, $a>0$, $0\le s\le 1$. Two aligned input words may have any jointly stationary law. The score is the per-cell sum of absolute partner-probability differences (each unordered pair counted once after combining parallel alternatives) plus half the sum of absolute vertex-vacancy differences. Denote its maximum by $H(q,s)$, set $H(q)=\max_s H(q,s)$, write $J$ for complementary alternation, and write $A$ for the total score excess of alternation with one repeated bit in both words.
+
+For locality, record across each cut the future vertices reserved by earlier matching edges, summing new edges at their earlier endpoint cell. On compact nonnegative weight boxes, a sufficiently long fixed block transfer $T$ obeys $w_j\le T_{ij}\le Cw_j$ ($w_\emptyset=1$), where $w_j$ sums compatible terminal crossing sets yielding $j$ (using only those edges gives the lower bound; other choices have bounded summed weight). For future likelihoods $h$ with positive normalizer,
+\[
+ \frac{T_{ij}h_j}{\sum_k T_{ik}h_k}\ge\frac{w_j h_j}{C\sum_k w_k h_k}.
+\]
+Iteration and reversal yield exponential forgetting. Normalized rows of a long block have exponentially small diameter and bounded pre-normalization row-sum ratios, so the normalized row map has small derivative on the simplex; choosing a strictly contracting block, the finitely many maps contract a small complex neighborhood of the simplex into itself under small parameter perturbations. Local gluing has denominator bounded below by empty choices. By Cauchy's formula, signed probabilities are analytic with exponential variation (including any fixed number of derivatives), yielding summable isolated tails, continuous stationary scores, and existence of maximizers by compactness. Real bounds extend to intermediate levels by compactness of the block family.
+
+\subsection{Optimizing the alphabet}
+
+\begin{theorem}[Strict nesting]\label{ap:nest}
+Allowing all input levels in $[u,v]$ leaves both $H(q,s)$ and $H(q)$ unchanged. On compact subsets of positive weights and of $0<q<1$, there exist $c>0$ and an integer $B\ge 1$ such that
+\[
+ H(q_1)-H(q_2)\ge c(q_2-q_1)^B,\qquad q_1<q_2,
+\]
+and the same holds at any fixed scale in a compact positive interval. For either optimization, almost surely every block of $B$ sites of any maximizing intermediate-level pair contains a site with opposed fixed endpoints.
+\end{theorem}
+\begin{proof}
+At $s=0$ all levels agree. For $s>0$, set $t=(d-u)/(v-u)$. In each treatment, sample the matching first, then round independently given that matching using the joint weights
+\[
+ \begin{array}{c|cc|c}
+ &v&u&\text{sum}\\\hline
+ \text{absent}&t&1-t&1\\
+ \text{present}&tv&(1-t)u&d
+ \end{array}
+\]
+(high probabilities $t$ and $tv/d$). Reading columns gives the conditional endpoint matching law; reading rows recovers the original marginals. Passing to the lift via finite-block convergence and uniform window approximation preserves stationarity, and convexity of $|\cdot|$ proves equality of maxima.
+
+Constant high versus constant low has uniformly positive score on the compact sets at scales bounded away from $0$: on a ring, the combined partner density's response to its common log activity is the variance of that count divided by length. Taking a positive density of disjoint copies and conditioning on all other edges, each available copy has uniformly positive Bernoulli variance, and clearing incident edges bounds availability below by bounded multiplicity and weight ratios. Integrating and passing to the limit proves positivity, which in scale optimization forces a uniform positive lower bound on optimizing scales since the score vanishes uniformly as $s\to 0$.
+
+An agreeing binary block has $O(1)$ total score by summing boundary tails, so replacing it by constant high against constant low gains $\ge g>0$ in total for large $B$ (including bounded exterior cost). Partitioning by a uniformly random origin and editing all agreeing blocks (rigorously, telescoping finitely many consecutive block edits, adding exterior edits at bounded boundary cost, and dividing by length) shows the loss relative to $H(q,s)$ is at least
+\[
+ (g/B)\Pr\{\text{agreement throughout the first }B\text{ sites}\}.
+\]
+Any intermediate-level block lacking opposed fixed endpoints rounds to an agreeing block with positive probability conditional on either matching pair, proving the support claim.
+
+Rounding a binary optimizer at $q_2$ to the $q_1$-alphabet at the same scale keeps highs high; at a differing site the other high probability is $\ge (q_2-q_1)/(1-q_1)$, while at two equal lows both round high with probability $\ge 1/4$ if $t\ge 1/2$ and both round low with probability $\ge q_1^2/4$ otherwise. Multiplying these conditional bounds and applying the block loss and convexity gives the power bound in both settings.
+\end{proof}
+
+\begin{proposition}[Single replacements]\label{ap:single}
+At a fixed-scale global alternating win, let $j(u,v)$ be any active signed alternating score with signs repeated by translation and treatment exchange. For individual driven edge probabilities $p_H,p_L$, the signed losses of one high-to-low or low-to-high replacement are
+\[
+ \frac{(v-u)j_v}{1+(u/v-1)p_H}\ge 0,\qquad
+ \frac{-(v-u)j_u}{1+(v/u-1)p_L}\ge 0.
+\]
+At an interior optimum, either both are positive or both vanish. In the latter case, the original signs stay active after one replacement in each treatment, even at different sites; without parallel edges, a positive high-minus-low drive contrast then requires
+\[
+ \frac{p_H/(1-p_H)}{p_L/(1-p_L)}\ge (v/u)^2.
+\]
+\end{proposition}
+\begin{proof}
+Sorting matchings by occupation of one driven edge, the change in any observable's mean is its covariance with that occupation indicator times $(u/v-1)/(1+(u/v-1)p_H)$. By exponential variation and translation-exchange symmetry, the signed sum of covariances is $vj_v$; interchanging $u,v$ gives the second formula. A negative loss could be repeated at large separation to beat the global optimum. At an interior optimum $vj_v+uj_u=0$, so both vanish or both are positive. At zero loss, strict gain from taking absolute values is likewise impossible, and signed contributions from different treatments add, so signs persist. Simultaneous reversal at one site multiplies the two odds by $u/v$ and $v/u$, yielding the odds-ratio bound. A background tie persists if both sign choices have zero loss; a single active sign with zero loss gives only the corresponding weak inequality.
+\end{proof}
+
+\begin{theorem}[Odd distances with private terminals]\label{ap:odd}
+Let the ordinary backbone have one root per cell and bonds of a finite set of odd positive lengths with gcd $1$. Connect each root by the drive (allowing an ordinary parallel alternative) to a private finite network. At positive scale, every stationary complementary law has score $\ge J+c\Pr\{\text{repeat at the origin}\}$ for some $c>0$, and $A>0$.
+\end{theorem}
+\begin{proof}
+With terminal partition sums $Z,Z'$ (before/after deleting its port) and parallel weight $c_0$, integrating out the terminal gives root monomer weight $m=1+(d+c_0)Z'/Z$ at drive activity $d$. If $F$ is root availability to the terminal, the combined partner probability is $(1-1/m)F$ and root vacancy is $F/m$.
+
+On any bipartite graph, the covariance of distinct monomer indicators is $\ge 0$ on opposite colors and $\le 0$ on like colors: twice the covariance is the mean product of differences in two independent matchings; swapping matchings on distinct alternating paths cancels them, leaving same-path pairs with sign $+$ (odd length) or $-$ (even length). Clearing incident edges along a fixed simple connecting path gives a uniform strict bound at fixed positive levels; integrating in log monomer weight and passing from intervals to the lift preserves it.
+
+In alternation, dividing out monomer weights makes the odd-distance backbone homogeneous with common availability $F$. Orienting each site by its high treatment, write $F^H=F+\alpha$, $F^L=F-\beta$; then $\alpha,\beta\ge 0$ (relative to alternation, we only lower same-color and raise opposite-color weights in the first comparison, and reverse in the second), with a uniform strict path bound at a repeat by connectivity. Setting $h=1/m_H<l=1/m_L<1$, the high-minus-low partner contrast is $(l-h)F+(1-h)\alpha+(1-l)\beta$. By conditioning on partner use, all private marks plus the partner contribute $K\ge 1$ times this contrast; root vacancy loses at most $(h\alpha+l\beta)/2$, while half the incident backbone scores contribute $\ge(\alpha+\beta)/2$ by conservation (versus $0$ in alternation). The excess is at least $(K+1/2)((1-h)\alpha+(1-l)\beta)$. Splitting edge scores at endpoints and averaging (or summing at an isolated repeat) preserves totals by stationarity or absolute convergence.
+\end{proof}
+
+\subsection{Moving levels and analytic identities}
+
+\begin{lemma}[Projection with infinitely many signs]\label{ap:project}
+Let $\Gamma$ be a compact family of sequences in a finite alphabet with polynomially many length-$n$ prefixes. On open boxes in $(x,y)\in\mathbb R^b\times\mathbb R^k$, let $f_{\gamma,j}$ be analytic for each $\gamma\in\Gamma$ and countably many $j$. On compact subboxes, assume each fixed derivative is bounded uniformly in $\gamma$ and differs by $O(\theta^n)$ for tables agreeing to depth $n$, where $\theta<1$ may depend on the derivative and $j$. Outside a null set of $x$, every common zero for every table lies on a local analytic graph $y=Y(x)$ solving the same equations identically for that table.
+\end{lemma}
+\begin{proof}
+For $k=0$, at a common zero with a nonzero germ $f$, pick a shortest multi-index $\beta+e_i$ with $\partial^{\beta+e_i}f\ne 0$ there, so $\partial^\beta f=0$ and $\partial_i(\partial^\beta f)\ne 0$. By continuity and second countability, cover such regular zeros by countably many box-cylinder neighborhoods where the $i$th slope is bounded away from $0$ and signs oppose at interval endpoints. On a bounded neighborhood, zero graphs for a depth-$n$ prefix differ vertically by $O(\theta^n)$, so their union lies in an $O(\theta^n)$-tube around one graph; summing over polynomially many prefixes gives outer volume $0$. Discard this countable union of null sets; vanishing germs extend across the connected box by analytic continuation.
+
+For $k>0$, first handle zeros where some germ is nonzero in $y$ alone at fixed $x$: select a derivative and neighborhood in $y$, solve one coordinate by the implicit function theorem, and substitute into all equations. The slope bound yields the exponential prefix estimate for the eliminated coordinate, and implicit differentiation/chain rule propagate all derivative bounds to smaller boxes; induct on $k$ and compose graphs. If all germs in $y$ vanish, apply $k=0$ to evaluations on a countable dense subset of each auxiliary box (continuing analytically in $y$ first); continuity gives a locally constant graph. Countably many boxes cover all cases.
+\end{proof}
+
+\begin{theorem}[Analytic equations through stationary walls]\label{ap:frozen}
+Outside a null set of physical log weights, every interior alternating maximum with $A=A_s=0$ lies on a local analytic graph of $(q,s)$ over those weights satisfying the same frozen signed equations $J_s=A=A_s=0$. All contrasts tied at that point (alternating or isolated) remain identically zero on the graph together with their partial scale derivatives. The untied inequalities selecting the signed rows are asserted only at the given point.
+\end{theorem}
+\begin{proof}
+Record the ternary signs of alternating contrasts and oriented isolated contrasts to distance $n$. Each probability is a ratio of transfer contractions with positive denominator; treating periodic boundary vectors at both parities, activities, and levels as independent variables in fixed dimension $k$ and cross-multiplying determines the table by $O(n+1)$ polynomials of degree $O(n+1)$.
+
+To count realized ternary patterns, pick a representative of each and shift each polynomial $p$ to $p\pm\epsilon$ (small $\epsilon>0$) to separate patterns by strict signs. Let $P$ be their product, $D=\deg P=O((n+1)^2)$, and $m=D+1$. For small $\eta>0$, $P^2-\eta\sum_{i=1}^k x_i^{2m}$ is positive at representatives, $\le 0$ on $\{P=0\}$, and tends to $-\infty$, so maximizing on each represented sign region's closure yields distinct critical points. Their gradient equations reduce each $x_i^{2m-1}$ to lower total degree, bounding the rank of polynomial evaluations at the critical points by $(2m-1)^k$; since interpolation on any finite set has full rank (via products of separating affine functions), the prefix count is polynomial in $n$.
+
+Write each oriented isolated contrast as $t_\ell+e_{i\ell}$ ($t_\ell$ alternating background), with frozen signs $\gamma_{i\ell},\sigma_\ell$ ($+$ at zeros) and weights $\omega_\ell\in\{1,1/2\}$, and define
+\[
+ A_\gamma=\sum_{i,\ell}\omega_\ell\gamma_{i\ell}e_{i\ell}
+ +\sum_{\ell\text{ untied}}\sum_i\omega_\ell(\gamma_{i\ell}-\sigma_\ell)t_\ell.
+\]
+Grouping by tied labels on countably many boxes where untied backgrounds stay bounded away from $0$, the second sum has finite support; take the table closure in each box. Locality gives normal convergence and Lemma~\ref{ap:project}'s derivative bounds for the first sum. At a tied background, $t_{\ell,s}=0$ by stationarity of active signed alternating rows. For scale step $h$, replacing $|t_\ell+e_{i\ell}|-|t_\ell|$ by $|e_{i\ell}|$ costs $O(h^2(1+|\log|h||))$ (summing the minimum of the quadratic background bound and geometric error). By dominated convergence on rays, the jump in $A_s$ equals twice the weighted sum of $|(t_\ell+e_{i\ell})_s|$ at isolated ties; existence of $A_s$ forces every such derivative to vanish. Adding tie equations and their partial derivative equations (activated by finite prefixes) and applying Lemma~\ref{ap:project} with $y=(q,s)$ yields the graph without choosing a common infinite table across witnesses.
+\end{proof}
+
+\begin{proposition}[A countable exception for the ceiling]\label{ap:cap}
+Fix all ordinary activities. At a candidate threshold $Q$, require an interior alternating optimum with $A=0$ and a choice of maximizing scales near $Q$ through it along which $A$ has a finite nonzero two-sided derivative. Except at countably many prefactors $a$, no such optimum ties the ceiling, the possible $Q$ outside exceptions form a countable list independent of $a$, and near each such witness the maximizing effective levels are unchanged by small variations of $a$.
+\end{proposition}
+\begin{proof}
+In high level $y=as$, write $J=\max_i f_i(q,y)$ with finitely many analytic signed rows independent of $a$. On even rings, the alternating difference is the derivative of pressure in staggered combined log activity—zero at equal levels by translation and strictly increasing by the conditional variance argument of Theorem~\ref{ap:nest} with alternating signs—so $J>0$ at small levels and each active row is nonconstant in $y$ (all vanish at $0$). Thus each compact feasible interval has finitely many maximizers, and at fixed $q$ the positive stationary values over $y>0$ are countable by zero isolation, so only countably many caps $a$ can tie an interior optimum there.
+
+Through any interior active stationary point, take the analytic zero graph of the derivative one order below the first nonzero $\partial_y^m$ ($m\ge 2$); cover each order by countably many charts. Outside isolated $q$, lower derivative equations hold identically, so outside a countable list of $q$ the stationary root factors as $(y-g(q))^r\cdot\text{unit}$ with no other nearby stationary root of that row. Applying the same multiplicity argument to ceiling ties $f_l(q,y)-f_i(q,g(q))=0$ and excluding isolated lower-equation failures, graph intersections, critical points of nonconstant graphs, and countably many constant graphs, all active ceiling equations at a remaining tie share one local graph $b(q)$ with $b'(Q)\ne 0$. On the side $b(q)>a$, each active difference is strictly negative immediately left of $b(q)$ while the interior graph stays feasible, so no maximizer approaches the ceiling (without a tie, this holds on both sides by compactness).
+
+Hence on at least one side, all optimizing levels near $Q$ lie on a finite list of interior graphs $g_i(q)$ through limiting optimizers. Put $a_i(q)=A(q,g_i(q))$ (continuous by locality), and group candidate points by side and by $\{i:a_i(Q)=0\}$. A selection tending linearly to $0$ with nonzero slope must eventually use only that subset and take nonzero values, isolating each point on that side from its group. Disjoint one-sided intervals make each group countable; summing over countably many finite lists plus prior exclusions gives the countable $a$-independent list of $Q$, and at each $Q$ the fixed-$q$ argument excludes countably many $a$. A strict ceiling gap yields a common smaller compact level interval for nearby alternating optimizations.
+\end{proof}
+
+\subsection{Transfers and pressure}
+
+\begin{theorem}[A smallest set of reservation slots]\label{ap:cut}
+Include both orientations of every quotient edge with integer displacements, plus formal idle loops of displacement $0$. Let $W$ be the maximum total displacement of a permutation of vertex types realized by these arcs. For any choice of vertex representatives, count a type's slots by its greatest incoming displacement. The minimum total slot count is $W$. At any minimizer, the transfer on all $2^W$ subsets has nonzero determinant as a polynomial (also in characteristic $2$). If both drive endpoints lie in incoming slots when processed, this determinant is independent of drive activity. If every depth is positive, the determinant depends only on edges reaching their target's greatest incoming depth.
+\end{theorem}
+\begin{proof}
+Let $\pi$ maximize $\sum_a w_a$ over realized permutations. Reindexing sends $\delta_{ab}\mapsto\delta_{ab}+h_b-h_a$, leaving $\sum_a w_a$ invariant since $\sum_a(h_{\pi(a)}-h_a)=0$, which gives the lower bound $W$. Solve $u_b-u_{\pi(a)}\ge\delta-w_a$ via longest paths from an auxiliary source joined with length $0$ to all vertices (a positive simple cycle would strictly improve $\pi$ by reassignment). Setting $h_a=w_a-u_{\pi(a)}$ makes incoming maxima $h_b+u_b$, attained on selected arcs and summing to $W$; at any minimizer, equality of sums forces all selected arcs to attain the maximum.
+
+Depth-$d_b$ incoming slots hold cells $i,\dots,i+d_b-1$ before step $i$. Retain only selected permutation cycles of positive total displacement (zeroing all other weights); no edge appears in both directions (else a zero cycle). Within each step, disjoint paths start at current positive-depth vertices, traverse zero-depth types, and exit through a positive arc, carrying each input bit to one last slot via products of $\bigl(\begin{smallmatrix}1&w\\1&0\end{smallmatrix}\bigr)$, while other slots shift. Up to permutations, the specialized transfer is a tensor product of these invertible factors and identities, proving the polynomial determinant claim.
+
+For an input slot $p$, let $E_p$ reserve $p$ on row vectors (killing states already reserving $p$). When both endpoint slots $p,t$ exist, partitioning on drive use gives $T_d=(I+dE_pE_t)T_0$ with unipotent factor. If all depths are positive, ordering by common future reservations (nondecreasing) puts available current subsets $S$ as rows and new last-slot subsets $J$ as columns on diagonal blocks; nonzero entries need $|J|\le |S|$, and $|J|=|S|$ forces all available vertices to match outward to those last slots, using only maximum-depth edges.
+\end{proof}
+
+\begin{theorem}[A reciprocal scalar response]\label{ap:pressure}
+Assign every drive the same activity $\lambda>0$. Let $P$ be log partition per cell, $p=\partial_{\log\lambda}P$ the individual drive density, and $p_\infty$ its saturation. The identity
+\[
+ p(\lambda)+p(c^2/\lambda)=p_\infty\qquad(\lambda>0)
+\]
+for some $c>0$ holds on an open set of ordinary weights iff drives are pairwise disjoint and deleting them leaves only finite components, in which case it holds at all weights. For overlapping drives it never holds; for disjoint drives with an infinite ordinary component, its parameter set is null and nowhere dense.
+\end{theorem}
+\begin{proof}
+For disjoint drives, let $B$ be the ordinary graph, $D_i$ the endpoint pair of drive $i$, and $B_\infty=B\setminus\bigcup_i D_i$, with ordinary pressures $P_0,P_\infty$. Let $C_0$ be the partition ratio of deleting $D_0$ from $B$ and $C_\infty$ that of restoring $D_0$ to $B_\infty$ (local limits). Then
+\[
+ \begin{aligned}
+ P(\lambda)&=P_0+C_0\lambda+O(\lambda^2)&&(\lambda\to 0),\\
+ P(\lambda)&=\log\lambda+P_\infty+C_\infty/\lambda+O(\lambda^{-2})&&(\lambda\to\infty).
+ \end{aligned}
+\]
+For the $\lambda\to\infty$ expansion, place both ends in one cell and divide by $\lambda$: the conditional drive factor is $1+\lambda^{-1}$ (both ends free) or $\lambda^{-1}$ (otherwise). At $\lambda^{-1}=0$, recurrent states give $B_\infty$'s transfer and the remainder has zero spectrum; block comparison separates the simple leading root (and similarly for $B$ at $\lambda=0$), yielding both expansions with derivatives even near zero ordinary weights.
+
+Here $p_\infty=1$. Integrating reciprocity from $c$ gives $P(\lambda)-P(c^2/\lambda)=\log(\lambda/c)$, forcing
+\[
+ \log c=P_0-P_\infty,\qquad C_0c^2=C_\infty,\qquad
+ \Xi=\log C_\infty-\log C_0-2(P_0-P_\infty)=0.
+\]
+In the ordinary log-partition expansion over translation-equivalence classes of connected edge lists (incompatibility by overlap, including repetitions), a list touching $k$ distinct drive copies contributes its pressure weight times $\mathbf 1_{\{k=1\}}+k-2\mathbf 1_{\{k\ge 1\}}=\max(0,k-2)$ (single deletion loses $k$ translates, restoration gains $1$ iff $k=1$, and $P_0-P_\infty$ keeps the list once for $k\ge 1$). Expanding $\prod(1-I_{ij})$ over ordered lists and taking the logarithm leaves connected incompatibility graphs; for a connected graph on $n$ vertices, the alternating sum over connected spanning subgraphs has strict sign $(-1)^{n-1}$ by deletion-contraction induction (parallel edges collapse with total alternating weight $-1$), so fixed-degree terms in $\Xi$ cannot cancel even with repeated weights.
+
+An infinite ordinary component contains translates of one type (invariant under a nonzero shift), meets a drive end by connectivity, and hence meets infinitely many; joining three gives a surviving list. Thus $\Xi$ is a nonzero analytic function on the connected positive orthant, so $\{\Xi=0\}$ is null with empty interior by regular derivative charts.
+
+When all components are finite, translation stabilizers are trivial and each orbit sees a drive end; connectedness forces one component orbit joined to itself at displacement $1$ (up to reversal). With $Z_{ij}$ the ordinary sum in one component deleting ports occupied by incident drive bits $i,j$, ring drive weights are proportional to
+\[
+ \left(\lambda Z_{10}Z_{01}/Z_{00}^2\right)^{\sum n_i}
+ \left(Z_{11}Z_{00}/(Z_{10}Z_{01})\right)^{\sum n_in_{i+1}}.
+\]
+Complementing all bits gives reciprocity with $c=Z_{00}/Z_{11}$.
+
+For overlapping drives (joining a type to its translate at nonzero displacement), let $P_\circ$ be ordinary pressure deleting that type. At $m$ uncovered vertices of the type, the remaining partition lies between $1$ and $C^m$ times the deleted one. Drives alone form paths with per-site growth $(b+\sqrt{b^2+4\lambda})/2$ at monomer weight $b$ (long rings share this limit); using $b=1,C$ yields
+\[
+ P=P_\circ+\tfrac12\log\lambda+\Theta(\lambda^{-1/2})
+\]
+with positive lower coefficient. Convexity gives $p_\infty=1/2$, whereas integrated reciprocity and analyticity at $0$ would force remainder $O(\lambda^{-1})$, contradiction.
+\end{proof}
+
+The scalar identity tests a proposed symmetry of homogeneous response; we have not inferred that symmetry from stationarity of an alternating wall.
+
+\subsection{A weak region independent of the scale ceiling}
+
+Use a dot for $\partial_{\log s}$ at fixed $q$. Next we exclude $\dot J=A=\dot A=0$ at an interior maximizing scale of alternation on a nonempty open set of ordinary weights (arbitrarily small, chosen before $a$). An open complement alone gives no density conclusion.
+
+\begin{lemma}[One-sided control of sign changes]\label{ap:sign}
+Normalize contrasts by $D>0$ with bounded $\dot D/D$. Assume signed alternating rows have second derivatives $\le CD$ on a fixed left log-scale interval (using $D$ at the optimizer) and bounded normalized first derivatives. For a normalized nonzero alternating contrast $t$ with sign $\sigma$ at an interior optimum,
+\[
+ (\sigma\dot t)_+\le C'\sqrt{|t|}.
+\]
+With exponentially decaying normalized isolated errors and derivatives, the negative part of the correction to the signed wall derivative from background sign reversals of this label is $O((1+|\log|t||)\sqrt{|t|})$ as $t\to 0$, and uniformly $O(\epsilon^2(1+|\log\epsilon|))$ if $\dot t=O(\epsilon^2)$.
+\end{lemma}
+\begin{proof}
+Flipping this sign in an active alternating row costs $2\omega D|t|$ at the optimizer and has derivative $-2\omega(D\sigma\dot t+|t|\dot D)$. Comparing at step $-h$ via Taylor expansion yields $\sigma\dot t\le |t|/h+Ch/(4\omega)+|t|\,|\dot D/D|$; taking $h=\sqrt{|t|}$ proves the first bound. Reversal at depth $i$ requires $|t|\le C\theta^i$, giving $O(1+|\log|t||)$ reversals each costing $-2\omega\sigma\dot t$; splitting at $|t|=\epsilon^4$ yields the $\epsilon$-bound. At a tie, $\dot t=0$ and summable error derivatives suffice (Theorem~\ref{ap:frozen}). Along a convergent sequence with uniform bounds, passing to prefix limits shows the $\liminf$ of existing normalized wall derivatives is at least the smallest active frozen derivative at the limit.
+\end{proof}
+
+\begin{theorem}[Disjoint drives at all levels]\label{ap:disjoint}
+For pairwise disjoint drives, such a weak open region exists simultaneously for every prefactor $a>0$.
+\end{theorem}
+\begin{proof}
+Pick a spanning tree of the quotient containing the drive and reindex along it so tree edges are internal; by connectivity some off-tree edge has odd displacement. Start with independent tree cells, where drive occupation at activity $d$ is $cd/(1+cd)$ ($c>0$). In independent-cell occupation coordinates $p,r$ at $v,u$ on the compact triangle $0\le r\le p\le 1$, set
+\[
+ D=p-r,\quad S=p+r,\quad g_t=t(1-t),\quad H=g_p+g_r,\qquad
+ \partial_{\log s}=g_p\partial_p+g_r\partial_r.
+\]
+Dividing transfers by the independent partition makes entries (with marks) affine in the occupation coordinate. At zero perturbation, a long block drains reservations to a constant normalized map with denominator $1$ at the empty row, so locality holds on a common neighborhood (and in reverse, including $p=1$). Analytic subtraction on the diagonal divides contrasts and isolated errors by $D$, preserving summable bounds and fixed derivatives.
+
+Every tree mark is biased: drive use decreases root vacancy, and at depth $j$ the vacancy sign is $\sigma_X=(-1)^{j+1}$ (child edge sign equals parent vacancy sign). Let $O$ be the internally signed sum of mark indicators with these signs, $B=E_1O-E_0O>0$, and at vertex $X$ (vacancy indicator $I_X$) define
+\[
+ \begin{aligned}
+ m_X&=E_0I_X,\quad n_X=E_1I_X,\quad b_X=n_X-m_X,\\
+ U_X^i&=\operatorname{Cov}_i(O,I_X),\qquad L_X=U_X^0+U_X^1-\sigma_X(m_X+n_X)/2.
+ \end{aligned}
+\]
+For off-tree weights $O(\epsilon)$, active alternating rows divided by $D$ are $B+O(\epsilon)$ with $(p,r)$-derivative bounds. Since $\dot D/D=1-S$, stationarity forces $|1-S|\le C\epsilon H$, so any limit has $S=1$ and $g_p=g_r=g\ge 0$.
+
+Insert a link $XY$ of weight $\epsilon$ and displacement $h>0$, keeping all other off-tree weights $\le\epsilon^2$. At limiting stationarity, the coefficient of $A/D$ divided by $(-1)^{h+1}h\epsilon$ tends to
+\[
+ b_YL_X+b_XL_Y+4gBb_Xb_Y+|n_Xn_Y-m_Xm_Y|-|n_Xm_Y-m_Xn_Y|.
+\]
+Indeed, first-order occupation is the product of vacancy means; its internal signed response at $X$ (drive occupation $t$) is the other mean times $(1-t)U_X^0+tU_X^1+g_tBb_X-\frac12\sigma_X(m_X+tb_X)$. For odd $h$, comparing high-high vs. low-low against high-low vs. low-high (orienting internal marks by their own high site) gives $b_Y$ times the summed responses at $p,r$ plus the exchanged term and the link's own two absolute values; even $h$ reverses the sign, $h$ links cross, other first-order terms cancel, and passage through the wall sum uses domination by normalized isolated errors (multiple leading links add when partners are distinct).
+
+Set tree weights to $\xi^{k_e}$ with distinct powers of two $k_e$ increasing with depth and $\xi$ small. Then $(m_X,n_X,L_X)\to(1,0,1/2)$ at roots, while at nonroots $m_X,n_X\to 1$, $b_X\sim\sigma_X\prod_{\text{path}}\xi^{k_e}$, and $L_X\to-\sigma_X$. The leading coefficient is uniform in $g$ for any link involving a nonroot:
+\begin{itemize}
+ \item \emph{Root and nonroot $Y$}: tends to $\sigma_Y\ne 0$.
+ \item \emph{Distinct nonroots ($|b_X|\gg |b_Y|$ by distinct path exponents)}: absolute-value difference is $O(|b_Y|)$, leaving leading term $-\sigma_Yb_X\ne 0$.
+ \item \emph{Same nonroot $X=Y$}: becomes $2b_X(U_X^0+U_X^1)+4gBb_X^2>0$, since its incoming edge of weight $w$ gives $U_X^0\sim\sigma_Xw$ (and likewise $U_X^1$, except $U_X^1=o(w)$ at depth $1$) while child probabilities are $o(w)$.
+\end{itemize}
+
+For a root pair ($n_X=n_Y=0$), the signed first-order coefficient before imposing $S=1$ is
+\[
+ m_Xm_Y[2BH-(2-S)(\Lambda_X+\Lambda_Y)],\qquad \Lambda_X=U_X^0/m_X.
+\]
+An attached root (with an ordinary child) has $\Lambda_X>0$ for small tree weights; an unattached root has $\Lambda_X=0$.
+\begin{itemize}
+ \item \emph{Odd link touching an attached root}: a limiting zero needs $4gB=\Lambda_X+\Lambda_Y>0$, where the derivative of the coefficient is $2gm_Xm_Y(\Lambda_X+\Lambda_Y)>0$ ($\dot H=0$). Internal signs are strict, crossings have strict first-order contrast, and alternating/away-from-seam errors start at $O(\epsilon^2)$ with $O(\epsilon^2)$ summed signed derivatives. Lemma~\ref{ap:sign} bounds negative background corrections by $o(\epsilon)$, contradicting $\partial_{\log s}(A/D)=0$.
+ \item \emph{Only even link touches an attached root}: pair it with an odd link of weight $K\epsilon$ between unattached roots; the combined coefficient is positive at $g=0$ (even term) and increases with $g$ for large fixed $K$.
+ \item \emph{No touched root has an internal nonroot neighbor, with an ordinary parallel alternative}: keep small positive combined parallel weight $b$. For bare roots at drive absence, $\Lambda_X=-2b/(1+b)<0$, which persists with a small private tree on any untouched side; one odd link suffices.
+ \item \emph{No parallel alternative}: keep any private attachment on the untouched side in the cell (its marks are fixed multiples in absolute contrast conditional on drive use) and take a leading odd link ($m_X=m_Y=1$, $\Lambda_X=\Lambda_Y=0$). Only the corner $p=1,r=0$ remains; set $\delta=1-p+r\asymp H$. At touched roots, drive contrast is $>0$, vacancy $<0$, and equal-phase link contrast $<0$. Summing positive contrasts gives $B$ times oriented drive contrast plus one absolute link contrast per opposite-phase pair. Opposite-phase link contrasts vanish at the corner with vanishing linear term, contributing $O(\epsilon^2\delta)$ by mixed derivatives; drive errors vanish at the corner for all small perturbations, obeying the same Taylor remainder. Hence $A=2h\epsilon BHD+O(\epsilon^2\delta)>0$.
+\end{itemize}
+Varying fixed internal choices and relative leading coefficients over small compact neighborhoods preserves all strict inequalities; compactness of levels excludes arbitrarily small failures, and taking interiors yields the open set.
+\end{proof}
+
+\begin{theorem}[Overlapping drives at all levels]\label{ap:overlap}
+The same weak open region conclusion holds when each drive connects a vertex to its translate at distance $d>0$.
+\end{theorem}
+\begin{proof}
+\emph{Bounded levels.}
+Write $w$ for ordinary weights and divide contrasts by $v-u$. At $w=0$ the $d$ chains decouple. For odd $d$, alternating vacancy contrast vanishes and
+\[
+ J=\frac{v-u}{\sqrt{(1+u+v)^2-4uv}}
+\]
+(the two-step product of $\bigl(\begin{smallmatrix}1&v\\1&0\end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix}1&u\\1&0\end{smallmatrix}\bigr)$ has trace $1+u+v$ and determinant $uv$). Differentiating in $\log s$ and dividing by $v-u$ gives numerator $1+u+v>0$ on the closed bounded triangle (other labels have zero limiting derivative).
+
+For even $d$, each chain has constant level in alternation. Set $x=(1+4v)^{-1/2}$, $y=(1+4u)^{-1/2}$, and $D=(y-x)/2$. Vacancy is $x$ or $y$, so $J=2D$ and $\dot D/D=(x^2+xy+y^2-1)/2$. Each chain crosses the wall once; oriented by the high edge, the two outward rays have contrasts $D(1+e_i)$ from distance $i\ge 0$ at the junction, where
+\[
+ e_i=\sum_{F\in\{x,y\}}\frac{1-F}{x+y}\left(-\frac{1-F}{1+F}\right)^i
+\]
+(incoming half-chain vacancy $2F/(1+F)$ gives junction occupations $y(1-x)/(x+y)$ and $x(1-y)/(x+y)$, and subsequent absence/occupation factor $(1-F)/(1+F)$). Central vacancy is tied by reflection. Using exterior signs and conservation on outer vacancies yields
+\[
+ \frac{A}{dD}\ge -1+\sum_{i\ge 0}(3e_i+e_{i+1})=\frac{2(1-x^2-y^2)}{x+y}>0
+\]
+at limiting stationarity $x^2+xy+y^2=1$. Since $D/(v-u)$ extends continuously and positively, bounded escapes as $w\to 0$ are excluded.
+
+\emph{Limiting phases.}
+For $v\to\infty$, set $l=v^{-1/2}$ and scale each specified vertex vacancy and incident edge weight by $l$ (on every drive vertex for odd $d$, on high chains for even $d$); matchings scale equally. Pair steps of $d$ cells. At $l=0$, high vertices are forced into drives and incident ordinary edges vanish. For even $d$ (bounded $u$) or odd $d$ ($q=1$), the recurrent transfer is the identity on perfect-chain phase bits tensored with the remaining transfer (incoming drive bits flip twice; prohibited ordinary reservations form a draining nilpotent block), whose leading root is simple and isolated by locality.
+
+Compressing to this semisimple cluster via resolvent contour integration and dividing by the remaining leading scalar yields analytic local coordinates (first compressed derivative equals projected derivative at a scalar restriction). For even $d$, the compressed transfer is $I+lB(l,u,w)$ with $B(0,u,0)$ the sum of independent bit flips (squaring $\bigl(\begin{smallmatrix}l&1\\1&0\end{smallmatrix}\bigr)$), having simple top eigenvalue with gap $2$; thus the leading root and projection continue analytically through $l=0$ for small $w$ locally uniformly in bounded $u$. Under a small $d$-periodic tilt on non-high-drive marks, $B(0,u,w)$ remains a positive weighted sum of single flips (one derivative picks a high vacancy or single-high-end ordinary edge, flipping its chain's phase; by $d$-periodicity, the two admissible positions carry equal weights, and long-block projection handles spanning edges). Hence both limiting phase vectors on recurrent states are uniform independently of tilt.
+
+\emph{Excluding large levels.}
+For odd $d$, the two perfect phases at $l=0$ have weights $1,q$ (separated away from $q=1$). Near $q=1$, put $z=l+1-q$, $a_0=l/z$; the compressed transfer is $I+zB$ with generator at $z=w=0$ a sum of $\bigl(\begin{smallmatrix}0&a_0\\a_0&-(1-a_0)\end{smallmatrix}\bigr)$ (uniform gap $\sqrt{(1-a_0)^2+4a_0^2}$), giving analytic probabilities even in $l$ at fixed $q<1$. At fixed $q$, $\partial_{\log s}=-a_0((1-a_0)\partial_{a_0}+z\partial_z)/2$ is divisible on contrasts by $a_0^2(1-a_0)$ (or $l^2$ away from $q=1$). At $w=0$, the divided drive derivative is
+\[
+ \frac{1+q+l^2}{[(1-a_0)^2+2(1+q)a_0^2+z^2a_0^4]^{3/2}}>0
+\]
+(and positive away from $q=1$ by the exact $J$ formula), while other derivatives vanish at $w=0$, excluding stationarity.
+
+For even $d$ with both levels large, use $\mu=u^{-1/2}$ on low chains and $t=l/\mu$. Compression gives $I+\mu B$ with generator (low flips)$+t$(high flips) at $\mu=w=0$. Near $t=0$, restricting $B$ to the top low-eigenvalue cluster is scalar at $t=0$ (high-bit factorization), so subtracting the scalar and dividing by $t$ leaves high flips with simple top root, giving analytic projections through $t=0$ and uniform phases at $\mu=0$. Coincidence at $t=1$ factors every signed row as $\mu(1-t)j(\mu,t,w)$ with bounded first derivatives; active rows have $j\ge c>0$ (drive quotient $\to 1/4$ at $w=0$), making $\partial_{\log s}=-\frac12\mu\partial_\mu$ strictly negative.
+
+For bounded positive limiting $u$, the pure scale derivative at $l=0$ is negative, leaving only $l,u\to 0$. There pure drive and vacancy signs are strict, and applying $-\frac12l\partial_l+u\partial_u$ to $y-x$ gives
+\[
+ \dot J=x/2-2u+O((x+u)^2+\|w\|(x+u)),
+\]
+confining $u/x$ arbitrarily close to $1/4$ at stationarity.
+
+\emph{Summing a half-chain.}
+At the wall, scale every high-drive endpoint as high; at $l=u=0$, high half-chains are forced from the terminal end with nonzero seam denominator near $w=0$. The normalized exterior transfer $M$ splits into a uniformly contracting fast block and $I+lG$ on the slow cluster, whose non-leading powers decay as $Ce^{-clk}$ (negative Hermitian part of $G$ on a small complex neighborhood). For any non-high-drive mark, its single-treatment isolated error (and one $w$-derivative by Cauchy estimates) is $O(le^{-clk}+\theta^k)$ ($\theta<1$), since its slow-complement coefficient vanishes at $l=0$.
+
+Moreover, any $d$-periodic signed sum of these marks has summed exterior error continuing analytically to $l=0$: tilting and normalizing, differentiating $bM=b$ ($br=1$) gives $\sum_{i=0}^{N-1}bM'M^i=b'(I-M^N)$. Applying to the seam column uses $P=rb$ for $l>0$ and the full slow projection $P_*$ at $l=0$, yet $b'(P_*-P)=0$ (uniform phase factor independent of tilt, no mass on transient states) and symmetrically $(P_*-P)r'=0$; finite shifts change only finite endpoint terms.
+
+Without an ordinary parallel edge, high-oriented drive signs stay positive on all rays in the stationary corner: at $w=0$, $1+e_i\ge c\min(1,(i+1)x)$ (since $x+y\ge 1+c'x$, odd amplitudes $\le e_0e^{-2ix}$, $1-e_0\ge c''x$), while perturbation changes the contrast by $O(\|w\|\min(1,(i+1)(l+u)))$ (deterministic pattern at $l=u=0$; differentiate once in $l$ or $u$ costing $O(i+1)$, apply Cauchy estimates in $w$, and integrate). Since $x\asymp l$, positivity persists.
+
+\emph{Three specializations at the corner.}
+\begin{enumerate}
+ \item \emph{Ordinary parallel edge exists}: keep small fixed total weight $b>0$ on it and send other ordinary weights to $0$, replacing $x,y$ by $x_b,y_b$ at $v+b,u+b$. Bounded stationarity $(1+4b)(x_b^2+x_by_b+y_b^2)=1$ keeps the earlier lower bound positive, and positive limiting $u$ at $l=0$ still has negative derivative. At the corner, use background drive signs on merged partners, opposite signs on noncentral vacancies (either sign at central vacancies), and active alternating signs on other marks. Grouping incident drives by vertex via conservation eliminates drive tilts; the summed lower bound is continuous at the corner by the half-chain argument and equals $d(1-y_b^2)>0$ there.
+ \item \emph{No parallel edge, only the drive type}: use the same lower signs on drives/noncentral vacancies, half-weight ordinary edge ends with active alternating tail signs, and corner-active signs on the finite seam. At the corner every vertex scores $1$ in both wall and alternation, so the analytic signed bound vanishes identically at the corner for all small $w$; at $w=0$ it is $2dD(1-x^2-y^2)/(x+y)$, hence for small $w$ it equals $4du+O((x+u)^2+\|w\|(x+u))>0$ in the stationary corner.
+ \item \emph{Neighbor of another type exists}: keep one such orbit with small fixed weight $b>0$ as a private edge. Let $x_b,y_b$ use $v/(1+b)^2,u/(1+b)^2$, $D_b=(y_b-x_b)/2$, and $K=1+2b/(1+b)$. Vacancy, private edge, and private vacancy have availability slopes $1/(1+b)$, $b/(1+b)$, $-b/(1+b)$ (total $K/2$), so $J=(1+K)D_b$ and stationarity gives $x_b^2+x_by_b+y_b^2=1$. Since $x_b+y_b>1$, outward drive signs are strict, conservation fixes outer private signs, central private marks tie by reflection, and geometric summation gives
+ \[
+  \frac{A}{dD_b}=\frac{2-(1+K)(x_b^2+y_b^2)}{x_b+y_b}.
+ \]
+ At a bounded stationary zero its derivative is $(1+K)x_by_b(x_b+y_b)>0$, persisting as a strict lower limit by Lemma~\ref{ap:sign}. Positive limiting $u$ at $l=0$ has negative derivative. At the corner, the quotient tends to $1-K<0$: grouping oriented drives by conservation applies the half-chain argument, absent/constant marks contribute $O(\text{perturbation})$ via the summable bound with $w$-derivative, and remaining private marks stabilize outside a common finite region by $le^{-clk}=O((k+1)^{-1})$, preserving strict negativity.
+\end{enumerate}
+Any failure arbitrarily close to the chosen specialization yields a bounded or escaping subsequence just excluded; arbitrarily small retained coefficients give neighborhoods meeting the positive orthant (with the zero-dimensional convention if no ordinary weights occur).
+\end{proof}
+
+\subsection{Agreement on a half-line}
+
+Take an alternating word with one repetition at sites $0,1$ and its complement (word 1 high at $0$). For a local event $E_0$ and its shift $E_i$, write $D_i=P_1(E_i)-P_2(E_i)$ in the original treatment order.
+
+\begin{lemma}[Displacement of an incompatible event]\label{ray:move}
+Let the site-$0$ variable multiply the weight of a binary event $B$ (e.g. use of the specified drive). If $P(E_0)>0$, $P(B)>0$, and $E_0\cap B=\emptyset$, then $D_0+D_1<0$.
+\end{lemma}
+\begin{proof}
+Changing the site-$0$ weight from $m$ to $m'$ sends
+\[
+ P(E_0)\longmapsto\frac{P(E_0)}{1+(m'/m-1)P(B)}
+\]
+(the two sectors contribute $1-P(B)$ and $(m'/m)P(B)$ to the finite-volume normalizer; pass to the local limit). Swapping site-$0$ levels in both treatments strictly increases $P_1(E_0)$ and decreases $P_2(E_0)$ while producing the exchanged words shifted left by $1$, so $-D_1>D_0$. Local clearing gives uniform positivity for any compatible finite matching/vacancy pattern on compact sets of distinct positive levels and positive ordinary weights.
+\end{proof}
+
+\begin{proposition}[Backward continuation of a mark]\label{ray:mark}
+In the cut of Theorem~\ref{ap:cut}, assume $T_v,T_u$ are invertible. Take $E_0$ as in Lemma~\ref{ray:move}, processed at step $0$ by a common unnormalized marked matrix $M$ with $T_vT_u^{-1}M=M$. Then $D_i\ne 0$ for infinitely many $i>0$. The same holds without the matrix identity for a mark processed strictly after step $0$ (translated identically). With both drive endpoints in input slots, the step-$0$ test applies to vacancy at a current drive endpoint and to a different incident partner chosen at step $0$, for generic ordinary weights simultaneously in both levels.
+\end{proposition}
+\begin{proof}
+For each word, pick a past row and future column with unit pairing at cut $1$ and continue along the right ray's pure alternating steps (using inverses): $L_{i+1}=L_iT_i$, $r_i=T_ir_{i+1}$. On each parity, $L_iM_ir_{i+1}$ is a linear functional of powers of a fixed invertible matrix (direct sum over treatments of forward two-step row update tensored with inverse two-step column update). Since its characteristic polynomial has nonzero constant term, eventual vanishing on each parity propagates backward to all virtual marks. Virtual probabilities match true ones for steps $\ge 1$, while at step $0$ the virtual row is the true row times $(T_vT_u^{-1})^{\pm 1}$, which fixes $M$ on the left—contradicting Lemma~\ref{ray:move}. With both slots present, the row change is $I+cE_pE_t$, which kills the marked choice; Theorem~\ref{ap:cut} gives simultaneous invertibility (incoming edges chosen earlier lie outside the step-$0$ test).
+\end{proof}
+
+\begin{theorem}[Every distance is detected on both rays]\label{ray:dist}
+On $\mathbb Z$, allow bonds of lengths $k$ in a nonempty finite set $S\subset\mathbb N_{>0}$ with weights $b_k>0$, and give each vacant site its monomer weight from the two complementary words above. For every $k\in S$, the probability difference for $(i,i+k)$ is nonzero infinitely often as $i\to+\infty$ and as $i\to-\infty$, with no parity or coprimality assumption.
+\end{theorem}
+\begin{proof}
+Set $d=\max S$. At cut $i$, encode reservations by monomials in commuting square-zero variables $x_i,\dots,x_{i+d-1}$. Writing a row as $A+x_iC$ ($A,C$ free of $x_i$), the step at monomer weight $m$ and the marked update for $k\in S$ are
+\[
+ A+x_iC\longmapsto C+\Bigl(m+\sum_{j\in S}b_jx_{i+j}\Bigr)A,\qquad
+ A+x_iC\longmapsto b_kx_{i+k}A.
+\]
+The $x_{i+d}$-coefficient recovers $b_dA$, then subtraction recovers $C$, so the transfer is invertible at every level. Clearing gives unique local limits even for disconnected residue classes. Changing $m'\mapsto m$ multiplies the incoming row by $1+(m-m')x_i$ before step $m'$, which the mark ignores. Proposition~\ref{ray:mark} with $B$ the site-$0$ monomer gives $i\to+\infty$; reflecting about $1/2$ preserves both treatments and maps $i\mapsto 1-i-k$, giving $i\to-\infty$.
+\end{proof}

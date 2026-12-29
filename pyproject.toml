@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matchlab"
+version = "0.1.0"
+description = "Exact matching statistics and partner redistribution on labelled graphs"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+
+[tool.setuptools]
+packages = ["matchlab"]

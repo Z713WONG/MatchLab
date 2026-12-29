@@ -1,0 +1,128 @@
+\section{When a strengthening bond loses occupancy}
+Determine when a strengthened edge loses occupancy as formation increases. For product weights, alternating components of the line graph (Bencs, arXiv:1409.2527) give the exact odds range.
+
+\begin{proposition}[Sector tests and a common witness]\label{loc:box}
+Split finite nonnegative mass into $X$ (target present), $Y$ (nonempty without target), and $N$ (empty). Put $T=X+Y$, $Z=T+N>0$, and $D=\sum kW$ for count $k$ and mass $W$. Subscripts $0,1$ denote initial and final laws. Target loss, higher formation, and higher mean are respectively
+\[
+ X_1 Z_0<X_0 Z_1,\qquad T_1 N_0>T_0 N_1,\qquad D_1 Z_0>D_0 Z_1.
+\]
+Given independent closed mass intervals for the final sectors, sum their endpoints to $[L,U]$ on an event and $[L',U']$ off it. The sharp probability bounds are $L/(L+U')$ and $U/(U+L')$, with a forced-zero side handled first and $Z_1=0$ discarded.
+\end{proposition}
+\begin{proof}
+Cross multiply. Sector monotonicity gives the opposite corners, attained by constant multipliers on occupied baseline sectors when bounds come from independent multipliers (new support needs separate bounds). Joint feasibility holds iff the maximum over the box of the minimum of $Z_1$ and all required signed slacks is positive (adding open-face slacks on the closure if needed). Universal strictness holds iff each slack's minimum is positive, or zero only on a face with $Z_1=0$. Examples:
+\begin{itemize}
+ \item $(1,1,1)\to(x,1,2)$ ($1\le x\le4$) requires $x<3/2$ and $x>3$ simultaneously.
+ \item $(1,1,10)\to(2,5,10)$ drops conditional share $1/2\to2/7$ while occupancy rises $1/12\to2/17$.
+ \item Disjoint edges with masses in order empty, target, rival, both moving $(8,1,1,10)\to(5,1,13,1)$ raise formation $12/20\to15/20$ while lowering mean $22/20\to16/20$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[One common activity marker]\label{loc:marker}
+When a site contributes $\alpha>0$ once if occupied, each fixed-sector mass and each unnormalized moment numerator of a fixed observable is affine in $\alpha$. Two simultaneous strict comparisons of normalized moments hold on at most three intervals.
+\end{lemma}
+\begin{proof}
+Split on site occupation; any nonzero nonnegative denominator stays positive on $(0,\infty)$. Each cross difference is at most quadratic (identically zero forbids strict inequality) and changes sign only at simple roots, so its positivity set is an interval or $(0,\infty)$ minus a closed interval. Intersecting two such sets gives at most three intervals. For sharpness, intercept--slope pairs for $(X,T,Z)$ in the two baths,
+\[
+ \begin{array}{ccc}
+ (1/3,8/15)&(2/3,91/150)&(1,1)\\
+ (16/75,317/300)&(103/150,367/300)&(1,2),
+ \end{array}
+\]
+have nonnegative column differences and cross differences $-(\alpha-3)(\alpha-4)/100$ for $X/Z$ and $(\alpha-1)(\alpha-2)/100$ for $T/Z$, both positive on $(0,1),(2,3),(4,\infty)$.
+\end{proof}
+
+\subsection{Product weights}
+On a finite simple graph, weight a matching $M$ by $\prod_{f\in M}w_f$ ($1$ for $\emptyset$) and normalize by $Z$. Independent unmatched-site singletons of weights $s_i$ factor out $\prod_i(1+s_i)$ and yield effective weights $w_{ij}^{\rm raw}/[(1+s_i)(1+s_j)]$. Gains $g_f>0$ multiply effective positive weights.
+
+\begin{theorem}[The complete odds interval]\label{loc:range}
+For $e=uv$ put $H=Z(G-e)$ and $D=Z(G-u-v)$. In every simple path or simple even cycle $C$ through $e$ (including $\{e\}$), alternate red and blue starting with $e$ red, and set
+\[
+ d_C=\frac{\prod_{f\ {\rm red}}g_f}{\prod_{f\ {\rm blue}}g_f},\qquad
+ L=\min_C d_C,\qquad U=\max_C d_C.
+\]
+With initial occupancy $0<p<1$ either prescribed or free, the odds multiplier $R$ ranges over $(L,U)$ if $L<U$ and $\{g_e\}$ otherwise.
+\end{theorem}
+\begin{proof}
+Odds are $w_eD/H$, so $R=g_eH_0D_1/(H_1D_0)$ is independent of $w_e$. In the cross products of presence and absence sums, colour presence red and absence blue. Every vertex has degree at most one in each colour; doubled edges are isolated and exclude $e$. Thus the component through $e$ is a uniquely coloured candidate $C$, while the outside pair on $F=G-V(C)$ is arbitrary and swapping its colours bijectively swaps which matching carries the gains. Hence
+\[
+ R=\frac{\sum_C b_C d_C}{\sum_C b_C},\qquad
+ b_C=Z_0(F)Z_1(F)\prod_{f\in C}w_f\prod_{f\ {\rm blue\ in}\ C}g_f>0.
+\]
+For a fixed $C$, join meeting edges of $C$ in its conflict graph, give each $f\in C$ weight $s^{\deg_{\rm conf}(f)}$, and give outside edges weight $s^{-1}$. A matching on $C$ has exponent equal to the number of conflict links it covers; propagation covers all links only for the two colour classes (presence forces one, absence the other), so $R\to d_C$ as $s\to\infty$. Setting $w_e=pH_0/[(1-p)D_0]$ fixes $p$ without changing $R$. Continuity along segments of positive rival weights fills $(L,U)$. The positive average excludes endpoints unless all $d_C$ coincide, which holds iff every other gain in the component of $e$ equals $1$ (compare consecutive prefixes along shortest adjacency chains from $e$).
+\end{proof}
+Final occupancy ranges over the image of $r\mapsto pr/(1-p+pr)$, so loss is possible iff $L<1$, increase iff $U>1$, tie iff $L<1<U$ or $L=U=1$, and universal loss iff $U\le1$ and $L<1$ (reversed for increase). When all $g_f>1$, deleting a blue or another red edge brackets each cycle by paths. For mixed gains $(2,3/2,1/2,3/2)$ around a square from $e$, paths give $\{2,4/3,2/3,8/9\}$ while the cycle gives $4/9$.
+
+\begin{corollary}[Uniform amplification and capacity]\label{loc:uniform}
+For common gain $\lambda>1$, $\lambda^{-1}<R\le\lambda$. Loss is possible iff $e$ is the middle edge of a simple three-edge path (even with chords). Both $Z$ and $m$ increase. These conclusions persist under a cap $K\ge2$ on matching size.
+\end{corollary}
+\begin{proof}
+Colour counts on $C$ differ by at most $1$; a blue surplus needs a blue neighbour on each side of $e$, and that subpath suffices by concentration. Upper equality without cap requires no adjacent edge (an adjacent pair has $d_C=1$). On a three-edge path $(a,x,b)$, middle odds at scale $z$ are $zx/[(1+za)(1+zb)]$: loss from $1$ to $\lambda$ means $\lambda ab>1$ (equality ties), and $a,b\to\infty$ or $0$ attain both extremes. At unit weights, doubling sends $(Z,p,m)=(5,1/5,1)$ to $(11,2/11,14/11)$. Both $\partial_{\log z}m=\operatorname{Var}(|M|)>0$ and $Z$ growth hold, also under any cap $K\ge1$.
+
+Under cap $K$, differentiating log odds in log scale gives expected red size minus blue size for independent presence and absence samples. Condition on their uncoloured union with multiplicities: the component of $e$ contributes $\delta\in\{-1,0,1\}$, and other odd paths contribute a sum $S$ of fair signs before cap filtering (each colouring has equal weight), subject to $|\delta+S|\le 2K-\text{total size}$. For $\delta=1$, pairing opposite retained differences gives nonnegative expectation by symmetry and binomial unimodality ($|d-1|\le|d+1|$ for $d>0$), while pairing $\pm S$ shows $E[S\mid\text{cap}]\le0$ (retaining $S>0$ retains $-S$). Reflect for $\delta=-1$ and use symmetry for $\delta=0$. The union $\{e\}$ contributes strictly positively. Integrating gives $\lambda^{-1}<R\le\lambda$ and strict growth without a middle path. For $K\ge2$, shrinking outside weights preserves the three-edge witness. Upper equality needs no adjacency (two-edge union) and, for isolated $e$, remaining matching number $<K$ (else $Z_{\le K-1}/Z_{\le K}$ strictly decreases). At $K=1$ conditional shares are fixed.
+
+A molecule cap differs: on edges $01,02,34$ with weights $(1,1000,1)$, singleton weights $1$ except $99$ at site $2$, and at most two molecules, summing unused-vertex products through degree $2-|M|$ gives masses $(506,102,4000,102,1,1000)$ for empty, three single edges, and two pairs. Doubling edges multiplies these by $(1,2,2,2,4,4)$, dropping edge $01$ from $103/5711$ to $208/12918$ without a middle path.
+\end{proof}
+
+\begin{theorem}[Joint feasibility]\label{loc:joint}
+For prescribed gains $g_f>1$, $L<1$ is necessary and sufficient for some baseline weights to give target loss, higher mean, and higher nonempty probability.
+\end{theorem}
+\begin{proof}
+Necessity follows from Theorem~\ref{loc:range}. Pick a shortest losing path $C$ (cycles are bracketed by paths); minimality excludes red terminals other than $e$. If both ends are blue, the two dominant colour classes differ in size by $1$, so the smaller red class loses mass fraction and the limiting mean rises. Otherwise index $C$ from $e$ through $2k$ with even edges blue. For $k=1$, concentrate and use $m=1-1/Z$. For $k\ge2$, set $Y=\theta^{2k}$, giving even edges weight $Y$, later odd edges $Y\theta$, and $e$ weight $Y\theta^{1-k}$. Size-$k$ matchings take $j$ initial odd edges then even edges, with masses $Y^k$ for $j\in\{0,k\}$ and $Y^k\theta^{j-k}$ otherwise, so occupancy drops in the limit. At size $k-1$, the later odd edges give $(Y\theta)^{k-1}$ while every other term loses at least $\theta$; smaller sizes are negligible. Thus $k-m\sim\theta^{k-1}/(2Y)$ initially, and its final-to-initial ratio tends to
+\[
+ \frac{2G_r}{g_e(G_b+G_r)}<1,
+\]
+where $G_r<G_b$ are colour gain products. Fix a large finite $\theta$, then restore outside edges at small positive weights by continuity; $Z$ always grows via singletons.
+\end{proof}
+The witness is weight-dependent: on $(2,1,2)$ with gains $(2,100,2)$, coefficients move $(1,5,4)\to(1,108,16)$ and $m$ drops $13/10\to28/25$. For mixed gains, joint loss and $Z$ growth hold iff some rival weights give $H_1/H_0>\max(1,g_eD_1/D_0)$ (since $Z_1/Z_0$ averages $H_1/H_0$ and $g_eD_1/D_0$ and $w_e$ can be small). Path gains $(3/2,1/2,1/5)$ from $e$ have $d_C=3/5$ yet $H_1<H_0$.
+
+\begin{proposition}[Remote switches]\label{loc:remote}
+At every edge distance $d\ge1$, changing a single gain can switch the sign of occupancy change with fixed initial marginal and all gains in $[3/2,4]$.
+\end{proposition}
+\begin{proof}
+For odd $d$, take a $d$-edge core from $e$ with concentration weights, append a unit edge at the far end, and double all edges except the appended one, which has gain $a\in\{2,4\}$ and is optional only in the blue class, giving $R\to4/(1+a)$. For even $d$, use a $(d+1)$-edge core, attach a weight-$2$ edge at the near end adjacent to $e$, and double all edges except the farthest core edge, of gain $a\in\{2,3/2\}$ (red, while the near edge is optional only for blue), giving $R\to3a/5$. Fix a large scale and retune $w_e$ once. For example, $(101/21,16,16,4)$ with gains $(2,2,2,a)$ has $H_0=101$, $D_0=21$, $H_1=65+132a$, $D_1=33+4a$, switching sign between $a=2$ and $4$.
+
+More generally, any $1<l<h$ yields arbitrary multipliers: gains $l$ followed by $k$ pairs $(h,l)$ or $(l,h)$ concentrate to $l(l/h)^k$ or $l(h/l)^k$. A weight ceiling $W$ and degree ceiling $\Delta$ prevent this since $1\le H/D\le(1+\Delta hW)^2$ by summing endpoint choices independently. On an endpoint path with weights $x_i$, suffix ratios $F_i=1+x_i/F_{i+1}$ ($F_{n+1}=1$) give odds $x_1/F_2$; differentiating shows each step contracts log distances by at most $hW/(1+hW)$, so a last-gain change shifts log odds by at most its log size times $[hW/(1+hW)]^{n-2}$.
+\end{proof}
+
+\subsection{Mean and budget}
+\begin{theorem}[Sharp linear coefficients]\label{loc:mean}
+For $m=E|M|>0$ and log gains in $[0,\epsilon]$,
+\[
+ -\frac{\epsilon}{4}\le\log\frac{m_1}{m_0}\le\epsilon,
+\]
+with optimal universal coefficients.
+\end{theorem}
+\begin{proof}
+Deleting a vertex $u$ reduces $m$ by an amount in $[0,1]$: conditioning on $u$'s partner gives drop $0$ if unmatched and $1$ minus the deletion drop of $v$ in $G-u$ if matched to $v$, so induction on $|V|$ applies. Let $X$ be this conditional difference, $\mu=EX$, $r$ the matched probability at $u$, and $d_e=\partial_{\log w_e}m=\operatorname{Cov}(|M|,1_{e\in M})=p_e(X_e-\mu)$ for $e\ni u$. Then
+\[
+ d_e\le p_e,\qquad
+ \sum_{e\ni u}(-d_e)_+\le E[1_{\{u\ {\rm matched}\}}\mu(1-X)]
+ =\mu(r-\mu)\le\frac{r}{4}.
+\]
+Sum over $u$, divide by $2$, and integrate along linear log-weight interpolation. A vanishing single edge attains $+1$. For $-1/4$, on $P_{2n}$ give odd edges weight $T^{n-1}$ and even edges $T^n$. Only the perfect matching and the all-even matching reach degree $n(n-1)$ in $T$, becoming equiprobable as $T\to\infty$; their two-point covariance gives log-mean derivative $\to-(n-1)/(4n-2)$ when raising even log weights. Take $n$ large, then $T$ large, then a small increment (strict gains on odd edges follow by continuity).
+\end{proof}
+
+\begin{theorem}[A finite one-treatment optimum]\label{loc:budget}
+On connected graphs with Note~1's incident budget in both baths, $B\ge1$, and gains in $(1,1/q]$, for $0<q\le[B+(1+B)^2]^{-2}$ the supremum loss (even requiring mean growth) is
+\[
+ \frac{B}{B+(1+qB)^2}-\frac{B}{B+(1+B)^2},
+\]
+and is unattained.
+\end{theorem}
+\begin{proof}
+A lone edge gains; otherwise baseline target weight $w\le B$. By Note~1's deletion formula and strict target gain, loss is strictly below $w/(w+y_1y_2)-w/(w+x_1x_2)$ with baseline arm ratios $y_i$ and final $x_i$ in $[1,1+B]$. At any child, comparing terms of the partner recursion gives $y'-1\le(1+B)(x'-1)$, hence $1/y'\ge f(1/x')$ for the convex $f(t)=t/(1+B-Bt)$. Averaging with final incident weights divided by $B$ (slack mass at $0$), Jensen and $w_0\ge qw_1$ give
+\[
+ x=X(t)=1+Bt,\qquad y\ge Y(t)=1+qBf(t),\qquad 0\le t\le1.
+\]
+Substituting these bounds, the first-arm derivative divided by $wB$ is at least
+\[
+ \frac{X_2}{(w+X_1X_2)^2}-q(1+B)
+ \ge\frac{1+B}{[B+(1+B)^2]^2}-q(1+B)\ge0,
+\]
+since $f'\le1+B$ and maximizing $w,X_1$ leaves a function decreasing in $X_2\ge1$. The same holds for arm $2$. At $t_1=t_2=1$, the $w$-derivative has the sign of $(1+qB)^2(1+B)^2-w^2>0$, proving the bound. On $P_4$, raise outer weights from $s=qB$ to $B$ and middle weight from $B-\eta$ to $B$. Small $\eta>0$ satisfies all gain bounds; at $\eta=0$,
+\[
+ Z_{\rm old}Z_{\rm new}(m_{\rm new}-m_{\rm old})
+ =(B-s)(B^2+3Bs+2B+2s+2)>0,
+\]
+and continuity gives simultaneous mean growth.
+\end{proof}

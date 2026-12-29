@@ -1,0 +1,144 @@
+\section{Connected bodies, shielding and fixed-count clustering}
+Bound the released volume of connected bodies and determine how shielding and a fixed particle count affect the comparison.
+
+\begin{theorem}[Sharp finite-gap bounds]\label{geo:gap}
+Let $N\ge2$ compact solid cores with disjoint interiors have closed $r=d/2>0$ neighbourhoods $S_i$, $v=\pi d^3/6$, and
+\[
+ G=\Bigl(\sum_i|S_i|-\Bigl|\bigcup_i S_i\Bigr|\Bigr)/v.
+\]
+Assume separated initial exclusions and a connected graph of core gaps $\le h$. For $0\le h<d$,
+\[
+ G\ge (N-1)(1+h/(2d))(1-h/d)^2;
+\]
+for equal balls of diameter $D>0$, replace $h/(2d)$ by $(3D+h)/(2d)$. Both bounds are attained.
+\end{theorem}
+\begin{proof}
+Order a spanning tree parents-first with parent $p(i)$ and $U_{i-1}=\bigcup_{j<i}S_j$. Then
+\[
+ vG=\sum_{i=2}^N\bigl(|S_i\cap S_{p(i)}|+|S_i\cap(U_{i-1}\setminus S_{p(i)})|\bigr).
+\]
+Equality in the summed lower bound holds iff each parent overlap attains the minimum and every non-parent overlap is null. A point of multiplicity $m$ saves $(m-1)_+$, whereas pairwise summing counts $\binom m2$ and overcounts positive triple overlap.
+
+Two radius-$R$ balls at separation $s\le2R$ overlap by
+\[
+ 2\pi\int_{s/2}^R(R^2-x^2)\,dx=\pi(4R+s)(2R-s)^2/12
+\]
+(derivative $-\pi(4R^2-s^2)/4$; full ball at $s=0$, zero for $s\ge2R$). Take $(R,s)=((D+d)/2,D+h)$ for equal spheres and $(r,h)$ at nearest core points generally. A collinear equal-ball chain of pitch $D+h$ gives equality even with nonlocal overlap, since any ball containing two centres contains all intervening ones (and $G=0$ for $h\ge d$).
+
+For general cores, revolve radius $\min(r/4,t^2/(2r),(L-t)^2/(2r))$ on $[0,L]$ ($L>2r$); its interior is dense and of positive volume. At axial distance $x\ge0$ beyond a tip, a core point at depth $u$ with $x+u\le r$ reaches radial distance at most $u^2/(2r)+\sqrt{r^2-(x+u)^2}\le\sqrt{r^2-x^2}$ (by rationalization), while the tip fills the hemisphere. Aligning copies with tip gaps $h$ forces each body's neighbourhood on the far side of a gap bisector into both adjacent tip balls; thus only tip lenses overlap (including at $h=0$), with no non-neighbour overlap.
+\end{proof}
+
+\begin{lemma}[Expansion of four equal balls]\label{geo:expand}
+Weakly increasing all six pairwise distances cannot decrease union volume in $\mathbb R^3$.
+\end{lemma}
+\begin{proof}
+Follow the moving-wall argument of Csik\'os (see also Bezdek and Connelly, \emph{Pushing disks apart: the Kneser--Poulsen conjecture in the plane}). Merge permanently coincident centres, fix one at $0$, and linearly interpolate the Gram matrices of the remaining three; columns of the positive square root realize the motion. On the open interval the kernel is the intersection of endpoint kernels; on its orthogonal complement the square root is smooth (inverting $Y\mapsto SY+YS$ with positive eigenvalue sums). Squared distances are affine and the motion is continuous to both ends.
+
+For distinct centres $p_i$, removing an arbitrarily small open surface neighbourhood of intersection circles and tangencies bounds its swept flux by a constant times its area; on the remaining compact patches exposure is stable and sweeps normal thickness $\dot p_i\cdot n\,dt+o(dt)$. Zero divergence on each ball clipped to its Voronoi cell pairs planar faces with opposite normals, giving
+\[
+ \frac{d}{dt}\Bigl|\bigcup S_i\Bigr|
+ =\sum_{i<j}|W_{ij}|(\dot p_j-\dot p_i)\cdot\frac{p_j-p_i}{|p_j-p_i|}
+ =\sum_{i<j}|W_{ij}|\frac{d}{dt}|p_j-p_i|\ge0
+\]
+for shared clipped faces $W_{ij}$. Continuity gives the endpoint comparison (coincident starts follow by limit).
+\end{proof}
+
+\begin{theorem}[Both four-sphere extremes]\label{geo:four}
+For $N=4$, $d=4D$, $h=0$, the minimum $33/8$ occurs iff the centres form a contact path with both forward turns $\le\delta_c=2\arcsin(1/5)$ (arbitrary azimuth). The maximum occurs uniquely at a regular tetrahedron, with
+$4.6732862641<G_{\rm tet}<4.6732862643$.
+\end{theorem}
+\begin{proof}
+Set $D=1$, $R=5/2$. Equality along a spanning tree requires that a.e.\ point's covered vertices induce a connected subtree (a forest on $m>0$ vertices counts $m$ minus component count). For two consecutive bonds of turn $\delta$, place outer centres at $\pm a$ ($a=\cos(\delta/2)$) and middle transversely at $b=\sin(\delta/2)$. The lens $(|x|+a)^2+|\xi|^2\le R^2$ has maximal distance $\sqrt{R^2-a^2}+b$ from the middle (at $x=0$ opposite the middle), so containment requires $2Rb\le1$ (strict excess has positive volume). A star would need three unit vectors with mutual dot products $\le-23/25$, impossible since the squared norm of their sum would be negative.
+
+Conversely, place four consecutive centres on a circle of radius $R$ with three chord steps of angle $\delta_c$ (total $< \pi$). For three ordered centres with arcs $a',b'$, the middle is $(\sin b'\,p_1+\sin a'\,p_3)/\sin(a'+b')$ with coefficient sum $\ge1$; since $|y|^2\le2y\cdot p$ inside a ball, end coverage implies middle coverage, giving equality. Any permitted turns have two-step distances $\ge2\cos(\delta_c/2)$ and end distance $\ge1+2\cos\delta_c$ (attained on the circular path), all $>1$ (no extra contacts); Lemma~\ref{geo:expand} and the lower bound finish. For the maximum, the regular tetrahedron minimizes every distance; at each edge midpoint the other centres are strictly farther, so every face has positive area and any strict increase grows volume immediately. Interpolating to a straight chain preserves three contact edges and sweeps all intermediate volumes.
+\end{proof}
+
+\begin{calculation}[Tetrahedral value and thresholds]\label{geo:tet}
+Direct $z$ from a tetrahedral vertex toward the opposite face; the other three centres lie at axial coordinate $\sqrt{2/3}$, transverse radius $1/\sqrt3$, azimuths $120^\circ$ apart. The three bisectors clip the disk of radius $w=\sqrt{R^2-z^2}$ to an equilateral triangle of inradius $t=h-mz$ ($h=\sqrt3/2$, $m=\sqrt2$). With circular-segment area $C(w,t)=w^2\arccos(t/w)-t\sqrt{w^2-t^2}$, the slice area is
+\[
+ A(z)=\begin{cases}
+ 0,&t<0,\\
+ \pi w^2,&w\le t,\\
+ \pi w^2-3C(w,t),&t<w<2t,\\
+ 3\sqrt3\,t^2,&0\le 2t\le w,
+ \end{cases}
+\]
+since the three caps stay disjoint until $w=2t$. Hence
+\[
+ G_{\rm tet}=4\Bigl(\frac{4\pi R^3}{3}-\int_{-R}^R A(z)\,dz\Bigr)\Big/\frac{32\pi}{3}.
+\]
+
+For \texttt{geometry\_check.py}, the lower roots of $w=jt$ ($j=1,2$) are $z_j=(j^2hm-\sqrt{(1+2j^2)R^2-j^2h^2})/(1+2j^2)$ (the other roots have $t<0$). With $F=R^2z-z^3/3$, $H=\sqrt{w^2-t^2}$, $\theta=\arccos(t/w)$ and $\theta'=(mR^2-hz)/(w^2H)$, integration by parts gives
+\[
+ \int C\,dz=F\theta-\int\bigl[tH^2+F(mR^2-hz)/w^2\bigr]\,\frac{dz}{H}.
+\]
+Setting $z=c+\sqrt2\sin u$ ($c=1/\sqrt6$, $dz/H=du/\sqrt3$) reduces the bracket to
+\[
+ \frac{15\sqrt3}4-\frac{49}6\sin u-\frac{4\sqrt3}3\sin^2u+12\sin^3u
+ +\frac{R^3}3\Bigl(\frac{Rm-h}{R-z}-\frac{Rm+h}{R+z}\Bigr),
+\]
+on $u\in[-\pi/2,\arcsin((z_2-c)/\sqrt2)]$ ($\theta=0,\pi/3$). Powers integrate to $u,-\cos u,(u-\sin u\cos u)/2,-\cos u+\cos^3u/3$; poles $1/(a+b\sin u)$ integrate to $2\arctan((a\tan(u/2)+b)/s)/s$ ($s=\sqrt{a^2-b^2}>0$). Remaining pieces are polynomials.
+
+For $A_0-\phi G$ ($\phi\ge0$), the first nonpositive loading is $0$ ($A_0\le0$), $\infty$ ($A_0>0,G=0$), or $A_0/G$ ($A_0,G>0$; strict preference needs $\phi>A_0/G$, possibly inaccessible). At $A_0=3[2.2\log(10^4)+3.5]-8(8.65)$, the minimum and maximum thresholds lie in $(.4468475365,.4468475368)$ and $(.506241564,.506241566)$—two-state estimates in the ideal osmotic model of Marenduzzo, Micheletti and Cook (2006, Eqs.~1, 4 and 6). Arithmetic uses $10^{-25}$ outward units, integer-bracketed roots, $\pi=4\arctan 1$ with four tangent half-angle reductions ($|x|<.1$: degree-25 remainder $\times 16<1$ unit), and $\log 10=3\log 2+\log(5/4)$ via 28 odd $\operatorname{atanh}$ terms at $1/3,1/9$ (tails $<1$ unit).
+\end{calculation}
+
+\subsection{A finite cluster certificate}
+\begin{theorem}[Four prebound cores]\label{geo:cluster}
+Choose four sites uniformly from $\{0,\dots,15\}$ and place unit cores at $(i,0,1)$ above a strand of unit beads $(i,0,0)$ ($-6\le i\le21$). Compare one strand against a second registered strand at height $2$ (preformed bridges), connecting cores at distance $\le3$. At ideal loading $1/5$ and crowder diameter $2$, connected-cluster probabilities lie in $(.156094,.156096)$ (one strand) and $(.148683,.148684)$ (two strands), with odds multipliers in $(1.06184,1.06186)$ and $(1.002626,1.002629)$.
+\end{theorem}
+\begin{proof}
+Connectivity holds iff all three gaps lie in $\{1,2,3\}$, giving $\sum_{i,j,k=1}^3(16-i-j-k)=270$ connected and $\binom{16}4-270=1550$ disconnected quadruples. With exclusion radius $3/2$, outside the strand union the covering core centres form a consecutive subsequence by convexity, so excess multiplicity equals the count of consecutive occupied pairs. Padding makes isolated exposed volume constant, leaving weights $\exp[(j(i)+j(j')+j(k))/5]$ for gaps $i,j',k$, where $j(d)$ is exposed pair-lens volume divided by $4\pi/3$ ($j(d)=0$ for $d\ge3$). For two strands $j(2)=0$ too: at axial distance $s$ from the midpoint, the farther core is $1+s$ away and a bead $\le s$ away, giving squared-radius advantage $\ge1$ on each nearer half.
+
+For $d\in\{1,2\}$, measure $x$ from the left core in the right lens half. Core and nearest-bead squared section radii are $a^2=9/4-x^2$, $b^2=9/4-(x-1)^2$, with common chord at $t=1-x$ toward the strand. Up to $e=(1+\sqrt{7/2})/2$ (where $a=-t$), disk overlap is $L=C(a,t)+C(b,x)$ (valid for $t<0$); beyond $e$ the core disk is covered. Thus $j(d)=\frac{3}{2\pi}\int_{d/2}^e(\pi a^2-L)\,dx$ for one strand, and $j(1)=\frac{3}{2\pi}\int_{1/2}^1(\pi a^2-2L+2C(b,1))\,dx$ for two (for $t\ge0$ the part of the nearer disk across the midplane lies inside the core disk and is restored; for $t\le0$ both halves are covered).
+
+Split at $x=1$ into $2048$ equal midpoint cells per nonempty interval. Subtracting the midpoint tangent bounds total error by $V\,\Delta x^2/4$, where $V=\operatorname{var}$ of the integrand's derivative:
+\[
+ L'=-2x\arccos(t/a)-2(x-1)\arccos(x/b),\qquad
+ C(b,1)'=-2(x-1)\arccos(1/b)
+\]
+(moving-boundary terms cancel). Each angle is monotone on each piece (variation $\le\pi$), so $\operatorname{var}(uv)\le\|u\|_\infty\operatorname{var}v+\|v\|_\infty\operatorname{var}u$ yields $V<400$ even at tangency. Using the preceding angle arithmetic and degree-24 exponentials (tail $<2\cdot10^{-25}$ on $[0,1]$) gives one-strand kernels in $(.584703,.584714)$, $(.112221,.112227)$ and two-strand $j(1)\in(.031861,.031868)$. Summing unrounded intervals over increasing quadruples yields the bounds. This is redistribution at fixed count.
+\end{proof}
+
+\subsection{Controls for adjacent filaments}
+\begin{proposition}[Shielding and pose selection]\label{geo:shield}
+Take parallel periodic strands of $16$ beads per repeat, pitch $b=.97$, spacing $D$. Two singly attached cores on the host have axial gap $b$ (state $C$) or $2b$ (state $R$), independent uniform azimuths, centres at radius $1$, patches at $.6,1.4$. Average companion register uniformly on $[-b/2,b/2)$, reject core distances $<1$ and extra patch--DNA contacts $<.685$, and normalize jointly per state. Controls: $A$ omits the companion; $T$ enforces its constraints; $B$ adds its opacity. For crowder diameter $q>0$, $v_q=\pi q^3/6$, $a=(1+q)/2$:
+\[
+ \begin{aligned}
+ S_X&=\partial_\phi\log(Z_C/Z_R)\big|_0=(\langle V_X\rangle_R-\langle V_X\rangle_C)/v_q,\\
+ G&=S_B-S_A=(S_T-S_A)+(S_B-S_T)=P+H.
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Bounded $V_X$ justifies differentiation under the integral. With opaque DNA $E$ and core balls $K_i$,
+\[
+ V_X=|E|+\sum_i|K_i\setminus E|-|(K_1\cap K_2)\setminus E|,
+\]
+separating direct shielding from single-exposure and register changes. At $D=2.2$ transverse clearances are $\ge1.2,1.6,.8$ for core and patches, so $T=A$ exactly; marginal azimuths stay uniform and independent of register even with restricted relative azimuth, leaving only the exposed pair term. Smaller $D$ need not cancel. For $D\ge1.8$ an open away-facing set survives in each state; mask boundaries are null by slicing and volumes vary continuously by dominated convergence, so normalized differences are continuous in $(D,q)$.
+
+Replacing companion opacity by an equal-volume-per-pitch cylinder gives squared radius $a^2-b^2/12$ (averaging $a^2-u^2$) with register-independent bare overlap. If original bare overlap is $J(t)$ and register densities are $f_C,f_R$, restoring it adds $h=\int(f_C-f_R)J\,dt/v_q$. The additive proxy $G(D,1)-G(1.8,1)+G(1.8,q)$ drops the mixed finite difference.
+\end{proof}
+
+\begin{proposition}[Contact and recruitment]\label{geo:contact}
+For perpendicular rows $(i,0,0),(0,j,1)$ with exclusions $X,Y$ and anchors $(1,0,0),(0,1,1)$, a singly bound core at $(1,0,1)$ (exclusion $C$) adds $|(C\setminus X)\cap Y|/v_q$ to pairing release (also its near minus far insertion credit). Adding a second coating at $(0,1,0)$ gives zero mixed increment.
+\end{proposition}
+\begin{proof}
+Distributivity gives $|(C\setminus X)\cap Y|/v_q$. The mixed term measures points in both coating balls outside $X\cup Y$. Since the coating centres share midpoint and separation with the anchor beads, they share the sum of squared distances to any point; lying in both coating balls forces lying in at least one anchor ball.
+
+For exchange at the first anchor (indices $0,1$ per strand), pose $n$ obeys $n\cdot v\le(|v|^2+t^2-s^2)/(2t)$ for displacement $v$ and $(t,s)\in\{(1,1),(.6,.685),(1.4,.685)\}$; for $|v|^2\in\{1,2,3\}$, hard clearance dominates. The far fraction is $3/4$ ($n_x\ge-1/2$). With near/far accepted ratio $r$, conditional mean $M_X=\langle e^{\phi d_X}\rangle$ ($d_X=$ core--DNA overlap$/v_q$), and unloaded far odds $w$, dividing the near/far ratio by its unloaded value and bare response gives
+\[
+ \Gamma=\frac{(1+rwM_N)(1+w)}{(1+wM_F)(1+rw)}.
+\]
+For $w>0$, $\Gamma>1$ iff $r(M_N-1)-(M_F-1)+wr(M_N-M_F)>0$; the initial derivative replaces $M_X-1$ by $\langle d_X\rangle$, whose threshold need not match.
+\end{proof}
+
+\begin{lemma}[Neighbouring beads at a bridge clamp]\label{geo:band}
+For marks at heights $0,2$ (far control $6$), adding neighbours at $\pm e_x$ halves single-anchor solid angle while preserving the entire near capture cone.
+\end{lemma}
+\begin{proof}
+Core clearance gives $|n_x|\le1/2$ and squared patch distances $\ge1+t^2-t$ ($t=.6,1.4$); opposite neighbours lie at distance $\ge\sqrt5$, clearing all hard surfaces, and the nearest outer patch at the opposite mark is $.6$ away. Note~9's cone has $n_z\ge.98049$, hence $|n_x|<.197$, preserving its fraction $f$. At $w=1/4$, unloaded far occupancy drops from $1/5$ to $1/9$. With near dangling/capture integrals $U,V$, far integral $W$ (on the original normalized sphere), allowed fraction $a$, and second-end factor $h$, adding the empty state once gives bare-normalized interaction
+\[
+ \frac{[1+w(U+hV)](1+wa)}{[1+wW][1+w(a-f+hf)]},
+\]
+with a purely geometric cone at $h=1$.
+\end{proof}

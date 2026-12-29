@@ -1,0 +1,22 @@
+# Evidence and limits
+
+Each [entry](RESULTS.md) has a written argument or calculation. Read each result with its own hypotheses. A conditional flag highlights a reduction that needs additional data or a structural assumption for a broader application. A numerical flag identifies a comparison based on approximate inputs or numerical integration. Neither flag is a claim of validation of the underlying physical model. The [checks](CHECKS.md) distinguish exact arithmetic, interval enclosures and regression tolerances.
+
+* The count law cannot identify the response of one fixed edge. The strict finite bound and limiting construction in Note 1 concern a single label. The budget optimum in Note 2 has a parameter restriction. The mismatch bounds in Note 3 leave an optimization gap.
+* Note 4 distinguishes pure crossings, restricted comparisons and global optimization. The narrow interval for spacing eight has its own certificate. The broader two-resolution proposal requires additional potential tables. The two transition gaps and the connection to the late regime remain unresolved.
+* Notes 5, 6 and 12 distinguish observed labels, ties, dominant modes and the chosen optimization rule. A matrix cancellation alone gives no positive graph realization. The stronger construction without intermediate modes remains incomplete. General rigidity for infinite ordinary components and persistence of arbitrary rate ratios on full-dimensional open sets remain open. Finite-prefix stability can use shrinking neighborhoods. A fixed-level identity cannot be differentiated along a moving optimum without the additional terms.
+* Notes 7 and 8 distinguish common input laws, fixed free activity, fixed total number and remote calibration. Six sign brackets establish existence. Further size-curve classifications require the specified finite tests. Fine percentage estimates, relative biases and physical extrapolations have no general error guarantee. The Gaussian formulas have restricted domains at rank loss.
+* In Note 9 the exact box test begins after pose integration. A proof of the displayed integral enclosures is outstanding. Low-density derivatives do not determine the sign at a specified positive loading. Note 10 separates direct contact, bridge-compatible geometry and occupancy at a fixed count.
+* Note 11 gives analytic reductions and a numerical supplement. The numerical screening comparisons do not prove a unique crossing. Reproduction of rounded ratios does not validate a fit or establish physical calibration.
+
+[Formal evidence](FORMALIZATION.md) is indexed separately from the written mathematics. For example, the finite strict bound and nonattainment have checked proofs. Sharpness also needs two convergence inputs. A finite arithmetic check of the pure 8, 7 and 9 scores does not imply optimality over all stationary pairs. The [build record](lean/BUILDS.md) concerns only the included declarations.
+
+The broader potential cover is missing. The intervals (.1825861,.1825876) and (.1826115,.182614), and the connection above .190885, remain unresolved. The additional weak-attachment assumption in 5.14 concerns a genuine positive terminal incidence. In 7.18 the auxiliary suppression estimate applies at p = .2 and w = 1/4. The lattice and coefficient in 7.19 are prescribed inputs.
+
+## What the checks cover
+
+The [item register](FORMALIZATION.md) records 4 exact, 78 partial, 8 conditional, 101 uncovered. The [component audits](lean/BUILDS.md) cover supplied source declarations. The [control pairs](lean/CONTROLS.md) test specific changes to statements. A compiler rejection provides no independent proof of a manuscript claim.
+
+[4.12](RESULTS.md#item-4-12) uses B = 1 and |q − .182598| ≤ 10⁻⁹. [4.13](RESULTS.md#item-4-13) restricts the interface comparison to gaps 7, 8 and 9. The chord test in [4.14](RESULTS.md#item-4-14) is conditional. [5.13](RESULTS.md#item-5-13) uses local Lipschitz control of the log rate in addition to seed contraction. [6.9](RESULTS.md#item-6-9) permits a different finite topology for each prescribed pair. At [8.17](RESULTS.md#item-8-17) the intermediate lower bound is 1.028 and the conclusion exceeds 1.010 for the specified independent pools.
+
+General L and unrestricted P1–P3 remain open. The [obstruction implication](FORMALIZATION.md#obstructions-02) assumes its local H1–H3. The [Note 9 test](FORMALIZATION.md#item-9-2) leaves the geometric integral enclosures open.

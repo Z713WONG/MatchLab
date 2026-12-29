@@ -1,0 +1,343 @@
+\section{Linkage, correlated bridges and finite pools}
+Which responses are determined by occupancy counts? We separate energy changes, Gaussian contour correlations and competition for a finite pool.
+
+Geometric examples use the model and volume formula of \emph{When do crowders favour a two-ended bridge?} (the sole prerequisite for local kernels): bead diameter $1$, bead separation $s$, crowder diameter $q$, bath loading $j\in\{0,\phi\}$ (reservoir density $\times$ crowder volume $v$), bare remote binding odds $w$, free energies in $k_BT$.
+
+\subsection{Four sectors and energy switches}
+
+\begin{proposition}[Supply reweighting and response]\label{po:response}
+For sectors $X\in\{N,F\}$ (near, far) with finite positive restricted partition sums $Z_X$, set $O=Z_N/Z_F$ and $\Delta a=a_N-a_F$. In a protein ensemble with finitely many bound counts $m$, activity $z>0$, and weights $z^m d\omega\,e^{jV/v}$ ($V$ released volume in the specified convention),
+\begin{gather*}
+ \frac{O(rz,j)}{O(z,j)}=\frac{\mathbb E_N r^m}{\mathbb E_F r^m},\qquad
+ d\log O=\Delta\mathbb E m\,d\log z+\Delta\mathbb E(V/v)\,dj,\\
+ \partial_j\partial_{\log z}\log O=\partial_{\log z}\partial_j\log O=\Delta\operatorname{Cov}(m,V/v),
+\end{gather*}
+assuming bounded volumes or locally integrable domination through second derivatives, with common support and measure.
+\end{proposition}
+\begin{proof}
+Dividing restricted sums yields the conditional generating functions; log differentiation pulls down $m$ and $V/v$, and differentiating normalization produces the covariance in either order. Fixed free concentration includes isolated core volumes in the reference for $V$; fixed chemical potential subtracts $m$ such volumes (matching the prerequisite's insertion factor). Along a general smooth path both differential terms must be integrated.
+
+For protein-available ($H$) vs.\ bare ($e$) ensembles, set $\Gamma=O_{H,\phi}O_{e,0}/(O_{H,0}O_{e,\phi})$. At constant $z$, $\log\Gamma$ integrates the difference of volume responses over $[0,\phi]$; a single local cross derivative does not fix it. For bare odds $1$ and $O_H=(1+2ze^{2j})/(1+ze^j)$ at $z=1$, $O_H$ increases for all $j\ge0$ (near occupancy $>$ far), yet $\partial_j\partial_{\log z}\log O_H=4e^{2j}/(1+2e^{2j})^2-e^j/(1+e^j)^2<0$ for large $j$. These are classical binding-polynomial linkage identities.
+\end{proof}
+
+\begin{proposition}[Empty states and transparent cores]\label{po:empty}
+Let $e_{Xj}>0$ be the empty-target probability in the protein ensemble and $O^E_j$ the odds restricted to empty target. Then
+\[
+ \Gamma=\frac{e_{F\phi}e_{N0}}{e_{N\phi}e_{F0}}
+ \frac{O^E_\phi/O_{e,\phi}}{O^E_0/O_{e,0}}.
+\]
+For a crowder-transparent protein with conditional protein factor $A$ at fixed shape and bare crowded/zero-bath ratio $C$, $\Gamma=T_N/T_F$ where
+\[
+ T_X=1+\frac{\operatorname{Cov}_X(C,A)}{\mathbb E_X C\,\mathbb E_X A}
+\]
+under the normalized bare zero-bath shape law of sector $X$.
+\end{proposition}
+\begin{proof}
+Restricting each protein sum to empty multiplies by $e_{Xj}$; the occupancy ratio suffices iff $O^E_\phi/O_{e,\phi}=O^E_0/O_{e,0}$ (e.g.\ doubling every bare near weight in both baths achieves this without $O^E_j=O_{e,j}$). In the transparent model the four relative sector sums are $1,\mathbb E C,\mathbb E A,\mathbb E(CA)$, yielding $\Gamma=T_N/T_F$. Single-shape clamps force $\operatorname{Cov}_X=0$. Two equiprobable near shapes with $(C,A)\in\{(1,1),(3,1+z)\}$ and one far shape $(2,1)$ give $\Gamma=(4+3z)/(4+2z)$, equal to $7/6$ ($z=1$) and $5/4$ ($z=2$), switch ratio $15/14$. Neutrality needs only $T_N=T_F$ and allows substantial shape dependence.
+\end{proof}
+
+\begin{lemma}[One-molecule sign polynomial]\label{po:one}
+If empty ratios cancel and bound coefficients relative to empty are $a_j\ge0$ (near) and $b_j\ge0$ (far), scaling both baths by $t>0$ gives
+\[
+ \operatorname{sgn}(\Gamma-1)=\operatorname{sgn}(A+tB),\qquad
+ A=a_\phi+b_0-a_0-b_\phi,\quad B=a_\phi b_0-a_0 b_\phi.
+\]
+\end{lemma}
+\begin{proof}
+Factor $t$ from $(1+ta_\phi)(1+tb_0)-(1+ta_0)(1+tb_\phi)$. A positive crossing exists iff $AB<0$, at $t=-A/B$ with direction $\operatorname{sgn}B$; if one of $A,B$ vanishes, the other fixes the sign (both zero gives identical neutrality). No division by $b_j$ is needed (allowing absent far binding); $t=0$ is neutral. Scaling only the crowded bath instead yields $(1+ta_\phi)(1+b_0)-(1+a_0)(1+tb_\phi)$, an affine test with generally nonzero constant.
+\end{proof}
+
+\begin{theorem}[Switching several contacts]\label{po:switch}
+Let a common energy change multiply each weight by $e^{dB}$ where $B\in\{0,\dots,m\}$ counts switched contacts, and set $Dg=g_{N\phi}-g_{F\phi}-g_{N0}+g_{F0}$. With fixed supplies during the switch and intermediate tilt $e^{\lambda B}$,
+\[
+ \log(\Gamma_{\rm on}/\Gamma_{\rm off})
+ =D\log\mathbb E_{\rm off}e^{dB}
+ =-D\log\mathbb E_{\rm on}e^{-dB}
+ =\int_0^d D\mathbb E_\lambda B\,d\lambda.
+\]
+\end{theorem}
+\begin{proof}
+Each expectation is a restricted partition ratio (bare factors cancel); differentiating the finite generating polynomial yields the integral. A concurrent activity scaling by $r$ inserts $r^m$ ($m$ the exchanged molecule count; $r^{-m}$ on reversal), and a smooth energy intervention uses its full Boltzmann ratio.
+
+Set $a=1-e^{-d}$, $t=e^d-1$; the binomial theorem gives $\mathbb E_{\rm on}e^{-dB}=\sum_k(-a)^k\mathbb E_{\rm on}\binom Bk$. With no far counts and $B\le1$, $\Gamma_{\rm on}/\Gamma_{\rm off}=(1-ap_0)/(1-ap_\phi)$ ($p_j$ the on-state near fraction). For $B\le2$, $\mu=\mathbb E B$, $Q=\Pr(B=2)$, and $\delta=(\text{crowded}-\text{bare})$ in the near protein ensemble, $\operatorname{sgn}(\Gamma_{\rm on}/\Gamma_{\rm off}-1)$ for $d>0$ equals $\operatorname{sgn}(\delta\mu_{\rm on}-a\delta Q_{\rm on})=\operatorname{sgn}(\delta\mu_{\rm off}+t\delta Q_{\rm off})$. Fixed off-ensemble crosses iff coefficients have opposite signs; fixed on-ensemble has a finite crossing iff $\delta Q_{\rm on}\ne0$ and $0<\delta\mu_{\rm on}/\delta Q_{\rm on}<1$ (zero slope gives constant sign). For any finite $m$, domination of all off-state upper tails (at least one strict) implies enhancement by summing against $e^{dk}-e^{d(k-1)}>0$.
+\end{proof}
+
+\begin{example}[Independent information in the first two moments]\label{po:moments}
+Take uncrowded near on-weights $(4,8,4)$ by count, no far bridges, $d=\log 2$. Accessible-cell multipliers $(2,2,2),(2,1,2),(4,1,2)$ give crowded on-weights $(8,16,8),(8,8,8),(16,8,8)$, with means $(1,1,3/4)$, two-contact probabilities $(1/4,1/3,1/4)$, and ratios $\Gamma_{\rm on}/\Gamma_{\rm off}=1,27/28,9/11$: neither moment alone suffices. Off-weights $(1,1,1)$ vs.\ $(5,1,4)$ give ratio $3(5+z+4z^2)/[10(1+z+z^2)]$ at $z=e^d$, equalling $69/70,1,73/70$ at $z=2,5/2,4$: finite strengthening can change sign.
+\end{example}
+
+\begin{proposition}[Canonical insertion and the dilute slope]\label{po:insert}
+Hold the host and total protein count $m$ fixed. For $n$ crowders in volume $V$ (with $dc$ position $\times$ normalized internal measure, $s_0$ internal/thermal factors, and $1/m!$ in $dH_m$), set
+\[
+ Z_X(m,n)=\frac{s_0^n}{n!}\int_X dH_m\int e^{-U_{m,n}}\prod_i dc_i,\qquad
+ a_X(m,n)=\mathbb E_{X,m,n}\frac1V\int e^{-\Delta U}\,dc.
+\]
+Assume positive finite sectors and that adding a particle cannot restore a forbidden configuration. Then $\Gamma(n)=O_m(n)O_0(0)/(O_m(0)O_0(n))$ satisfies
+\[
+ \log\Gamma(n)=\sum_{k=0}^{n-1}\log\frac{a_N(m,k)a_F(0,k)}{a_F(m,k)a_N(0,k)}.
+\]
+\end{proposition}
+\begin{proof}
+Separating the last integral gives $Z_X(m,k+1)/Z_X(m,k)=s_0Va_X(m,k)/(k+1)$, which telescopes to the identity. Hard interactions average accessible fractions; soft ones average $e^{-\Delta U}$ at fixed old coordinates. For repulsive insertions with $\le d_i$ obstacles at step $i$, forbidden region volume $b$, and exterior pair cost $\le U_*$, union-bounding gives $(1-d_ib/V)_+e^{-d_iU_*}\le a_X\le1$.
+
+In a grand-canonical crowder bath $\sum_n(z/s_0)^nZ_X(m,n)$ (convergent near $0$), the initial log-interaction slope is $V[a_N(m,0)-a_F(m,0)-a_N(0,0)+a_F(0,0)]$. Accessible counts $(6,3,10,6)$ in a $12$-cell box (cell volume $v$) give slope $-v$ yet first canonical step $6/5$. Averaging odds over a bath requires the far-sector count law (factoring the far partition out of the numerator sum).
+\end{proof}
+
+\subsection{Several distinct pairs on one chain}
+
+Let $I_i$ be forward contour intervals of lengths $\ell_i$ on an ideal Gaussian chain with distinct endpoints; displacements $r_i\in\mathbb R^3$ in bead units, $s_i=|r_i|$, $x_i=\ell_i L_K/\sigma^2$, $v_i=x_i/3$. Independent increments give
+\[
+ \operatorname{Cov}(r_{ia},r_{jb})=\delta_{ab}\sqrt{v_iv_j}\,R_{ij},\qquad
+ R_{ij}=|I_i\cap I_j|/\sqrt{\ell_i\ell_j}.
+\]
+Distinct endpoints make the normalized interval indicators linearly independent ($R\succ0$); we allow any fixed $R\succ0$.
+
+Assume product local weights (no shared site, no inter-pair exclusion): bounded compactly supported radial bridge weights $T_i\ge0$ ($\int T_i>0$) and nonbridge weights $1+U_i\ge0$. In the fixed-free two-site model, $T_i=B_j/(1+wM_j)$ and $1+U_i=N_j/(1+wM_j)$ ($U_i=-1$ for $s_i<1$). For bridged set $S$, define
+\[
+ Z_S=\mathbb E\prod_{i\in S}T_i\prod_{i\notin S}(1+U_i),\qquad
+ \Omega_n=\frac{Z_{[n]}Z_\varnothing}{Z_{[n-1]}Z_{\{n\}}}
+\]
+(last bridge odds given all earlier present divided by those given all absent).
+
+\begin{theorem}[Determinants and the first two length corrections]\label{po:det}
+Set $Q_m=R_{[m]}^{-1}$, $D_S=\det R_S$, $D_m=D_{[m]}$, $D_0=1$, $c=R_{[n-1],n}$,
+\[
+ L=(D_{n-1}/D_n)^{3/2}=(1-c^TQ_{n-1}c)^{-3/2},\quad
+ \sigma_i=\frac{\int_0^\infty s^4T_i\,ds}{\int_0^\infty s^2T_i\,ds},\quad
+ u_i=3^{3/2}\sqrt{2/\pi}\int_0^\infty s^2U_i\,ds,
+\]
+$\kappa_i=(Q_n)_{ii}-(Q_{n-1})_{ii}$ ($i<n$), $\kappa_n=(Q_n)_{nn}-1$. For fixed $n,R,T_i,U_i$ as $X=\min_i x_i\to\infty$,
+\begin{align*}
+ \log\Omega_n={}&\log L-\frac32\sum_i\frac{\kappa_i\sigma_i}{x_i}
+ -(L-1)\frac{u_n}{x_n^{3/2}}\\
+ &-\sum_{i<n}\bigl[(1-R_{in}^2)^{-3/2}-1\bigr]\frac{u_i}{x_i^{3/2}}+O(X^{-2}).
+\end{align*}
+All $\kappa_i\ge0$; if $c=0$ then $\Omega_n=1$ identically.
+\end{theorem}
+\begin{proof}
+Expanding $\prod_{i\notin S}(1+U_i)$, the $U$-free term uses the $S$-marginal density
+\[
+ D_S^{-3/2}e^{-W}\prod_{i\in S}(2\pi v_i)^{-3/2},
+ \qquad
+ W=\sum_{i,k\in S}\frac{(R_S^{-1})_{ik}\,r_i\cdot r_k}{2\sqrt{v_iv_k}}=O(X^{-1})
+\]
+on support. By isotropy, mixed terms vanish under normalized $T_i\,d^3r_i$, giving log correction $-\frac32\sum_{i\in S}(R_S^{-1})_{ii}\sigma_i/x_i+O(X^{-2})$.
+
+Each single-$U_j$ term adds relative contribution $(D_S/D_{S\cup\{j\}})^{3/2}u_jx_j^{-3/2}+O(X^{-5/2})$ (using $\int|U_j|$, valid even if $u_j=0$); each extra $U$ factor costs $O(X^{-3/2})$. Taking logs and forming $\Omega_n$ cancels $T$-masses and yields the expansion. Block inversion with Schur complement $d=1-c^TQ_{n-1}c>0$ gives $\kappa_i=(Q_{n-1}c)_i^2/d\ge0$ ($i<n$) and $\kappa_n=1/d-1\ge0$ (conditional variance of $r_n$ is $v_nd$). When $c=0$, Gaussian and weights factor across the cut, giving $\Omega_n=1$.
+\end{proof}
+
+\begin{corollary}[Adjacent overlaps and cumulative linkage]\label{po:adjacent}
+For tridiagonal $R$ with off-diagonals $f_i$,
+\[
+ D_0=D_1=1,\qquad D_m=D_{m-1}-f_{m-1}^2D_{m-2},\qquad d_m=D_m/D_{m-1}=1-f_{m-1}^2/d_{m-1}.
+\]
+Unit intervals starting at $0,1/2,7/6$ give limiting factors $8/(3\sqrt3)$ and $(27/23)^{3/2}$. The product of limiting factors through $m$ is $D_m^{-3/2}$.
+\end{corollary}
+\begin{proof}
+Expanding along the last row and column gives the recurrence ($D_2=3/4$, $D_3=23/36$); the product telescopes to $D_m^{-3/2}$, matching $Z_{[m]}$ divided by the product of isolated bridge masses and marginal peak densities.
+\end{proof}
+
+\begin{proposition}[Sign at large lengths]\label{po:long}
+In the two-site geometry at fixed $q>0$, $\sigma_i$ strictly decreases in loading $j$ on $[0,.2]$, and on $[0,\infty)$ for $q\le2$. If $c\ne0$ and lengths grow in fixed positive proportions, $\log\Omega_n(\phi)-\log\Omega_n(0)>0$ eventually for $\phi>0$.
+\end{proposition}
+\begin{proof}
+On capture given $s$, $y=d^2/2$ has density $\propto e^{jG(s,d)}$ on $[\max(1,s-1)^2/2,(1+s^2-(s^2+1.490775)/1.4)/2]$. Both endpoints increase weakly in $s$ and $G$ decreases in $(s,d)$ (clipped-bisector formula), strictly near $s_-$ where $d=1$ and the $BC$ bisector exposes positive disc area. Hence the $j$-tilted mean of $s^2$ is strictly smaller than at $j=0$ (Lemma~\ref{po:order}), making all $1/x_i$ terms in $\log(\Omega_n(\phi)/\Omega_n(0))$ nonnegative with at least one strictly positive; for fixed length proportions these dominate $O(X^{-3/2})$ (an $X$-only remainder does not suffice without scale comparison).
+
+For monotonicity between positive loadings, in $(s^2/2,y)$ the joint capture density is $\propto e^{jG}$, so $\partial_j\sigma_i=\operatorname{Cov}(s^2,G)$. For $q\le2$, the $AB$ lens lies inside the core ball on capture (prerequisite's equal-length calculation), so $G=f+L(d)$ depends only on $d$; shifting both truncation endpoints right strictly shifts the conditional mean of $G$ down across a nonconstant part. For $q>2$, linearly reparametrize the conditional $y$-interval by $u\in[0,1]$; the derivative $G_s^*\le0$ along fixed $u$. Differentiating the conditional mean $m(s)$ (bounded side derivatives, piecewise smooth endpoints) gives
+\[
+ m'(s)=\mathbb E\bigl[(1+j(G-m(s)))G_s^*\mid s\bigr]\le0
+\]
+since conditional $G$-range $\le f\le1.75$ and $j\le.2$, with strictness near $s_-$. Thus $\operatorname{Cov}(s^2,m(s))<0$.
+\end{proof}
+
+\begin{lemma}[Ordered measures]\label{po:order}
+For probability $\nu$ on an interval, integrable $h\ge0$ ($\mathbb E_\nu h>0$), and bounded nondecreasing $a$,
+\[
+ \mathbb E_{h\nu}a-\mathbb E_\nu a
+ =\frac{\int(a(s)-a(t))(h(s)-h(t))\,d\nu(s)d\nu(t)}{2\mathbb E_\nu h}.
+\]
+Thus a nondecreasing likelihood ratio increases $\mathbb E a$, strictly if $a$ is strictly increasing and $h$ is nonconstant a.e.
+\end{lemma}
+\begin{proof}
+Expand using two independent draws; nonconstant $h$ separates two positive-measure sets. For ratios $\int F_\phi\,d\nu'/\int F_0\,d\nu'$, take baseline $\propto F_0\,d\nu$, $a=F_\phi/F_0$, $h=d\nu'/d\nu$ (equality of normalized laws on the window is the equality case; decreasing $a$ reverses order). For the true-bridge kernel vs.\ $j=0$, $a$ decreases (strictly on capture at $q=2$), though this alone yields no monotonicity for four-integral quotients or arbitrary persistence lengths.
+\end{proof}
+
+\begin{lemma}[Rank loss and nonuniformity]\label{po:rank}
+For support radii $\le A$ and smallest eigenvalue $\lambda=\lambda_{\min}(R)>0$, the pure-bridge log remainder is $\le(3nA^2/(\lambda X))^2/32$. If $(3/(2\pi))^{3/2}\int|U_i|\le C$, the total magnitude of $U$-terms relative to the leading product is $\le(1+C(\lambda X)^{-3/2})^n-1$. Singular covariances can alter the leading power.
+\end{lemma}
+\begin{proof}
+Since $W\in[0,3nA^2/(2\lambda X)]$, the log-MGF second derivative is a tilted variance $\le(\text{range})^2/4$, integrating to the first bound. Each conditional variance factor is $\ge\lambda$; bounding marginals by their peaks and summing the binomial gives the second. Both permit leading asymptotics when $n/(\lambda X)\to0$ without a fixed-$n$ error constant. Outside distinct endpoints, two independent $O(X)$ increments and their sum have only two vector densities, yielding $O(X^{-3})$ for positive continuous shell kernels (angles near $120^\circ$) with coefficient involving $\int T_1(r)T_2(t)T_3(|r+t|)\,d^3r\,d^3t$, which need not factor.
+\end{proof}
+
+\begin{lemma}[Radial generating function]\label{po:laguerre}
+For three Gaussian intervals with $R_{12}=a$, $R_{23}=b$, $R_{13}=0$, set $Y_i=s_i^2/(2v_i)$ and $\sum_{j\ge0}L_j(y)z^j=(1-z)^{-3/2}e^{-yz/(1-z)}$. Then $\mathbb E[L_k(Y_1)L_j(Y_2)L_l(Y_3)]=0$ unless $j=k+l$, where it equals $(3/2)_j\binom jk a^{2k}b^{2l}/j!$.
+\end{lemma}
+\begin{proof}
+Tilting by $e^{-\sum t_iY_i}$ changes precision to $R^{-1}+\operatorname{diag}(t_i)$, integrating to $\det(I+R\operatorname{diag}(t_i))^{-3/2}$. Setting $t_i=z_i/(1-z_i)$ and multiplying by $\prod(1-z_i)^{-3/2}$ yields $(1-a^2z_1z_2-b^2z_2z_3)^{-3/2}$. Local Gaussian domination justifies coefficient matching without requiring convergence for arbitrary kernel expansions.
+\end{proof}
+
+\subsection{A fixed stock of dimers}
+
+\begin{theorem}[The open-target criterion]\label{po:threshold}
+Divide closed/open odds in each bath by bare odds, assuming empty-target odds match bare odds up to a bath-independent factor. Let the remaining pool have sector-independent weights $Q_j(m)$ and the target take one molecule with weights $t_j$ (open) and $t_jL_j$ (closed). For total $M\ge1$ and positive weights, actual open occupancy is $p_j=t_jQ_j(M-1)/(Q_j(M)+t_jQ_j(M-1))$ and
+\[
+ \Gamma=\frac{1+p_\phi(L_\phi-1)}{1+p_0(L_0-1)}.
+\]
+Enhancement ($\Gamma>1$) holds iff $p_\phi>p_0(L_0-1)/(L_\phi-1)$ ($L_\phi>1$), reversed for $L_\phi<1$, or $p_0(L_0-1)<0$ ($L_\phi=1$).
+\end{theorem}
+\begin{proof}
+Divide $Q_j(M)+t_jL_jQ_j(M-1)$ by its $L_j=1$ value; Proposition~\ref{po:empty} removes the background factor. Subtracting the positive denominator gives all three criteria (equality is neutral; thresholds outside $[0,1]$ give no crossing).
+\end{proof}
+
+\begin{calculation}[Open occupancy versus remote calibration]\label{po:reference}
+At $s=q=2$, $\phi=p_0=.2$, $u=e^{8.65}$, the threshold rounds to $.156546736$.
+\end{calculation}
+\begin{proof}
+With $L_0=J$, $L_\phi=S_\phi/M_\phi$, the midpoint/trapezoid sums of \texttt{bridge\_check.py} give
+\[
+ .1565467355<\frac{J-1}{5(S_\phi/M_\phi-1)}<.1565467365.
+\]
+Setting $M=1$, $Q_j(1)=Q_j(0)=1$, $t_j=p_j/(1-p_j)$ with crowded $p_\phi=3/20$ or $9/50$ (or exact threshold) realizes both strict signs and neutrality by adjusting open target weight; varying bare calibration at fixed chemical potential follows a different path.
+\end{proof}
+
+\begin{theorem}[Calibrated finite-pool bounds]\label{po:pool}
+For $M\ge1$ dimers, $S\ge1$ identical remote sites, free one-particle weight $F>0$, and occupied weight $b>0$, set
+\[
+ Q_{m,r}=[z^m]e^{Fz}(1+bz)^r=\sum_{k=0}^{\min(m,r)}\binom rk b^k\frac{F^{m-k}}{(m-k)!}.
+\]
+Changing $b$ from $1$ to $b_\phi>1$ at fixed $F$: calibrating remote occupancy to $p_0=1/5$ has a unique finite $F$ iff $M>S/5$, and then
+\[
+ p_0<p_\phi\le\frac{b_\phi}{4+b_\phi},\qquad
+ b_\phi^{-1}<\frac{\mathbb E_\phi N_{\rm free}}{\mathbb E_0 N_{\rm free}}<1.
+\]
+The upper occupancy bound is attained iff $S=1$; both occupancy bounds are sharp.
+\end{theorem}
+\begin{proof}
+Choosing $k$ occupied sites and ideal factorials for the rest gives $Q_{m,r}$ (isolated insertion factors $e^{-jcM}$ cancel globally for equal cores). With occupied count $K$, $p=\mathbb E K/S$ satisfies $\partial_{\log(b/F)}\mathbb E K=\operatorname{Var}K>0$ with limits $0$ and $\min(1,M/S)$, proving unique calibration and strict monotonicity.
+
+Conditioning on an empty target leaves $S-1$ sites:
+\[
+ \frac p{1-p}=b\frac{Q_{M-1,S-1}}{Q_{M,S-1}}=\frac bF\mathbb E_{M,S-1}N_{\rm free}.
+\]
+This conditional free mean decreases in $b$ (strictly for $S>1$), yielding the upper bound (attained at $S=1$). Taking $S=5M-1$ forces $p_\phi\downarrow1/5$ by capacity; fixed $S$ and $M\to\infty$ ($\mathbb E_{M,S-1}N_{\rm free}\in[M-S+1,M]$, $F/M\to4$) attains the upper limit.
+
+For unconditional free mean $H_m=FQ_{m-1,S}/Q_{m,S}$, $\partial_{\log b}\log(bH_m)=H_m-H_{m-1}>0$: the unnormalized free-count ratio at $v$ for $m$ vs.\ $m-1$ is $b(S-m+1+v)/(m-v)$, strictly increasing on common support (lost endpoint left, new right), forcing a single sign change after normalization. Integrating and combining with decreasing $H_M$ gives the free-count bounds.
+\end{proof}
+
+\begin{corollary}[A spatially integrated target]\label{po:integrated}
+If only the target varies with $s$ with occupied weight $t_j(s)$, let $R_{Xj}$ be the bare conditional mean of $t_j(s)/b_j$ in sector $X\in\{C,O\}$. At remote occupancy $p_j$, odds divided by bare odds and actual sector occupancy are
+\[
+ H_j(p_j)=\frac{1+p_j(R_{Cj}-1)}{1+p_j(R_{Oj}-1)},\qquad
+ \frac{p_jR_{Xj}}{1+p_j(R_{Xj}-1)}.
+\]
+\end{corollary}
+\begin{proof}
+Given remote count $K=k$, the target is occupied with probability $k/S$, reweighting $K=k$ by $1+(k/S)(R_{Xj}-1)$; normalizing gives both formulas (and free counts via $M-k$). With $H=H_0(p_0)$ and $D=1+p_\phi(R_{O\phi}-1)>0$,
+\[
+ HD(\Gamma-1)=1-H+p_\phi[R_{C\phi}-1-H(R_{O\phi}-1)],\qquad
+ D^2H_\phi'(p_\phi)=R_{C\phi}-R_{O\phi}
+\]
+(zero linear coefficient leaves $1-H$; negative derivative reverses endpoints). For $M=S=2$, $(F+1)/(F^2/2+2F+1)=1/5$ gives $F=3+\sqrt{17}$, with sector weights $F^2/2,Fb_j,Fb_jR_{Xj},b_j^2R_{Xj}$ (free counts $2,1,1,0$), a finite reference even when open angular weight differs from its remote limit.
+\end{proof}
+
+\begin{proposition}[Uniform enhancement for the independent pool]\label{po:bound}
+In the Gaussian two-site geometry at $q=2$, $\phi=p_0=.2$, $u=e^{8.65}$, $x\ge125$, with $b_j=M_j$ and $t_j(s)=S_j(s)$, every calibrated independent pool has $\Gamma>1.010$.
+\end{proposition}
+\begin{proof}
+Set $h=2.085$, $a=e^{-3h^2/250}$, $V=(h^3-1)/3$. In capture coordinates, the zero-bath bridge integral is at least
+\[
+ I=au\int_1^{1.085}\frac d4\bigl[(1+d)^2-3.5d^2-.2269375\bigr]\,dd
+ =\frac{au}{4}\Bigl[\frac{.7730625d^2}{2}+\frac{2d^3}{3}-\frac{5d^4}{8}\Bigr]_1^{1.085}>16.53.
+\]
+Dangling integral and bare closed mass are each $\le V$, so $I/(I+V)>.860$ and $R_{C0}\ge I/V>6.15$ (both bounds increase in $I$ and decrease in leftover mass). Since $e^{-3s^2/(2x)}\ge a$ on $[1,h]$ for $x\ge125$, the bare closed fraction below $1.5$ is $\le c=(1.5^3-1)/(3Va)$. Splitting the bare conditional mean $E_{C0}$ at $1.5$ using decreasing $L(s)=(6+s)(3-s)^2/16$ on $[1,3]$ (and the fact that the remotely normalized bound integrand gains $\ge1$ everywhere and $\ge e^{L(1.085)/5}$ on capture) gives
+\[
+ E_{C0}e^{\phi L(s)}\le ce^{.35}+(1-c)e^{L(1.5)/5}<1.293,\qquad
+ \frac{R_{C\phi}}{R_{C0}}\ge\frac{1+.860(e^{L(1.085)/5}-1)}{1.293}>1.028.
+\]
+(For decimals: sum $\exp(y/64)$ through degree $19$, error $\le2(1/4)^{20}/20!$ for $|y|\le16$, square six times.)
+
+In the open sector, $R_{O0}=1$ and only $s<4$ contributes excess; with $k=4(3/2)^{3/2}/\sqrt\pi$, $\pi>3.14159$, $125^{3/2}>1397.54$, the open denominator increases in $x$ from a positive lower endpoint and
+\[
+ 0\le R_{O\phi}-1\le\frac{(M_\phi-1)M_\phi(4^3-h^3)}{3(125^{3/2}/k-h^3/3)}<.03260.
+\]
+Thus $R_{C\phi}>R_{O\phi}$, so $H_\phi$ increases in $p_\phi$; since $y/(4+y)$ increases in $y$, evaluating at $p_\phi\ge.2$ with $.028$ gives
+\[
+ \Gamma\ge\frac{1+.028(6.15)/(4+6.15)}{1+.2(.03260)}>1.010.
+\]
+\end{proof}
+
+\begin{example}[Identical counts and opposite responses]\label{po:signs}
+Take shapes $C,L,F$ ($L,F$ open) with bare weights $(1,1,1)$ and $(2,1,1)$ in the two baths, $30$ dimers, ideal free weight $120$, target weight $b=1,3/2$, spectator weight $v=1$ (bath $0$) and $v=b+\eta h$ (bath $\phi$), $h=(1/2,-1,0)$, $\eta=\pm1$, one dimer per site, joint occupancy multiplied by $30/29$. Dividing by $120^{30}/30!$ yields $(1+b/4)(1+v/4)$ ($30\cdot29(30/29)/120^2=1/16$). Conditional target vacancy is $4/(4+b)$ and bare-weighted mean of $h$ vanishes in bath $\phi$, giving identical count laws $(16,8,1)/25$ and $(64,48,9)/121$, yet crowded closed/open odds $2(4+b+\eta/2)/(8+2b-\eta)$ yield $\Gamma=5/6$ and $6/5$, isolating the unmatched empty-state term.
+\end{example}
+
+\subsection{Two occupancies and a second contour interval}
+
+\begin{theorem}[Two supply crossings without numerical pose averages]\label{po:two}
+Fix two sites at distance $2$ (near) and $12$ (far), $q=2$, $\phi=.2$, $u=e^{8.65}$, $w=1/4$. Singletons use uniform sphere charts at their anchors; a bridge averages the two directed capture charts; poses facing a vacant accessible partner count as bridge; with both sites occupied, patches may face occupied sites while cores clear each other. Scaling only crowded free supply by $t\ge0$ gives exactly two positive simple crossings of $\Gamma=1$, one on each side of $1$ (also with full-weight bridge charts).
+\end{theorem}
+\begin{proof}
+Set $f_b=[1-(4+1.490775)/5.6]/2$, $d_0=23/24$, $M=e^{.35}$, $\gamma=1$ (half charts) or $2$ (full). The first core's distance $d\in[1,3]$ from the opposite anchor has density $d/4$; the second core collides on fraction $(1-d/2)/2$ ($d<2$), rejection $\int_1^2 d(1-d/2)\,dd/8=1/24$. Label permutations cancel $1/2!$. Dividing out bare weight gives near/far polynomials $1+w[2(1-f_b)+\gamma uf_b]+w^2d_0$ and $(1+w)^2$ (quotient $O_0$) at $j=0$, and
+\[
+ 1+tw(2I_{\phi,D}+\gamma uI_{\phi,B})+t^2w^2d_\phi,\qquad (1+twM)^2
+\]
+at $j=\phi$. Volume saving is at most two isolated volumes ($d_\phi\le d_0e^{.4(1.5)^3}$) and $I_{\phi,B}\ge Mf_b$. Using $5710<u<5711$, $1.419<M<1.420$:
+\[
+ \Gamma(0)=1/O_0<1,\qquad
+ \Gamma(1)\ge\frac{1+w\gamma uf_bM}{(1+wM)^2O_0}>1.13,\qquad
+ \Gamma(\infty)\le\frac{d_0e^{1.35}}{M^2O_0}<.19.
+\]
+Hence the quadratic sign polynomial has two distinct simple roots (in general, a positive denominator allows $\le2$ unless identically zero; linear $\le1$, nonzero constant $0$, zero discriminant double root without sign change).
+
+Dropping quadratic terms gives the symmetric one-dimer limit (far sum $1+2twM$); keeping one anchor recovers $1+tw(I_{\phi,D}+uI_{\phi,B})$ vs.\ $1+twM$. As $t\to\infty$, bridge probability vanishes in the double-occupancy model (degree $1$ vs.\ $2$).
+\end{proof}
+
+\begin{proposition}[Sign test for a competing pair]\label{po:pair}
+Take $x=125$, $q=4$, $\phi=.2$, $u=e^{8.65}$, $w=1/4$, distinct target and background pairs with correlation $\rho$ and background affinity multiplier $\lambda$. For $M$ dimers, let $S_{Xj},T_{Xj},P_{Xj}$ be bare conditional means of $S_j(s),S_j(t),S_j(s)S_j(t)$ under the joint Gaussian weighted by $E_j(s)E_j(t)$ for target closed/open ($X=C,O$), with $w$ the reciprocal free one-particle weight after isolated insertion factors cancel. Then
+\begin{align*}
+ A_{Xj}&=1+MwS_{Xj}+\lambda\bigl[MwT_{Xj}+M(M-1)w^2P_{Xj}\bigr],\\
+ B_j&=A_{Oj}+\bigl[MwS_{Oj}+\lambda M(M-1)w^2P_{Oj}\bigr](S_{Cj}/S_{Oj}-1)
+\end{align*}
+give $\Gamma=A_{C\phi}A_{O0}/(A_{C0}A_{O\phi})$ and the open-occupancy surrogate (replacing $A_{Cj}$ by $B_j$). For $(M,\rho)=(1,1/2)$ and $(2,3/4)$, verified lower bounds on the sign-polynomial coefficients (constant first) are:
+\[
+\begin{array}{c|ccc|ccc}
+ &\multicolumn{3}{c|}{\text{full}}&\multicolumn{3}{c}{\text{surrogate}}\\
+ 1&.648&.025&.00034&.646&.019&0\\
+ 2&1.35&1.08&.299&1.34&.858&.233
+\end{array}
+\]
+Both interactions exceed $1$ for all finite $\lambda\ge0$; as $\lambda\to\infty$, only the $M=1$ surrogate tends to $1$, the other three limits exceeding $1$.
+\end{proposition}
+\begin{proof}
+Factorial ratios weight $1$- and $2$-site occupancy by $Mw$ and $M(M-1)w^2$; target-bearing terms in $A_{Oj}$ divided by $A_{Oj}$ give open occupancy, proving $A_{Xj}$ and $B_j$. Subtracting $A_{C0}A_{O\phi}$ from $A_{C\phi}A_{O0}$ (and with $B_j$ for surrogate) yields sign polynomials whose positive bounds prove the claim. At $M=1$, $B_j$ and $A_{Oj}$ share the linear term, so the surrogate quadratic coefficient vanishes identically. At $\rho=0$ (independence: $T_{Cj}=T_{Oj}$, $P_{Xj}=S_{Xj}T_{Oj}$) or $\lambda=0$, full and surrogate agree exactly; no relative-bias bound follows in general.
+\end{proof}
+
+\subsection{Certified Gaussian calculations}
+
+\begin{calculation}[Finite lengths and affinity coefficients]\label{po:cert}
+At $q=2$, $\phi=.2$, $u=e^{8.65}$, $w=1/4$, $x_i=125$, the intervals of Corollary~\ref{po:adjacent} satisfy
+\begin{align*}
+ -.00237564&<\log(\Omega_2(\phi)/\Omega_2(0))<-.00174595,\\
+ -.00143585&<\log(\Omega_3(\phi)/\Omega_3(0))<-.00033489,
+\end{align*}
+with $u_i$ increasing—both signs opposite to the eventual signs of Proposition~\ref{po:long}. At $q=4$, the bounds of Proposition~\ref{po:pair} hold.
+\end{calculation}
+\begin{proof}
+Implemented in \texttt{gaussian\_check.py} using \texttt{bridge\_check.py} fixed-point arithmetic.
+
+\emph{Single radii.} Set $v_*=125/3$, $c_*=\sqrt{2/\pi}\,v_*^{-3/2}$, radial panels $[0,1,s_-,2,s_+,q+2]$ split into $(50,350,150,150,600)$ bins ($q=2$) or $(50,300,100,100,440)$ ($q=4$). On each angular sector, both $d^2$ endpoints increase weakly in $s$ per panel, so $G$ decreases weakly at fixed fractional position; by separate convexity, the right-endpoint midpoint sum and left-endpoint trapezoid sum in $d^2$ ($3$ pieces in capture; $14$ or $18$ outside) enclose the mean of $e^{jG}$ (continuous limit at zero-width edges). Sector mass in $s^2ds\,d\mu/2$ integrates a cubic exactly via Simpson's rule.
+
+Weight kernels by $c_*s^2ds$ (except probability normalizations). Enclose bare weights by endpoint values of $e^{jL(s)}$, and signed nonbridge defect $U$ by subtracting $1$ from a \emph{pointwise} enclosure of $N_j/(1+wM_j)$ using monotone dangling fractions $(2+s)/4$ below capture, $(1+b)/2$ inside, $1$ above, and $U=-1$ for $s<1$. These intervals bound signed bin masses under positive bin multipliers, and the larger absolute endpoint bounds $\int|U|$ (never multiply a net signed integral by a varying factor without this bound). Normalize positive bridge measures by total mass; compute exponential averages by adding the exact $s=2$ reference to the normalized difference integral.
+
+\emph{Two or three radii.} Expand $\prod(1+U)$. Each surviving index set $J$ gets factor $D_J^{-3/2}$, radial tilts $\exp[-Q_{ii}s_i^2/(2v_*)]$ ($Q=R_J^{-1}$), and independent uniform direction average of $\exp[-\sum_{i<k}z_{ik}n_i\cdot n_k]$ ($z_{ik}=Q_{ik}s_is_k/v_*$, $y=\sum_{i<k}|z_{ik}|$):
+\[
+ 1+\tfrac16\sum_{i<k}z_{ik}^2-\tfrac19 z_{12}z_{23}z_{13}+\epsilon,\qquad
+ |\epsilon|\le y^4e^y/24
+\]
+(cubic omitted unless $|J|=3$; odd vertex degrees vanish, $\mathbb E(n_i\cdot n_k)^2=1/3$, triangle $=1/9$ via $\mathbb E nn^T=\mathrm{Id}/3$). Single-bridge masses cancel in $\Omega_n$; monomials integrate as scalar moment products; remainder uses $s_i\le s_+$ (bridges), $s_i\le4$ (defects), and absolute masses before tilting. Ratios lie in $(.99777,.99812)$ and $(.99876,.99947)$, compared directly to exponentials of the log bounds.
+
+\emph{Two competing pairs.} Integrate target kernel (per sector) against unrestricted background kernel (bare weight $\times 1$ or $S_j$), subtracting the constant tail via Gaussian marginals for single-defect terms (keep both signs on the closed panel; beyond closure all poses dangle, bounding the tail difference directly). Remaining deviations have support $[0,6]$. With $a=1-\rho^2$ and $z=\rho st/(v_*a)$, their joint integral against $c_*^2s^2t^2ds\,dt$ carries factor
+\[
+ a^{-3/2}e^{-(s^2+t^2)/(2v_*a)}\frac{\sinh z}{z}
+\]
+(integrating $e^{z\mu}\,d\mu/2$, limit $1$ at $z=0$). Expand $\sum_{k=0}^7 z^{2k}/(2k+1)!$ with error $\le z_{\max}^{16}e^{z_{\max}}/17!$ ($z_{\max}=36\rho/(v_*a)$) times absolute masses. Dividing by bare integrals yields conditional moments and both sign polynomials; the smallest nonzero lower bound exceeds $.00058$, verifying the displayed weaker bounds.
+\end{proof}

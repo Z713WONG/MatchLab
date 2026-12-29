@@ -1,0 +1,6265 @@
+[
+  {
+    "key": "counts-01",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Trace interchange for every binary word, including the empty word",
+    "items": [
+      "1.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "MatchingEdgeResponse.word_induction",
+      "MatchingEdgeResponse.trace_word_swap",
+      "MatchingEdgeResponse.trace_cells_swap"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/WordInduction.lean#L8",
+      "lean/counts/MatchingEdgeResponse/TraceWord.lean#L61",
+      "lean/counts/MatchingEdgeResponse/TraceWord.lean#L94"
+    ],
+    "successor": "",
+    "limits": "",
+    "locations": [
+      {
+        "id": "1.1",
+        "label": "eq:trace",
+        "source": "notes/01.tex#L22",
+        "single": 1,
+        "volume": 2,
+        "note_link": "pdf/01.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=2"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-02",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Cell interchange preserves all coefficients and the normalized size law",
+    "items": [
+      "1.1"
+    ],
+    "prerequisites": [
+      "counts-01"
+    ],
+    "declarations": [
+      "MatchingEdgeResponse.Graph.constant_one",
+      "MatchingEdgeResponse.Graph.law_eq_iff",
+      "MatchingEdgeResponse.cycle_connected",
+      "MatchingEdgeResponse.cycle_matching",
+      "MatchingEdgeResponse.trace_range",
+      "MatchingEdgeResponse.cycle_transfer",
+      "MatchingEdgeResponse.cycle_cells_swap",
+      "MatchingEdgeResponse.cycle_law_swap"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Basic.lean#L78",
+      "lean/counts/MatchingEdgeResponse/Basic.lean#L87",
+      "lean/counts/MatchingEdgeResponse/Cycle.lean#L41",
+      "lean/counts/MatchingEdgeResponse/Cycle.lean#L63",
+      "lean/counts/MatchingEdgeResponse/Expansion.lean#L59",
+      "lean/counts/MatchingEdgeResponse/Cycle.lean#L94",
+      "lean/counts/MatchingEdgeResponse/Cycle.lean#L138",
+      "lean/counts/MatchingEdgeResponse/Cycle.lean#L145"
+    ],
+    "successor": "",
+    "limits": "",
+    "locations": [
+      {
+        "id": "1.1",
+        "label": "eq:trace",
+        "source": "notes/01.tex#L22",
+        "single": 1,
+        "volume": 2,
+        "note_link": "pdf/01.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=2"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-03",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "exact",
+    "statement": "The 20-edge witness is admissible, with discrepancy 934/3763",
+    "items": [
+      "1.2"
+    ],
+    "prerequisites": [
+      "counts-02"
+    ],
+    "declarations": [
+      "MatchingEdgeResponse.Certificate.coefficients_correct",
+      "MatchingEdgeResponse.Example.exact_polynomials",
+      "MatchingEdgeResponse.Example.exact_sums",
+      "MatchingEdgeResponse.Example.exact_means",
+      "MatchingEdgeResponse.Example.exact_marginals",
+      "MatchingEdgeResponse.Example.exact_gap",
+      "MatchingEdgeResponse.Example.asymmetric",
+      "MatchingEdgeResponse.Example.gain_multiset",
+      "MatchingEdgeResponse.Example.admissible",
+      "MatchingEdgeResponse.Example.witness"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Certificate.lean#L84",
+      "lean/counts/MatchingEdgeResponse/Exact.lean#L17",
+      "lean/counts/MatchingEdgeResponse/Exact.lean#L28",
+      "lean/counts/MatchingEdgeResponse/Exact.lean#L36",
+      "lean/counts/MatchingEdgeResponse/Exact.lean#L60",
+      "lean/counts/MatchingEdgeResponse/Exact.lean#L72",
+      "lean/counts/MatchingEdgeResponse/Witness.lean#L22",
+      "lean/counts/MatchingEdgeResponse/Witness.lean#L69",
+      "lean/counts/MatchingEdgeResponse/Witness.lean#L89",
+      "lean/counts/MatchingEdgeResponse/Witness.lean#L118"
+    ],
+    "successor": "",
+    "limits": "Exact for the finite witness and its gap. See counts-10 for the separate risk claim.",
+    "locations": [
+      {
+        "id": "1.2",
+        "label": "eq:twenty",
+        "source": "notes/01.tex#L34",
+        "single": 1,
+        "volume": 2,
+        "note_link": "pdf/01.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=2"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-04",
+    "component": "counts",
+    "level": "L4",
+    "status": "REPRODUCED",
+    "relation": "external check",
+    "statement": "Subset enumeration gives totals 15127 and 4876848 and minimum mismatch four",
+    "items": [
+      "1.2"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "External calculation only. No additional Lean theorem.",
+    "locations": [
+      {
+        "id": "1.2",
+        "label": "eq:twenty",
+        "source": "notes/01.tex#L34",
+        "single": 1,
+        "volume": 2,
+        "note_link": "pdf/01.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=2"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-05",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "exact",
+    "statement": "Every admissible marked edge has absolute gap strictly below J",
+    "items": [
+      "1.3",
+      "1.4"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "MatchingEdgeResponse.Graph.Admissible",
+      "MatchingEdgeResponse.Graph.Budget",
+      "MatchingEdgeResponse.Graph.Gains",
+      "MatchingEdgeResponse.J",
+      "MatchingEdgeResponse.Graph.mass_eq",
+      "MatchingEdgeResponse.Graph.split_vertex",
+      "MatchingEdgeResponse.Graph.ratio_eq",
+      "MatchingEdgeResponse.Graph.edge_formula",
+      "MatchingEdgeResponse.Params.exists_of",
+      "MatchingEdgeResponse.Params.J_eq",
+      "MatchingEdgeResponse.Params.cavity_scalar",
+      "MatchingEdgeResponse.Graph.star_budget",
+      "MatchingEdgeResponse.Graph.ratio_bounds",
+      "MatchingEdgeResponse.rescale",
+      "MatchingEdgeResponse.quadratic_nonneg",
+      "MatchingEdgeResponse.normalized_bound",
+      "MatchingEdgeResponse.scalar_bound",
+      "MatchingEdgeResponse.Graph.Admissible.neighbor",
+      "MatchingEdgeResponse.Graph.Admissible.weight_cap",
+      "MatchingEdgeResponse.Graph.gains_strict",
+      "MatchingEdgeResponse.Graph.edge_directional",
+      "MatchingEdgeResponse.Graph.strict_edge_bound"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Admissible.lean#L33",
+      "lean/counts/MatchingEdgeResponse/Admissible.lean#L18",
+      "lean/counts/MatchingEdgeResponse/Admissible.lean#L22",
+      "lean/counts/MatchingEdgeResponse/Params.lean#L11",
+      "lean/counts/MatchingEdgeResponse/Deletion.lean#L42",
+      "lean/counts/MatchingEdgeResponse/Deletion.lean#L103",
+      "lean/counts/MatchingEdgeResponse/Deletion.lean#L140",
+      "lean/counts/MatchingEdgeResponse/Deletion.lean#L158",
+      "lean/counts/MatchingEdgeResponse/Params.lean#L39",
+      "lean/counts/MatchingEdgeResponse/Params.lean#L53",
+      "lean/counts/MatchingEdgeResponse/Params.lean#L67",
+      "lean/counts/MatchingEdgeResponse/Cavity.lean#L70",
+      "lean/counts/MatchingEdgeResponse/Cavity.lean#L81",
+      "lean/counts/MatchingEdgeResponse/Arms.lean#L9",
+      "lean/counts/MatchingEdgeResponse/Quadratic.lean#L45",
+      "lean/counts/MatchingEdgeResponse/Quadratic.lean#L80",
+      "lean/counts/MatchingEdgeResponse/Arms.lean#L32",
+      "lean/counts/MatchingEdgeResponse/UpperBound.lean#L12",
+      "lean/counts/MatchingEdgeResponse/UpperBound.lean#L38",
+      "lean/counts/MatchingEdgeResponse/UpperBound.lean#L45",
+      "lean/counts/MatchingEdgeResponse/UpperBound.lean#L51",
+      "lean/counts/MatchingEdgeResponse/UpperBound.lean#L66"
+    ],
+    "successor": "",
+    "limits": "Exact for 1.4. The auxiliary slope comparisons in 1.3 have a narrower formal scope.",
+    "locations": [
+      {
+        "id": "1.3",
+        "label": "eq:delete",
+        "source": "notes/01.tex#L63",
+        "single": 2,
+        "volume": 3,
+        "note_link": "pdf/01.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=3"
+      },
+      {
+        "id": "1.4",
+        "label": "eq:upper",
+        "source": "notes/01.tex#L86",
+        "single": 2,
+        "volume": 3,
+        "note_link": "pdf/01.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=3"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-06",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "The four-run family meets the finite conditions once the signs hold",
+    "items": [
+      "1.5"
+    ],
+    "prerequisites": [
+      "counts-02"
+    ],
+    "declarations": [
+      "MatchingEdgeResponse.Family.domains",
+      "MatchingEdgeResponse.Family.treatment",
+      "MatchingEdgeResponse.Family.family_poly",
+      "MatchingEdgeResponse.Family.family_gainList",
+      "MatchingEdgeResponse.Family.family_levels",
+      "MatchingEdgeResponse.Family.family_budget",
+      "MatchingEdgeResponse.Family.target_level",
+      "MatchingEdgeResponse.Family.nonempty_strict",
+      "MatchingEdgeResponse.Family.family_asymmetric",
+      "MatchingEdgeResponse.Family.admissible_of_signs"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Family.lean#L9",
+      "lean/counts/MatchingEdgeResponse/Family.lean#L17",
+      "lean/counts/MatchingEdgeResponse/Family.lean#L89",
+      "lean/counts/MatchingEdgeResponse/Family.lean#L118",
+      "lean/counts/MatchingEdgeResponse/Family.lean#L130",
+      "lean/counts/MatchingEdgeResponse/Family.lean#L147",
+      "lean/counts/MatchingEdgeResponse/Family.lean#L154",
+      "lean/counts/MatchingEdgeResponse/Family.lean#L161",
+      "lean/counts/MatchingEdgeResponse/Walls.lean#L57",
+      "lean/counts/MatchingEdgeResponse/Walls.lean#L118"
+    ],
+    "successor": "",
+    "limits": "Marked and density convergence at fixed positive levels are inputs. Exclusion of equality is unconditional.",
+    "locations": [
+      {
+        "id": "1.5",
+        "label": "eq:sharp",
+        "source": "notes/01.tex#L128",
+        "single": 3,
+        "volume": 4,
+        "note_link": "pdf/01.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=4"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-07",
+    "component": "counts",
+    "level": "L3",
+    "status": "WRITTEN",
+    "relation": "no formal coverage",
+    "statement": "H1 assumes convergence of the edge at 10N for fixed positive levels",
+    "items": [
+      "1.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "MatchingEdgeResponse.Family.marginal",
+      "MatchingEdgeResponse.Family.edgeLimit",
+      "MatchingEdgeResponse.Family.MarkedConvergence"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Walls.lean#L110",
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L12",
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L28"
+    ],
+    "successor": "",
+    "limits": "A predicate definition supplies no proof of the input.",
+    "locations": [
+      {
+        "id": "1.5",
+        "label": "eq:sharp",
+        "source": "notes/01.tex#L128",
+        "single": 3,
+        "volume": 4,
+        "note_link": "pdf/01.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=4"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-08",
+    "component": "counts",
+    "level": "L3",
+    "status": "WRITTEN",
+    "relation": "no formal coverage",
+    "statement": "H2 assumes convergence of the mean divided by 20N at the same levels",
+    "items": [
+      "1.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "MatchingEdgeResponse.Family.density",
+      "MatchingEdgeResponse.Family.meanLimit",
+      "MatchingEdgeResponse.Family.DensityConvergence"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Walls.lean#L114",
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L13",
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L33"
+    ],
+    "successor": "",
+    "limits": "A predicate definition supplies no proof of the input.",
+    "locations": [
+      {
+        "id": "1.5",
+        "label": "eq:sharp",
+        "source": "notes/01.tex#L128",
+        "single": 3,
+        "volume": 4,
+        "note_link": "pdf/01.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=4"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-09",
+    "component": "counts",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H1 and H2 give one simultaneous witness per tolerance and supremum J",
+    "items": [
+      "1.5"
+    ],
+    "prerequisites": [
+      "counts-07",
+      "counts-08",
+      "counts-06",
+      "counts-12",
+      "counts-05",
+      "counts-11"
+    ],
+    "declarations": [
+      "MatchingEdgeResponse.Family.eventually_admissible",
+      "MatchingEdgeResponse.approximate",
+      "MatchingEdgeResponse.sharpness"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L37",
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L62",
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L70"
+    ],
+    "successor": "",
+    "limits": "Marked and density convergence at fixed positive levels are inputs. Exclusion of equality is unconditional.",
+    "locations": [
+      {
+        "id": "1.5",
+        "label": "eq:sharp",
+        "source": "notes/01.tex#L128",
+        "single": 3,
+        "volume": 4,
+        "note_link": "pdf/01.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=4"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-10",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Minimax absolute risk for the indistinguishable pair is 467/3763",
+    "items": [
+      "1.2"
+    ],
+    "prerequisites": [
+      "counts-03"
+    ],
+    "declarations": [
+      "PHYS437.PartnerVariation.histogram_lower_bound",
+      "PHYS437.PartnerVariation.histogram_minimax",
+      "MatchingEdgeResponse.Example.same_observation",
+      "MatchingEdgeResponse.Example.absolute_gap",
+      "MatchingEdgeResponse.Example.deterministic_risk",
+      "MatchingEdgeResponse.Example.cycle_minimax"
+    ],
+    "sources": [
+      "lean/counts/PartnerVariation/Histogram.lean#L29",
+      "lean/counts/PartnerVariation/Histogram.lean#L86",
+      "lean/counts/MatchingEdgeResponse/Information.lean#L12",
+      "lean/counts/MatchingEdgeResponse/Information.lean#L15",
+      "lean/counts/MatchingEdgeResponse/Information.lean#L19",
+      "lean/counts/MatchingEdgeResponse/Information.lean#L25"
+    ],
+    "successor": "",
+    "limits": "The common probability space and integrability are explicit. Constructing the independent count sample process and identifying its law are outside this formal statement.",
+    "locations": [
+      {
+        "id": "1.2",
+        "label": "eq:twenty",
+        "source": "notes/01.tex#L34",
+        "single": 1,
+        "volume": 2,
+        "note_link": "pdf/01.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=2"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "reversal-01",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Finite sector signs and the deletion formula for odds",
+    "items": [
+      "2.1",
+      "2.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeReversal.matchingSpec",
+      "PHYS437.BridgeReversal.matchingUnique",
+      "PHYS437.BridgeReversal.emptyOnce",
+      "PHYS437.BridgeReversal.graphObservables",
+      "PHYS437.BridgeReversal.aggregateSpec",
+      "PHYS437.BridgeReversal.observables",
+      "PHYS437.BridgeReversal.partitionDeletion",
+      "PHYS437.BridgeReversal.markedDeletion",
+      "PHYS437.BridgeReversal.oddsMultiplier"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Graph.lean#L45",
+      "lean/reversal/BridgeReversal/Graph.lean#L63",
+      "lean/reversal/BridgeReversal/Law.lean#L58",
+      "lean/reversal/BridgeReversal/Law.lean#L72",
+      "lean/reversal/BridgeReversal/Law.lean#L23",
+      "lean/reversal/BridgeReversal/Observable.lean#L27",
+      "lean/reversal/BridgeReversal/Graph.lean#L101",
+      "lean/reversal/BridgeReversal/Graph.lean#L106",
+      "lean/reversal/BridgeReversal/Algebra.lean#L61"
+    ],
+    "successor": "",
+    "limits": "This row alone supplies a finite calculation. The full joint criterion is in reversal-05 and the range in reversal-06.",
+    "locations": [
+      {
+        "id": "2.1",
+        "label": "loc:box",
+        "source": "notes/02.tex#L4",
+        "single": 1,
+        "volume": 5,
+        "note_link": "pdf/02.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=5"
+      },
+      {
+        "id": "2.3",
+        "label": "loc:range",
+        "source": "notes/02.tex#L37",
+        "single": 2,
+        "volume": 6,
+        "note_link": "pdf/02.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=6"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-02",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "A path can gain nonempty probability while its mean decreases",
+    "items": [
+      "2.1",
+      "2.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeReversal.lineSimple",
+      "PHYS437.BridgeReversal.lineStates",
+      "PHYS437.BridgeReversal.meanCounterexample",
+      "PHYS437.BridgeReversal.jointReversal"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Exact.lean#L12",
+      "lean/reversal/BridgeReversal/Exact.lean#L16",
+      "lean/reversal/BridgeReversal/Exact.lean#L19",
+      "lean/reversal/BridgeReversal/Exact.lean#L26"
+    ],
+    "successor": "",
+    "limits": "This row alone supplies a finite calculation. The full joint criterion is in reversal-05 and the range in reversal-06.",
+    "locations": [
+      {
+        "id": "2.1",
+        "label": "loc:box",
+        "source": "notes/02.tex#L4",
+        "single": 1,
+        "volume": 5,
+        "note_link": "pdf/02.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=5"
+      },
+      {
+        "id": "2.5",
+        "label": "loc:joint",
+        "source": "notes/02.tex#L66",
+        "single": 3,
+        "volume": 7,
+        "note_link": "pdf/02.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=7"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-03",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Uniform amplification without a count cap, path criterion and odds bounds",
+    "items": [
+      "2.4"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeReversal.centerLoss",
+      "PHYS437.BridgeReversal.thinBounds",
+      "PHYS437.BridgeReversal.uniformBounds",
+      "PHYS437.BridgeReversal.noPathIncrease",
+      "PHYS437.BridgeReversal.positiveExtension",
+      "PHYS437.BridgeReversal.middleIffPath",
+      "PHYS437.BridgeReversal.structuralReversal",
+      "PHYS437.BridgeReversal.realReversal",
+      "PHYS437.BridgeReversal.chordedExample"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Algebra.lean#L97",
+      "lean/reversal/BridgeReversal/Growth.lean#L28",
+      "lean/reversal/BridgeReversal/Uniform.lean#L36",
+      "lean/reversal/BridgeReversal/Uniform.lean#L82",
+      "lean/reversal/BridgeReversal/Extension.lean#L49",
+      "lean/reversal/BridgeReversal/Structure.lean#L26",
+      "lean/reversal/BridgeReversal/Structure.lean#L51",
+      "lean/reversal/BridgeReversal/Instance.lean#L6",
+      "lean/reversal/BridgeReversal/Instance.lean#L24"
+    ],
+    "successor": "",
+    "limits": "Count caps and molecule caps require their own argument.",
+    "locations": [
+      {
+        "id": "2.4",
+        "label": "loc:uniform",
+        "source": "notes/02.tex#L55",
+        "single": 2,
+        "volume": 6,
+        "note_link": "pdf/02.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=6"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-04",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Alternating components give a positive weighted average and endpoint bounds",
+    "items": [
+      "2.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeReversal.poolSpec",
+      "PHYS437.BridgeReversal.pairPool",
+      "PHYS437.BridgeReversal.component",
+      "PHYS437.BridgeReversal.exchangeTwice",
+      "PHYS437.BridgeReversal.exchangeMember",
+      "PHYS437.BridgeReversal.coefficientPos",
+      "PHYS437.BridgeReversal.averageIdentity",
+      "PHYS437.BridgeReversal.throughChain",
+      "PHYS437.BridgeReversal.valuesImage",
+      "PHYS437.BridgeReversal.alternatingPath",
+      "PHYS437.BridgeReversal.alternatingCycle",
+      "PHYS437.BridgeReversal.pathOrCycle",
+      "PHYS437.BridgeReversal.alternatingBounds"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Pairs.lean#L46",
+      "lean/reversal/BridgeReversal/Pairs.lean#L16",
+      "lean/reversal/BridgeReversal/Swap.lean#L6",
+      "lean/reversal/BridgeReversal/Swap.lean#L36",
+      "lean/reversal/BridgeReversal/Swap.lean#L65",
+      "lean/reversal/BridgeReversal/Average.lean#L41",
+      "lean/reversal/BridgeReversal/Average.lean#L53",
+      "lean/reversal/BridgeReversal/Candidate.lean#L29",
+      "lean/reversal/BridgeReversal/Range.lean#L23",
+      "lean/reversal/BridgeReversal/Alternating.lean#L15",
+      "lean/reversal/BridgeReversal/Alternating.lean#L19",
+      "lean/reversal/BridgeReversal/Alternating.lean#L71",
+      "lean/reversal/BridgeReversal/Range.lean#L46"
+    ],
+    "successor": "",
+    "limits": "",
+    "locations": [
+      {
+        "id": "2.3",
+        "label": "loc:range",
+        "source": "notes/02.tex#L37",
+        "single": 2,
+        "volume": 6,
+        "note_link": "pdf/02.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=6"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-05",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "exact",
+    "statement": "For gains above one, a favorable chain gives all three strict signs together",
+    "items": [
+      "2.5"
+    ],
+    "prerequisites": [
+      "reversal-04"
+    ],
+    "declarations": [
+      "PHYS437.BridgeReversal.favorable",
+      "PHYS437.BridgeReversal.chainShape",
+      "PHYS437.BridgeReversal.residualChain",
+      "PHYS437.BridgeReversal.joint",
+      "PHYS437.BridgeReversal.twoColorJoint",
+      "PHYS437.BridgeReversal.threeSums",
+      "PHYS437.BridgeReversal.accentScale",
+      "PHYS437.BridgeReversal.evenJoint",
+      "PHYS437.BridgeReversal.jointPush",
+      "PHYS437.BridgeReversal.favorableNonempty",
+      "PHYS437.BridgeReversal.jointFeasibility",
+      "PHYS437.BridgeReversal.favorableEquivalence"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Minimal.lean#L5",
+      "lean/reversal/BridgeReversal/Minimal.lean#L43",
+      "lean/reversal/BridgeReversal/Residual.lean#L7",
+      "lean/reversal/BridgeReversal/Joint.lean#L6",
+      "lean/reversal/BridgeReversal/Odd.lean#L36",
+      "lean/reversal/BridgeReversal/Three.lean#L6",
+      "lean/reversal/BridgeReversal/Three.lean#L52",
+      "lean/reversal/BridgeReversal/Even.lean#L5",
+      "lean/reversal/BridgeReversal/Joint.lean#L44",
+      "lean/reversal/BridgeReversal/Joint.lean#L35",
+      "lean/reversal/BridgeReversal/Feasibility.lean#L36",
+      "lean/reversal/BridgeReversal/Feasibility.lean#L54"
+    ],
+    "successor": "",
+    "limits": "",
+    "locations": [
+      {
+        "id": "2.5",
+        "label": "loc:joint",
+        "source": "notes/02.tex#L66",
+        "single": 3,
+        "volume": 7,
+        "note_link": "pdf/02.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=7"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-06",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "exact",
+    "statement": "Prescribing the initial marginal preserves the entire attainable range",
+    "items": [
+      "2.3"
+    ],
+    "prerequisites": [
+      "reversal-04"
+    ],
+    "declarations": [
+      "PHYS437.BridgeReversal.uniqueCover",
+      "PHYS437.BridgeReversal.scaleScore",
+      "PHYS437.BridgeReversal.scoreVanish",
+      "PHYS437.BridgeReversal.focusSeparation",
+      "PHYS437.BridgeReversal.between",
+      "PHYS437.BridgeReversal.retune",
+      "PHYS437.BridgeReversal.attainable",
+      "PHYS437.BridgeReversal.fixedMarginalRange"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Cover.lean#L17",
+      "lean/reversal/BridgeReversal/Focus.lean#L35",
+      "lean/reversal/BridgeReversal/Focus.lean#L60",
+      "lean/reversal/BridgeReversal/Concentrate.lean#L30",
+      "lean/reversal/BridgeReversal/Retune.lean#L62",
+      "lean/reversal/BridgeReversal/Retune.lean#L26",
+      "lean/reversal/BridgeReversal/Interval.lean#L5",
+      "lean/reversal/BridgeReversal/Interval.lean#L33"
+    ],
+    "successor": "",
+    "limits": "",
+    "locations": [
+      {
+        "id": "2.3",
+        "label": "loc:range",
+        "source": "notes/02.tex#L37",
+        "single": 2,
+        "volume": 6,
+        "note_link": "pdf/02.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=6"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-07",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Finite enumeration and polynomial tests after clearing positive denominators",
+    "items": [
+      "9.1",
+      "9.2"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PoseCompetition.enumerate",
+      "PHYS437.PoseCompetition.observe_eq",
+      "PHYS437.PoseCompetition.denom",
+      "PHYS437.PoseCompetition.share_det",
+      "PHYS437.PoseCompetition.delta",
+      "PHYS437.PoseCompetition.delta_one",
+      "PHYS437.PoseCompetition.crossings",
+      "PHYS437.PoseCompetition.noCrossings",
+      "PHYS437.PoseCompetition.scan",
+      "PHYS437.PoseCompetition.threshold"
+    ],
+    "sources": [
+      "lean/reversal/PoseModel.lean#L74",
+      "lean/reversal/PoseCompetition.lean#L12",
+      "lean/reversal/PoseModel.lean#L86",
+      "lean/reversal/PoseModel.lean#L112",
+      "lean/reversal/PoseModel.lean#L117",
+      "lean/reversal/PoseModel.lean#L136",
+      "lean/reversal/PoseRoots.lean#L17",
+      "lean/reversal/PoseRoots.lean#L50",
+      "lean/reversal/PoseRoots.lean#L56",
+      "lean/reversal/PoseRoots.lean#L68"
+    ],
+    "successor": "",
+    "limits": "Physical geometry and the mask integral reduction remain on paper. Separate boxes for 60 and 90 degrees. Actual membership and the extra mask controls are outside the proof.",
+    "locations": [
+      {
+        "id": "9.1",
+        "label": "pose:poly",
+        "source": "notes/09.tex#L23",
+        "single": 1,
+        "volume": 101,
+        "note_link": "pdf/09.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=101"
+      },
+      {
+        "id": "9.2",
+        "label": "pose:boxes",
+        "source": "notes/09.tex#L42",
+        "single": 2,
+        "volume": 102,
+        "note_link": "pdf/09.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=102"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-08",
+    "component": "reversal",
+    "level": "L4",
+    "status": "UNVERIFIED",
+    "relation": "external check",
+    "statement": "H1 specifies eight input intervals at 60 degrees",
+    "items": [
+      "9.2"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PoseCompetition.H1"
+    ],
+    "sources": [
+      "lean/reversal/PoseBoxes.lean#L34"
+    ],
+    "successor": "",
+    "limits": "A predicate definition supplies no proof of the input.",
+    "locations": [
+      {
+        "id": "9.2",
+        "label": "pose:boxes",
+        "source": "notes/09.tex#L42",
+        "single": 2,
+        "volume": 102,
+        "note_link": "pdf/09.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=102"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-09",
+    "component": "reversal",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "Reference signs and roots assuming the respective pose boxes",
+    "items": [
+      "9.2"
+    ],
+    "prerequisites": [
+      "reversal-16",
+      "reversal-17"
+    ],
+    "declarations": [
+      "PHYS437.PoseCompetition.H1",
+      "PHYS437.PoseCompetition.H2",
+      "PHYS437.PoseCompetition.table_witness",
+      "PHYS437.PoseCompetition.reference_sixty",
+      "PHYS437.PoseCompetition.reference_ninety",
+      "PHYS437.PoseCompetition.reversal_sixty",
+      "PHYS437.PoseCompetition.increase_ninety",
+      "PHYS437.PoseCompetition.critical_sixty",
+      "PHYS437.PoseCompetition.critical_ninety",
+      "PHYS437.PoseCompetition.simple_sixty",
+      "PHYS437.PoseCompetition.scan_sixty",
+      "PHYS437.PoseCompetition.scan_ninety",
+      "PHYS437.PoseCompetition.growth_sixty",
+      "PHYS437.PoseCompetition.growth_ninety"
+    ],
+    "sources": [
+      "lean/reversal/PoseBoxes.lean#L34",
+      "lean/reversal/PoseBoxes.lean#L81",
+      "lean/reversal/PoseCompetition.lean#L31",
+      "lean/reversal/PoseResponse.lean#L32",
+      "lean/reversal/PoseResponse.lean#L66",
+      "lean/reversal/PoseCompetition.lean#L16",
+      "lean/reversal/PoseCompetition.lean#L23",
+      "lean/reversal/PoseResponse.lean#L19",
+      "lean/reversal/PoseResponse.lean#L53",
+      "lean/reversal/PoseResponse.lean#L82",
+      "lean/reversal/PoseResponse.lean#L89",
+      "lean/reversal/PoseResponse.lean#L96",
+      "lean/reversal/PoseResponse.lean#L13",
+      "lean/reversal/PoseResponse.lean#L47"
+    ],
+    "successor": "",
+    "limits": "Separate boxes for 60 and 90 degrees. Actual membership and the extra mask controls are outside the proof.",
+    "locations": [
+      {
+        "id": "9.2",
+        "label": "pose:boxes",
+        "source": "notes/09.tex#L42",
+        "single": 2,
+        "volume": 102,
+        "note_link": "pdf/09.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=102"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-10",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Factorization on compatible sets and a two-error protection bound",
+    "items": [
+      "9.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PoseCompetition.factor_iff",
+      "PHYS437.PoseCompetition.sector_bound",
+      "PHYS437.PoseCompetition.protect"
+    ],
+    "sources": [
+      "lean/reversal/PoseResidual.lean#L8",
+      "lean/reversal/PoseResidual.lean#L34",
+      "lean/reversal/PoseResidual.lean#L66"
+    ],
+    "successor": "",
+    "limits": "Check the statistical hypotheses of the product representation.",
+    "locations": [
+      {
+        "id": "9.3",
+        "label": "pose:factor",
+        "source": "notes/09.tex#L86",
+        "single": 3,
+        "volume": 103,
+        "note_link": "pdf/09.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=103"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-11",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "A four-cycle beats every proper-subset lower bound in a mixed-gain example",
+    "items": [
+      "2.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeReversal.squareSimple",
+      "PHYS437.BridgeReversal.squareObstruction"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Square.lean#L18",
+      "lean/reversal/BridgeReversal/Square.lean#L20"
+    ],
+    "successor": "",
+    "limits": "Related example without an identical numbered statement. ",
+    "locations": [
+      {
+        "id": "2.3",
+        "label": "loc:range",
+        "source": "notes/02.tex#L37",
+        "single": 2,
+        "volume": 6,
+        "note_link": "pdf/02.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=6"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-12",
+    "component": "reversal",
+    "level": "L3",
+    "status": "WRITTEN",
+    "relation": "no formal coverage",
+    "statement": "Reduction of geometric pose integrals to the finite table",
+    "items": [
+      "9.1",
+      "9.2"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "Physical geometry and the mask integral reduction remain on paper. Separate boxes for 60 and 90 degrees. Actual membership and the extra mask controls are outside the proof.",
+    "locations": [
+      {
+        "id": "9.1",
+        "label": "pose:poly",
+        "source": "notes/09.tex#L23",
+        "single": 1,
+        "volume": 101,
+        "note_link": "pdf/09.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=101"
+      },
+      {
+        "id": "9.2",
+        "label": "pose:boxes",
+        "source": "notes/09.tex#L42",
+        "single": 2,
+        "volume": 102,
+        "note_link": "pdf/09.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=102"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-13",
+    "component": "reversal",
+    "level": "L4",
+    "status": "UNVERIFIED",
+    "relation": "external check",
+    "statement": "H2 specifies eight input intervals at 90 degrees",
+    "items": [
+      "9.2"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PoseCompetition.H2"
+    ],
+    "sources": [
+      "lean/reversal/PoseBoxes.lean#L81"
+    ],
+    "successor": "",
+    "limits": "A predicate definition supplies no proof of the input.",
+    "locations": [
+      {
+        "id": "9.2",
+        "label": "pose:boxes",
+        "source": "notes/09.tex#L42",
+        "single": 2,
+        "volume": 102,
+        "note_link": "pdf/09.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=102"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-14",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Singleton range and the existential and universal sign tests",
+    "items": [
+      "2.3"
+    ],
+    "prerequisites": [
+      "reversal-06"
+    ],
+    "declarations": [
+      "PHYS437.BridgeReversal.allUnit",
+      "PHYS437.BridgeReversal.singletonCriterion",
+      "PHYS437.BridgeReversal.responseConstant",
+      "PHYS437.BridgeReversal.signTable",
+      "PHYS437.BridgeReversal.bothSigns",
+      "PHYS437.BridgeReversal.classifiedSigns"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Trail.lean#L5",
+      "lean/reversal/BridgeReversal/Singleton.lean#L70",
+      "lean/reversal/BridgeReversal/Constant.lean#L5",
+      "lean/reversal/BridgeReversal/Quantifiers.lean#L5",
+      "lean/reversal/BridgeReversal/Quantifiers.lean#L74",
+      "lean/reversal/BridgeReversal/Quantifiers.lean#L86"
+    ],
+    "successor": "",
+    "limits": "",
+    "locations": [
+      {
+        "id": "2.3",
+        "label": "loc:range",
+        "source": "notes/02.tex#L37",
+        "single": 2,
+        "volume": 6,
+        "note_link": "pdf/02.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=6"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-15",
+    "component": "reversal",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "A path approaches the budget value with strict admissibility and mean gain",
+    "items": [
+      "2.8"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeReversal.within",
+      "PHYS437.BridgeReversal.strictTreatment",
+      "PHYS437.BridgeReversal.pathBudgetWitness"
+    ],
+    "sources": [
+      "lean/reversal/BridgeReversal/Budget.lean#L90",
+      "lean/reversal/BridgeReversal/Budget.lean#L93",
+      "lean/reversal/BridgeReversal/Budget.lean#L103"
+    ],
+    "successor": "",
+    "limits": "The path gives approach only. The general upper bound and nonattainment remain on paper.",
+    "locations": [
+      {
+        "id": "2.8",
+        "label": "loc:budget",
+        "source": "notes/02.tex#L105",
+        "single": 4,
+        "volume": 8,
+        "note_link": "pdf/02.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=8"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-16",
+    "component": "reversal",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H1 implies two positive simple crossings and a unique critical multiplier",
+    "items": [
+      "9.2"
+    ],
+    "prerequisites": [
+      "reversal-12",
+      "reversal-08",
+      "reversal-07"
+    ],
+    "declarations": [
+      "PHYS437.PoseCompetition.H1",
+      "PHYS437.PoseCompetition.bounds_sixty",
+      "PHYS437.PoseCompetition.reference_sixty",
+      "PHYS437.PoseCompetition.reversal_sixty",
+      "PHYS437.PoseCompetition.simple_sixty",
+      "PHYS437.PoseCompetition.scan_sixty",
+      "PHYS437.PoseCompetition.growth_sixty",
+      "PHYS437.PoseCompetition.critical_sixty"
+    ],
+    "sources": [
+      "lean/reversal/PoseBoxes.lean#L34",
+      "lean/reversal/PoseBoxes.lean#L59",
+      "lean/reversal/PoseResponse.lean#L32",
+      "lean/reversal/PoseCompetition.lean#L16",
+      "lean/reversal/PoseResponse.lean#L82",
+      "lean/reversal/PoseResponse.lean#L89",
+      "lean/reversal/PoseResponse.lean#L13",
+      "lean/reversal/PoseResponse.lean#L19"
+    ],
+    "successor": "",
+    "limits": "Separate boxes for 60 and 90 degrees. Actual membership and the extra mask controls are outside the proof.",
+    "locations": [
+      {
+        "id": "9.2",
+        "label": "pose:boxes",
+        "source": "notes/09.tex#L42",
+        "single": 2,
+        "volume": 102,
+        "note_link": "pdf/09.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=102"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "reversal-17",
+    "component": "reversal",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H2 implies no positive crossing and a unique critical multiplier",
+    "items": [
+      "9.2"
+    ],
+    "prerequisites": [
+      "reversal-12",
+      "reversal-13",
+      "reversal-07"
+    ],
+    "declarations": [
+      "PHYS437.PoseCompetition.H2",
+      "PHYS437.PoseCompetition.bounds_ninety",
+      "PHYS437.PoseCompetition.reference_ninety",
+      "PHYS437.PoseCompetition.increase_ninety",
+      "PHYS437.PoseCompetition.scan_ninety",
+      "PHYS437.PoseCompetition.growth_ninety",
+      "PHYS437.PoseCompetition.critical_ninety"
+    ],
+    "sources": [
+      "lean/reversal/PoseBoxes.lean#L81",
+      "lean/reversal/PoseBoxes.lean#L106",
+      "lean/reversal/PoseResponse.lean#L66",
+      "lean/reversal/PoseCompetition.lean#L23",
+      "lean/reversal/PoseResponse.lean#L96",
+      "lean/reversal/PoseResponse.lean#L47",
+      "lean/reversal/PoseResponse.lean#L53"
+    ],
+    "successor": "",
+    "limits": "Separate boxes for 60 and 90 degrees. Actual membership and the extra mask controls are outside the proof.",
+    "locations": [
+      {
+        "id": "9.2",
+        "label": "pose:boxes",
+        "source": "notes/09.tex#L42",
+        "single": 2,
+        "volume": 102,
+        "note_link": "pdf/09.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=102"
+      }
+    ],
+    "assumption_scope": "reversal"
+  },
+  {
+    "key": "counts-11",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "The strict inequality excludes attainment of J",
+    "items": [
+      "1.4",
+      "1.5"
+    ],
+    "prerequisites": [
+      "counts-05"
+    ],
+    "declarations": [
+      "MatchingEdgeResponse.attainable",
+      "MatchingEdgeResponse.attainable_lt",
+      "MatchingEdgeResponse.nonattainment"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L12",
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L17",
+      "lean/counts/MatchingEdgeResponse/Sharpness.lean#L21"
+    ],
+    "successor": "",
+    "limits": "Nonattainment is unconditional. Approach needs both limits.",
+    "locations": [
+      {
+        "id": "1.4",
+        "label": "eq:upper",
+        "source": "notes/01.tex#L86",
+        "single": 2,
+        "volume": 3,
+        "note_link": "pdf/01.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=3"
+      },
+      {
+        "id": "1.5",
+        "label": "eq:sharp",
+        "source": "notes/01.tex#L128",
+        "single": 3,
+        "volume": 4,
+        "note_link": "pdf/01.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=4"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "counts-12",
+    "component": "counts",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Strict limiting margins permit a one-sided choice of level",
+    "items": [
+      "1.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "MatchingEdgeResponse.Family.radius",
+      "MatchingEdgeResponse.Family.radius_pos",
+      "MatchingEdgeResponse.Family.strict_limits",
+      "MatchingEdgeResponse.Family.gap_limit",
+      "MatchingEdgeResponse.Family.edge_cont",
+      "MatchingEdgeResponse.Family.choose_level"
+    ],
+    "sources": [
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L11",
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L15",
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L24",
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L57",
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L68",
+      "lean/counts/MatchingEdgeResponse/Margins.lean#L82"
+    ],
+    "successor": "",
+    "limits": "Marked and density convergence at fixed positive levels are inputs. Exclusion of equality is unconditional.",
+    "locations": [
+      {
+        "id": "1.5",
+        "label": "eq:sharp",
+        "source": "notes/01.tex#L128",
+        "single": 3,
+        "volume": 4,
+        "note_link": "pdf/01.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=4"
+      }
+    ],
+    "assumption_scope": "counts"
+  },
+  {
+    "key": "ensemble-01",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Finite log partition derivatives, mixed covariance and reservoir change",
+    "items": [
+      "8.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.partition_deriv",
+      "PHYS437.EnsembleIdentities.avg_deriv",
+      "PHYS437.EnsembleIdentities.weight_pos",
+      "PHYS437.EnsembleIdentities.supply_score",
+      "PHYS437.EnsembleIdentities.volume_score",
+      "PHYS437.EnsembleIdentities.logPartition_hasDerivAt",
+      "PHYS437.EnsembleIdentities.logVolume_hasDerivAt",
+      "PHYS437.EnsembleIdentities.maxwell",
+      "PHYS437.EnsembleIdentities.reservoir_shift",
+      "PHYS437.EnsembleIdentities.finite_local_opposite"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L22",
+      "lean/ensemble/EnsembleIdentities.lean#L26",
+      "lean/ensemble/EnsembleIdentities.lean#L50",
+      "lean/ensemble/EnsembleIdentities.lean#L56",
+      "lean/ensemble/EnsembleIdentities.lean#L62",
+      "lean/ensemble/EnsembleIdentities.lean#L68",
+      "lean/ensemble/EnsembleIdentities.lean#L72",
+      "lean/ensemble/EnsembleIdentities.lean#L76",
+      "lean/ensemble/EnsembleIdentities.lean#L702",
+      "lean/ensemble/EnsembleIdentities.lean#L272"
+    ],
+    "successor": "",
+    "limits": "Finite differentiation is checked. Continuous laws require domination and exchange of limits.",
+    "locations": [
+      {
+        "id": "8.1",
+        "label": "po:response",
+        "source": "notes/08.tex#L8",
+        "single": 1,
+        "volume": 92,
+        "note_link": "pdf/08.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=92"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-02",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Finite supply reweighting and integration of the score along a path",
+    "items": [
+      "8.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.law_normalized",
+      "PHYS437.EnsembleIdentities.pgf_ratio",
+      "PHYS437.EnsembleIdentities.log_interaction",
+      "PHYS437.EnsembleIdentities.odds_pos",
+      "PHYS437.EnsembleIdentities.supply_deriv",
+      "PHYS437.EnsembleIdentities.supply_pgf",
+      "PHYS437.EnsembleIdentities.path_deriv",
+      "PHYS437.EnsembleIdentities.path_integral"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L90",
+      "lean/ensemble/EnsembleIdentities.lean#L100",
+      "lean/ensemble/EnsembleIdentities.lean#L113",
+      "lean/ensemble/EnsembleIdentities.lean#L121",
+      "lean/ensemble/EnsembleIdentities.lean#L124",
+      "lean/ensemble/EnsembleIdentities.lean#L133",
+      "lean/ensemble/EnsembleIdentities.lean#L190",
+      "lean/ensemble/EnsembleIdentities.lean#L205"
+    ],
+    "successor": "",
+    "limits": "Finite differentiation is checked. Continuous laws require domination and exchange of limits.",
+    "locations": [
+      {
+        "id": "8.1",
+        "label": "po:response",
+        "source": "notes/08.tex#L8",
+        "single": 1,
+        "volume": 92,
+        "note_link": "pdf/08.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=92"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-03",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Empty-state cancellation and normalized transparent sectors",
+    "items": [
+      "8.2"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.empty_decomposition",
+      "PHYS437.EnsembleIdentities.empty_counterexample",
+      "PHYS437.EnsembleIdentities.transparent_sector",
+      "PHYS437.EnsembleIdentities.transparent_both",
+      "PHYS437.EnsembleIdentities.fixed_spacing"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L163",
+      "lean/ensemble/EnsembleIdentities.lean#L180",
+      "lean/ensemble/EnsembleIdentities.lean#L517",
+      "lean/ensemble/EnsembleIdentities.lean#L682",
+      "lean/ensemble/EnsembleIdentities.lean#L694"
+    ],
+    "successor": "",
+    "limits": "The finite identities leave the continuous transparent model.",
+    "locations": [
+      {
+        "id": "8.2",
+        "label": "po:empty",
+        "source": "notes/08.tex#L23",
+        "single": 1,
+        "volume": 92,
+        "note_link": "pdf/08.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=92"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-04",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "One-molecule sign polynomial including degenerate cases",
+    "items": [
+      "8.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.dimer_sign",
+      "PHYS437.EnsembleIdentities.affine_roots",
+      "PHYS437.EnsembleIdentities.count_degenerate"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L226",
+      "lean/ensemble/EnsembleIdentities.lean#L242",
+      "lean/ensemble/EnsembleIdentities.lean#L708"
+    ],
+    "successor": "",
+    "limits": "The polynomial reduction assumes the sector coefficients.",
+    "locations": [
+      {
+        "id": "8.3",
+        "label": "po:one",
+        "source": "notes/08.tex#L39",
+        "single": 2,
+        "volume": 93,
+        "note_link": "pdf/08.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=93"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-05",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Finite factorial insertion, ratio cancellation and shared-pool reweighting",
+    "items": [
+      "8.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.insertion",
+      "PHYS437.EnsembleIdentities.insertion_contrast",
+      "PHYS437.EnsembleIdentities.log_steps",
+      "PHYS437.EnsembleIdentities.pool_reduction"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L288",
+      "lean/ensemble/EnsembleIdentities.lean#L304",
+      "lean/ensemble/EnsembleIdentities.lean#L310",
+      "lean/ensemble/EnsembleIdentities.lean#L731"
+    ],
+    "successor": "",
+    "limits": "The continuous insertion measure and tail bounds remain.",
+    "locations": [
+      {
+        "id": "8.6",
+        "label": "po:insert",
+        "source": "notes/08.tex#L69",
+        "single": 2,
+        "volume": 93,
+        "note_link": "pdf/08.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=93"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-06",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Dilute derivative with a differentiable tail and a finite hard-site reversal",
+    "items": [
+      "8.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.dilute",
+      "PHYS437.EnsembleIdentities.dilute_contrast",
+      "PHYS437.EnsembleIdentities.hard_reversal"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L322",
+      "lean/ensemble/EnsembleIdentities.lean#L673",
+      "lean/ensemble/EnsembleIdentities.lean#L335"
+    ],
+    "successor": "",
+    "limits": "The continuous insertion measure and tail bounds remain.",
+    "locations": [
+      {
+        "id": "8.6",
+        "label": "po:insert",
+        "source": "notes/08.tex#L69",
+        "single": 2,
+        "volume": 93,
+        "note_link": "pdf/08.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=93"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-07",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Cap mass 23/24 given the radial law, with chart weights",
+    "items": [
+      "8.19"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.collision_fraction",
+      "PHYS437.EnsembleIdentities.pair_specializations",
+      "PHYS437.EnsembleIdentities.pair_odds",
+      "PHYS437.EnsembleIdentities.scan_model",
+      "PHYS437.EnsembleIdentities.partner_cancellation",
+      "PHYS437.EnsembleIdentities.corrected_sign"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L349",
+      "lean/ensemble/EnsembleIdentities.lean#L652",
+      "lean/ensemble/EnsembleIdentities.lean#L665",
+      "lean/ensemble/EnsembleIdentities.lean#L713",
+      "lean/ensemble/EnsembleIdentities.lean#L721",
+      "lean/ensemble/EnsembleIdentities.lean#L724"
+    ],
+    "successor": "",
+    "limits": "The cap law and physical pose inequalities in ensemble H1 are additional inputs.",
+    "locations": [
+      {
+        "id": "8.19",
+        "label": "po:two",
+        "source": "notes/08.tex#L275",
+        "single": 7,
+        "volume": 98,
+        "note_link": "pdf/08.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=98"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-08",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Classification of two simple positive roots and high-supply limit",
+    "items": [
+      "8.19"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.quad_factor",
+      "PHYS437.EnsembleIdentities.quad_class",
+      "PHYS437.EnsembleIdentities.quad_cross",
+      "PHYS437.EnsembleIdentities.registered_bounds",
+      "PHYS437.EnsembleIdentities.scan_limit",
+      "PHYS437.EnsembleIdentities.pose_nonempty"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L364",
+      "lean/ensemble/EnsembleIdentities.lean#L372",
+      "lean/ensemble/EnsembleIdentities.lean#L396",
+      "lean/ensemble/EnsembleIdentities.lean#L428",
+      "lean/ensemble/EnsembleIdentities.lean#L493",
+      "lean/ensemble/EnsembleIdentities.lean#L466"
+    ],
+    "successor": "",
+    "limits": "The cap law and physical pose inequalities in ensemble H1 are additional inputs.",
+    "locations": [
+      {
+        "id": "8.19",
+        "label": "po:two",
+        "source": "notes/08.tex#L275",
+        "single": 7,
+        "volume": 98,
+        "note_link": "pdf/08.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=98"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-09",
+    "component": "ensemble",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H1 implies exactly two simple roots for the half-weight scan",
+    "items": [
+      "8.19"
+    ],
+    "prerequisites": [
+      "ensemble.H1"
+    ],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.ref_bounds",
+      "PHYS437.EnsembleIdentities.scan_cross"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L450",
+      "lean/ensemble/EnsembleIdentities.lean#L469"
+    ],
+    "successor": "",
+    "limits": "The cap law and physical pose inequalities in ensemble H1 are additional inputs.",
+    "locations": [
+      {
+        "id": "8.19",
+        "label": "po:two",
+        "source": "notes/08.tex#L275",
+        "single": 7,
+        "volume": 98,
+        "note_link": "pdf/08.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=98"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-10",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Strict likelihood-ratio comparison on finite common support",
+    "items": [
+      "8.10"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.pair_sum",
+      "PHYS437.EnsembleIdentities.ratio_order",
+      "PHYS437.EnsembleIdentities.likelihood",
+      "PHYS437.EnsembleIdentities.decreasing"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L540",
+      "lean/ensemble/EnsembleIdentities.lean#L553",
+      "lean/ensemble/EnsembleIdentities.lean#L580",
+      "lean/ensemble/EnsembleIdentities.lean#L738"
+    ],
+    "successor": "",
+    "limits": "Extend the finite support argument to the continuous measures and verify the kernel order.",
+    "locations": [
+      {
+        "id": "8.10",
+        "label": "po:order",
+        "source": "notes/08.tex#L153",
+        "single": 4,
+        "volume": 95,
+        "note_link": "pdf/08.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=95"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-11",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Combining three uniform remainders gives the quadratic term and error 3M",
+    "items": [
+      "9.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.cubic_sub",
+      "PHYS437.EnsembleIdentities.local_sign"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L618",
+      "lean/ensemble/EnsembleIdentities.lean#L639"
+    ],
+    "successor": "",
+    "limits": "The physical void expansion, uniform integration and finite-loading consequences are separate.",
+    "locations": [
+      {
+        "id": "9.5",
+        "label": "pose:density",
+        "source": "notes/09.tex#L102",
+        "single": 4,
+        "volume": 104,
+        "note_link": "pdf/09.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=104"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-12",
+    "component": "ensemble",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H2 implies the local void expansion",
+    "items": [
+      "9.5"
+    ],
+    "prerequisites": [
+      "ensemble.H2"
+    ],
+    "declarations": [
+      "PHYS437.EnsembleIdentities.overlap_expansion"
+    ],
+    "sources": [
+      "lean/ensemble/EnsembleIdentities.lean#L627"
+    ],
+    "successor": "",
+    "limits": "The physical void expansion, uniform integration and finite-loading consequences are separate.",
+    "locations": [
+      {
+        "id": "9.5",
+        "label": "pose:density",
+        "source": "notes/09.tex#L102",
+        "single": 4,
+        "volume": 104,
+        "note_link": "pdf/09.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=104"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-13",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "OPEN",
+    "relation": "no formal coverage",
+    "statement": "Continuous differentiation and physical realization remain open",
+    "items": [
+      "8.1",
+      "8.3",
+      "8.5"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "Continuous differentiation and physical realization remain open",
+    "locations": [
+      {
+        "id": "8.1",
+        "label": "po:response",
+        "source": "notes/08.tex#L8",
+        "single": 1,
+        "volume": 92,
+        "note_link": "pdf/08.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=92"
+      },
+      {
+        "id": "8.3",
+        "label": "po:one",
+        "source": "notes/08.tex#L39",
+        "single": 2,
+        "volume": 93,
+        "note_link": "pdf/08.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=93"
+      },
+      {
+        "id": "8.5",
+        "label": "po:moments",
+        "source": "notes/08.tex#L65",
+        "single": 2,
+        "volume": 93,
+        "note_link": "pdf/08.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=93"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-14",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "OPEN",
+    "relation": "no formal coverage",
+    "statement": "Continuous insertion and grand partition tails remain open",
+    "items": [
+      "8.6"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "Continuous insertion and grand partition tails remain open",
+    "locations": [
+      {
+        "id": "8.6",
+        "label": "po:insert",
+        "source": "notes/08.tex#L69",
+        "single": 2,
+        "volume": 93,
+        "note_link": "pdf/08.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=93"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-15",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "OPEN",
+    "relation": "no formal coverage",
+    "statement": "Physical cap density and integral enclosures remain open",
+    "items": [
+      "8.19"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "Physical cap density and integral enclosures remain open",
+    "locations": [
+      {
+        "id": "8.19",
+        "label": "po:two",
+        "source": "notes/08.tex#L275",
+        "single": 7,
+        "volume": 98,
+        "note_link": "pdf/08.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=98"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "ensemble-16",
+    "component": "ensemble",
+    "level": "L1",
+    "status": "OPEN",
+    "relation": "no formal coverage",
+    "statement": "Continuous kernels, actual void expansions and integrated signs remain open",
+    "items": [
+      "8.10",
+      "9.5"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "Continuous kernels, actual void expansions and integrated signs remain open",
+    "locations": [
+      {
+        "id": "8.10",
+        "label": "po:order",
+        "source": "notes/08.tex#L153",
+        "single": 4,
+        "volume": 95,
+        "note_link": "pdf/08.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=95"
+      },
+      {
+        "id": "9.5",
+        "label": "pose:density",
+        "source": "notes/09.tex#L102",
+        "single": 4,
+        "volume": 104,
+        "note_link": "pdf/09.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=104"
+      }
+    ],
+    "assumption_scope": "ensemble"
+  },
+  {
+    "key": "contact-01",
+    "component": "contact",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Four positive partition pairs, neutrality branches and reservoir limit",
+    "items": [
+      "7.2",
+      "7.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ContactSynergy.mixed_log",
+      "PHYS437.ContactSynergy.clamp_identity",
+      "PHYS437.ContactSynergy.neutral_iff",
+      "PHYS437.ContactSynergy.sensitivity",
+      "PHYS437.ContactSynergy.saturated_reservoir",
+      "PHYS437.ContactSynergy.transparent",
+      "PHYS437.ContactSynergy.split_cost"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Clamp.lean#L23",
+      "lean/contact/ContactSynergy/Clamp.lean#L41",
+      "lean/contact/ContactSynergy/Clamp.lean#L62",
+      "lean/contact/ContactSynergy/Clamp.lean#L73",
+      "lean/contact/ContactSynergy/Clamp.lean#L85",
+      "lean/contact/ContactSynergy/Clamp.lean#L81",
+      "lean/contact/ContactSynergy/Reference.lean#L11"
+    ],
+    "successor": "",
+    "limits": "The sector algebra assumes the prescribed weights. Derive the geometric inputs separately. The sign threshold leaves curve shape and physical parameter estimates.",
+    "locations": [
+      {
+        "id": "7.2",
+        "label": "ph:clamp",
+        "source": "notes/07.tex#L39",
+        "single": 1,
+        "volume": 81,
+        "note_link": "pdf/07.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=81"
+      },
+      {
+        "id": "7.3",
+        "label": "ph:titrate",
+        "source": "notes/07.tex#L52",
+        "single": 2,
+        "volume": 82,
+        "note_link": "pdf/07.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=82"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-02",
+    "component": "contact",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H2 implies reference clamp intervals for q and s equal to two",
+    "items": [
+      "7.8"
+    ],
+    "prerequisites": [
+      "contact.H2"
+    ],
+    "declarations": [
+      "PHYS437.ContactSynergy.H2",
+      "PHYS437.ContactSynergy.reference_box"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Reference.lean#L33",
+      "lean/contact/ContactSynergy/Reference.lean#L39"
+    ],
+    "successor": "",
+    "limits": "Contact H2 assumes the reference volume boxes.",
+    "locations": [
+      {
+        "id": "7.8",
+        "label": "ph:verify",
+        "source": "notes/07.tex#L151",
+        "single": 4,
+        "volume": 84,
+        "note_link": "pdf/07.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=84"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-03",
+    "component": "contact",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Capture window, endpoint masses and occupancy threshold algebra",
+    "items": [
+      "7.1",
+      "7.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ContactSynergy.capture_window",
+      "PHYS437.ContactSynergy.no_capture",
+      "PHYS437.ContactSynergy.activity_to_occupation",
+      "PHYS437.ContactSynergy.occupation_sign",
+      "PHYS437.ContactSynergy.endpoints",
+      "PHYS437.ContactSynergy.free_plateau"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Size.lean#L10",
+      "lean/contact/ContactSynergy/Size.lean#L29",
+      "lean/contact/ContactSynergy/Size.lean#L44",
+      "lean/contact/ContactSynergy/Size.lean#L64",
+      "lean/contact/ContactSynergy/Size.lean#L85",
+      "lean/contact/ContactSynergy/Size.lean#L89"
+    ],
+    "successor": "",
+    "limits": "The window and volume identities use cosine coordinates. The physical reduction is written. The sign threshold leaves curve shape and physical parameter estimates.",
+    "locations": [
+      {
+        "id": "7.1",
+        "label": "ph:capture",
+        "source": "notes/07.tex#L8",
+        "single": 1,
+        "volume": 81,
+        "note_link": "pdf/07.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=81"
+      },
+      {
+        "id": "7.3",
+        "label": "ph:titrate",
+        "source": "notes/07.tex#L52",
+        "single": 2,
+        "volume": 82,
+        "note_link": "pdf/07.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=82"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-04",
+    "component": "contact",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Closure odds, bridge conditioning and four complement products",
+    "items": [
+      "7.9"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ContactSynergy.closed_bounds",
+      "PHYS437.ContactSynergy.odds_from_probability",
+      "PHYS437.ContactSynergy.bridge_factor",
+      "PHYS437.ContactSynergy.open_complement",
+      "PHYS437.ContactSynergy.normalized_tail"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Chain.lean#L12",
+      "lean/contact/ContactSynergy/Chain.lean#L18",
+      "lean/contact/ContactSynergy/Chain.lean#L27",
+      "lean/contact/ContactSynergy/Chain.lean#L33",
+      "lean/contact/ContactSynergy/Chain.lean#L81"
+    ],
+    "successor": "",
+    "limits": "The rare-closure limit assumes contact H1 and numerical coefficient intervals assume H3.",
+    "locations": [
+      {
+        "id": "7.9",
+        "label": "ph:gauss",
+        "source": "notes/07.tex#L167",
+        "single": 4,
+        "volume": 84,
+        "note_link": "pdf/07.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=84"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-05",
+    "component": "contact",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H1 implies the long-chain four-sector ratio",
+    "items": [
+      "7.9"
+    ],
+    "prerequisites": [
+      "contact.H1"
+    ],
+    "declarations": [
+      "PHYS437.ContactSynergy.H1",
+      "PHYS437.ContactSynergy.scaled_odds",
+      "PHYS437.ContactSynergy.rare_limit"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Chain.lean#L53",
+      "lean/contact/ContactSynergy/Chain.lean#L57",
+      "lean/contact/ContactSynergy/Chain.lean#L64"
+    ],
+    "successor": "",
+    "limits": "The rare-closure limit assumes contact H1 and numerical coefficient intervals assume H3.",
+    "locations": [
+      {
+        "id": "7.9",
+        "label": "ph:gauss",
+        "source": "notes/07.tex#L167",
+        "single": 4,
+        "volume": 84,
+        "note_link": "pdf/07.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=84"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-06",
+    "component": "contact",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H3 implies the radial coefficient intervals",
+    "items": [
+      "7.9"
+    ],
+    "prerequisites": [
+      "contact.H3"
+    ],
+    "declarations": [
+      "PHYS437.ContactSynergy.H3",
+      "PHYS437.ContactSynergy.radial_boxes"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Checks.lean#L9",
+      "lean/contact/ContactSynergy/Checks.lean#L14"
+    ],
+    "successor": "",
+    "limits": "The rare-closure limit assumes contact H1 and numerical coefficient intervals assume H3.",
+    "locations": [
+      {
+        "id": "7.9",
+        "label": "ph:gauss",
+        "source": "notes/07.tex#L167",
+        "single": 4,
+        "volume": 84,
+        "note_link": "pdf/07.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=84"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-07",
+    "component": "contact",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Three length factors and inversion given the probability asymptotics",
+    "items": [
+      "7.10"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ContactSynergy.length_product",
+      "PHYS437.ContactSynergy.capture_only",
+      "PHYS437.ContactSynergy.threshold_length",
+      "PHYS437.ContactSynergy.zero_loading",
+      "PHYS437.ContactSynergy.matched_branch"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Lengths.lean#L41",
+      "lean/contact/ContactSynergy/Lengths.lean#L48",
+      "lean/contact/ContactSynergy/Lengths.lean#L55",
+      "lean/contact/ContactSynergy/Lengths.lean#L64",
+      "lean/contact/ContactSynergy/Lengths.lean#L69"
+    ],
+    "successor": "",
+    "limits": "Physical inverse branches and the actual asymptotic coefficients require analysis.",
+    "locations": [
+      {
+        "id": "7.10",
+        "label": "ph:length",
+        "source": "notes/07.tex#L181",
+        "single": 5,
+        "volume": 85,
+        "note_link": "pdf/07.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=85"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-08",
+    "component": "contact",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H4 implies the interval for the length ratio",
+    "items": [
+      "7.11"
+    ],
+    "prerequisites": [
+      "contact.H4"
+    ],
+    "declarations": [
+      "PHYS437.ContactSynergy.H4",
+      "PHYS437.ContactSynergy.length_box"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Checks.lean#L34",
+      "lean/contact/ContactSynergy/Checks.lean#L38"
+    ],
+    "successor": "",
+    "limits": "Contact H4 assumes coefficient enclosures.",
+    "locations": [
+      {
+        "id": "7.11",
+        "label": "ph:rational",
+        "source": "notes/07.tex#L200",
+        "single": 5,
+        "volume": 85,
+        "note_link": "pdf/07.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=85"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "contact-09",
+    "component": "contact",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H5 implies concavity and endpoint ordering",
+    "items": [
+      "7.19",
+      "7.20"
+    ],
+    "prerequisites": [
+      "contact.H5"
+    ],
+    "declarations": [
+      "PHYS437.ContactSynergy.H5",
+      "PHYS437.ContactSynergy.gap_zero",
+      "PHYS437.ContactSynergy.gap_ratio",
+      "PHYS437.ContactSynergy.loading_comparison",
+      "PHYS437.ContactSynergy.loading_order"
+    ],
+    "sources": [
+      "lean/contact/ContactSynergy/Loading.lean#L14",
+      "lean/contact/ContactSynergy/Loading.lean#L23",
+      "lean/contact/ContactSynergy/Loading.lean#L27",
+      "lean/contact/ContactSynergy/Loading.lean#L35",
+      "lean/contact/ContactSynergy/Loading.lean#L90"
+    ],
+    "successor": "",
+    "limits": "Contact H5 needs the geometric moments for the prescribed geometry. Endpoint percentages require independent enclosures.",
+    "locations": [
+      {
+        "id": "7.19",
+        "label": "ph:rods",
+        "source": "notes/07.tex#L380",
+        "single": 10,
+        "volume": 90,
+        "note_link": "pdf/07.pdf#page=10",
+        "volume_link": "pdf/volume.pdf#page=90"
+      },
+      {
+        "id": "7.20",
+        "label": "ph:percent",
+        "source": "notes/07.tex#L400",
+        "single": 10,
+        "volume": 90,
+        "note_link": "pdf/07.pdf#page=10",
+        "volume_link": "pdf/volume.pdf#page=90"
+      }
+    ],
+    "assumption_scope": "contact"
+  },
+  {
+    "key": "threshold-01",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Capture has positive angular mass exactly on the open window",
+    "items": [
+      "7.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.captured",
+      "PHYS437.BridgeThreshold.window",
+      "PHYS437.BridgeThreshold.capture_volume_pos_iff",
+      "PHYS437.BridgeThreshold.orient",
+      "PHYS437.BridgeThreshold.orient_prob",
+      "PHYS437.BridgeThreshold.orient_capture",
+      "PHYS437.BridgeThreshold.two_in",
+      "PHYS437.BridgeThreshold.mass_interior"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Geometry.lean#L17",
+      "lean/threshold/BridgeThreshold/Geometry.lean#L23",
+      "lean/threshold/BridgeThreshold/Capture.lean#L12",
+      "lean/threshold/BridgeThreshold/Capture.lean#L34",
+      "lean/threshold/BridgeThreshold/Capture.lean#L36",
+      "lean/threshold/BridgeThreshold/Capture.lean#L43",
+      "lean/threshold/BridgeThreshold/Capture.lean#L61",
+      "lean/threshold/BridgeThreshold/Weights.lean#L50"
+    ],
+    "successor": "",
+    "limits": "The window and volume identities use cosine coordinates. The physical reduction is written.",
+    "locations": [
+      {
+        "id": "7.1",
+        "label": "ph:capture",
+        "source": "notes/07.tex#L8",
+        "single": 1,
+        "volume": 81,
+        "note_link": "pdf/07.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=81"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-02",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Integrated weights, odds and probabilities for admissible common laws",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.admissible",
+      "PHYS437.BridgeThreshold.legalWeights",
+      "PHYS437.BridgeThreshold.legal_example",
+      "PHYS437.BridgeThreshold.common_end_factor",
+      "PHYS437.BridgeThreshold.avg_pos",
+      "PHYS437.BridgeThreshold.same_law",
+      "PHYS437.BridgeThreshold.ratio_bound",
+      "PHYS437.BridgeThreshold.ratio_strict",
+      "PHYS437.BridgeThreshold.uncrowded_legal"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Capture.lean#L56",
+      "lean/threshold/BridgeThreshold/Laws.lean#L9",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L99",
+      "lean/threshold/BridgeThreshold/Odds.lean#L18",
+      "lean/threshold/BridgeThreshold/Laws.lean#L22",
+      "lean/threshold/BridgeThreshold/Laws.lean#L33",
+      "lean/threshold/BridgeThreshold/Laws.lean#L72",
+      "lean/threshold/BridgeThreshold/Laws.lean#L88",
+      "lean/threshold/BridgeThreshold/Weights.lean#L57"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-03",
+    "component": "threshold",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "Initial conditional treatment of the sector integrals",
+    "items": [
+      "7.1",
+      "7.6"
+    ],
+    "prerequisites": [
+      "threshold.H1"
+    ],
+    "declarations": [
+      "PHYS437.BridgeThreshold.Bzero",
+      "PHYS437.BridgeThreshold.Nzero",
+      "PHYS437.BridgeThreshold.Bphi",
+      "PHYS437.BridgeThreshold.Nphi",
+      "PHYS437.BridgeThreshold.H1",
+      "PHYS437.BridgeThreshold.sector_measurable",
+      "PHYS437.BridgeThreshold.sector_integrable",
+      "PHYS437.BridgeThreshold.crowded_legal"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Weights.lean#L13",
+      "lean/threshold/BridgeThreshold/Weights.lean#L14",
+      "lean/threshold/BridgeThreshold/Weights.lean#L16",
+      "lean/threshold/BridgeThreshold/Weights.lean#L18",
+      "lean/threshold/BridgeThreshold/Pose.lean#L17",
+      "lean/threshold/BridgeThreshold/Weights.lean#L24",
+      "lean/threshold/BridgeThreshold/Weights.lean#L88",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L35"
+    ],
+    "successor": "threshold-13",
+    "limits": "Prior conditional form. Use the successor with the companion coordinate lemmas.",
+    "locations": [
+      {
+        "id": "7.1",
+        "label": "ph:capture",
+        "source": "notes/07.tex#L8",
+        "single": 1,
+        "volume": 81,
+        "note_link": "pdf/07.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=81"
+      },
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-04",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Lens algebra, measurable triple overlap and collinear reduction",
+    "items": [
+      "7.1",
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.lens",
+      "PHYS437.BridgeThreshold.lens_strict",
+      "PHYS437.BridgeThreshold.lens_antitone",
+      "PHYS437.BridgeThreshold.far_clearance",
+      "PHYS437.BridgeThreshold.distance_bounds",
+      "PHYS437.BridgeThreshold.triple",
+      "PHYS437.BridgeThreshold.triple_measurable",
+      "PHYS437.BridgeThreshold.collinear_triple_eq",
+      "PHYS437.BridgeThreshold.cap_pair_eq"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Lens.lean#L9",
+      "lean/threshold/BridgeThreshold/Lens.lean#L38",
+      "lean/threshold/BridgeThreshold/Lens.lean#L54",
+      "lean/threshold/BridgeThreshold/Lens.lean#L80",
+      "lean/threshold/BridgeThreshold/Pose.lean#L65",
+      "lean/threshold/BridgeThreshold/Overlap.lean#L19",
+      "lean/threshold/BridgeThreshold/Overlap.lean#L28",
+      "lean/threshold/BridgeThreshold/Overlap.lean#L69",
+      "lean/threshold/BridgeThreshold/Overlap.lean#L40"
+    ],
+    "successor": "",
+    "limits": "The window and volume identities use cosine coordinates. The physical reduction is written. The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.1",
+        "label": "ph:capture",
+        "source": "notes/07.tex#L8",
+        "single": 1,
+        "volume": 81,
+        "note_link": "pdf/07.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=81"
+      },
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-05",
+    "component": "threshold",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "Initial capture comparison using H2",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [
+      "threshold.H2"
+    ],
+    "declarations": [
+      "PHYS437.BridgeThreshold.H2",
+      "PHYS437.BridgeThreshold.normalized_pair",
+      "PHYS437.BridgeThreshold.triple_H1",
+      "PHYS437.BridgeThreshold.collinear_volume",
+      "PHYS437.BridgeThreshold.pose_strict",
+      "PHYS437.BridgeThreshold.sector_strict",
+      "PHYS437.BridgeThreshold.bridge_strict"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Overlap.lean#L25",
+      "lean/threshold/BridgeThreshold/Overlap.lean#L49",
+      "lean/threshold/BridgeThreshold/Overlap.lean#L56",
+      "lean/threshold/BridgeThreshold/Overlap.lean#L82",
+      "lean/threshold/BridgeThreshold/Pose.lean#L94",
+      "lean/threshold/BridgeThreshold/Weights.lean#L116",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L19"
+    ],
+    "successor": "threshold-12",
+    "limits": "Prior conditional form. Use the successor with the companion coordinate lemmas.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-06",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Contact angular domain, mass 3/4 and nonbridge weight 19/16",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.contact_angles",
+      "PHYS437.BridgeThreshold.contact_mass",
+      "PHYS437.BridgeThreshold.contact_Nzero",
+      "PHYS437.BridgeThreshold.contact_distance",
+      "PHYS437.BridgeThreshold.contact_integrand"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Contact.lean#L19",
+      "lean/threshold/BridgeThreshold/Contact.lean#L32",
+      "lean/threshold/BridgeThreshold/Contact.lean#L39",
+      "lean/threshold/BridgeThreshold/Contact.lean#L43",
+      "lean/threshold/BridgeThreshold/Contact.lean#L49"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-07",
+    "component": "threshold",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "Initial contact formula under H4",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [
+      "threshold.H4"
+    ],
+    "declarations": [
+      "PHYS437.BridgeThreshold.H4",
+      "PHYS437.BridgeThreshold.Y",
+      "PHYS437.BridgeThreshold.G",
+      "PHYS437.BridgeThreshold.contact_Nphi",
+      "PHYS437.BridgeThreshold.contact_sign"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Contact.lean#L8",
+      "lean/threshold/BridgeThreshold/Contact.lean#L16",
+      "lean/threshold/BridgeThreshold/Contact.lean#L17",
+      "lean/threshold/BridgeThreshold/Contact.lean#L54",
+      "lean/threshold/BridgeThreshold/Contact.lean#L76"
+    ],
+    "successor": "threshold-14",
+    "limits": "Prior conditional form. Use the successor with the companion coordinate lemmas.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-08",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "A strict multiplier gap yields a reversing two-atom law",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.pairLaw",
+      "PHYS437.BridgeThreshold.pair_admissible",
+      "PHYS437.BridgeThreshold.integral_pair",
+      "PHYS437.BridgeThreshold.pair_counterexample",
+      "PHYS437.BridgeThreshold.approach_pole"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Capture.lean#L64",
+      "lean/threshold/BridgeThreshold/Capture.lean#L67",
+      "lean/threshold/BridgeThreshold/Capture.lean#L77",
+      "lean/threshold/BridgeThreshold/Laws.lean#L43",
+      "lean/threshold/BridgeThreshold/Threshold.lean#L42"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-09",
+    "component": "threshold",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "Initial conditional reversal and pole approximation",
+    "items": [
+      "7.6",
+      "7.7"
+    ],
+    "prerequisites": [
+      "threshold.H2",
+      "threshold.H3",
+      "threshold.H4"
+    ],
+    "declarations": [
+      "PHYS437.BridgeThreshold.H3",
+      "PHYS437.BridgeThreshold.pole_factor",
+      "PHYS437.BridgeThreshold.bridge_approach",
+      "PHYS437.BridgeThreshold.negative_G_pair",
+      "PHYS437.BridgeThreshold.pair_approx",
+      "PHYS437.BridgeThreshold.contact_upper",
+      "PHYS437.BridgeThreshold.scalar_upper",
+      "PHYS437.BridgeThreshold.no_uniform_at_zero"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Threshold.lean#L11",
+      "lean/threshold/BridgeThreshold/Threshold.lean#L32",
+      "lean/threshold/BridgeThreshold/Threshold.lean#L72",
+      "lean/threshold/BridgeThreshold/Contact.lean#L84",
+      "lean/threshold/BridgeThreshold/Infimum.lean#L12",
+      "lean/threshold/BridgeThreshold/Infimum.lean#L34",
+      "lean/threshold/BridgeThreshold/Infimum.lean#L45",
+      "lean/threshold/BridgeThreshold/Infimum.lean#L61"
+    ],
+    "successor": "threshold-16",
+    "limits": "Prior conditional form. Use the successor with the companion coordinate lemmas.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      },
+      {
+        "id": "7.7",
+        "label": "ph:limits",
+        "source": "notes/07.tex#L141",
+        "single": 4,
+        "volume": 84,
+        "note_link": "pdf/07.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=84"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-10",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Scalar envelopes exceed 21/20 and 23/20 in their respective domains",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.size_margin",
+      "PHYS437.BridgeThreshold.size_two_lens",
+      "PHYS437.BridgeThreshold.size_two_margin"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Tail.lean#L29",
+      "lean/threshold/BridgeThreshold/Tail.lean#L46",
+      "lean/threshold/BridgeThreshold/Tail.lean#L49"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-11",
+    "component": "threshold",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "Initial lower bounds assuming the lens identity",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [
+      "threshold.H2"
+    ],
+    "declarations": [
+      "PHYS437.BridgeThreshold.non_upper",
+      "PHYS437.BridgeThreshold.all_law_bound",
+      "PHYS437.BridgeThreshold.C",
+      "PHYS437.BridgeThreshold.envelope_le_C",
+      "PHYS437.BridgeThreshold.large_C",
+      "PHYS437.BridgeThreshold.two_C",
+      "PHYS437.BridgeThreshold.physical_bounds"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L25",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L89",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L96",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L102",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L109",
+      "lean/threshold/BridgeThreshold/Thermodynamics.lean#L112",
+      "lean/threshold/BridgeThreshold/Threshold.lean#L16"
+    ],
+    "successor": "threshold-17",
+    "limits": "Prior conditional form. Use the successor with the companion coordinate lemmas.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "pools-01",
+    "component": "pools",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Finite bridge means and product cancellation of sector cross ratios",
+    "items": [
+      "8.4",
+      "8.7"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ManyBridges.sector_partition",
+      "PHYS437.ManyBridges.mean_count",
+      "PHYS437.ManyBridges.conditional_odds",
+      "PHYS437.ManyBridges.product_sector",
+      "PHYS437.ManyBridges.independent_odds"
+    ],
+    "sources": [
+      "lean/pools/ManyBridges.lean#L28",
+      "lean/pools/ManyBridges.lean#L41",
+      "lean/pools/ManyBridges.lean#L50",
+      "lean/pools/ManyBridges.lean#L76",
+      "lean/pools/ManyBridges.lean#L88"
+    ],
+    "successor": "",
+    "limits": "Supply continuous physical factorization and the sector construction. The Gaussian integrals must supply the leading limits and the four uniform log errors.",
+    "locations": [
+      {
+        "id": "8.4",
+        "label": "po:switch",
+        "source": "notes/08.tex#L50",
+        "single": 2,
+        "volume": 93,
+        "note_link": "pdf/08.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=93"
+      },
+      {
+        "id": "8.7",
+        "label": "po:det",
+        "source": "notes/08.tex#L102",
+        "single": 3,
+        "volume": 94,
+        "note_link": "pdf/08.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=94"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-02",
+    "component": "pools",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Adjacent determinant recurrence and ratios 4/3 and 27/23",
+    "items": [
+      "8.8"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ManyBridges.peak_ratio",
+      "PHYS437.ManyBridges.adjacent_step",
+      "PHYS437.ManyBridges.registered_ratios"
+    ],
+    "sources": [
+      "lean/pools/Limits.lean#L31",
+      "lean/pools/Limits.lean#L60",
+      "lean/pools/Limits.lean#L68"
+    ],
+    "successor": "",
+    "limits": "The determinant recurrence needs the tridiagonal matrix reduction.",
+    "locations": [
+      {
+        "id": "8.8",
+        "label": "po:adjacent",
+        "source": "notes/08.tex#L129",
+        "single": 4,
+        "volume": 95,
+        "note_link": "pdf/08.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=95"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-03",
+    "component": "pools",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H2 implies the normalized Gaussian leading limit",
+    "items": [
+      "8.7"
+    ],
+    "prerequisites": [
+      "pools.H2"
+    ],
+    "declarations": [
+      "PHYS437.ManyBridges.normalization_limit",
+      "PHYS437.ManyBridges.leading_example"
+    ],
+    "sources": [
+      "lean/pools/Limits.lean#L38",
+      "lean/pools/Limits.lean#L53"
+    ],
+    "successor": "",
+    "limits": "The Gaussian integrals must supply the leading limits and the four uniform log errors.",
+    "locations": [
+      {
+        "id": "8.7",
+        "label": "po:det",
+        "source": "notes/08.tex#L102",
+        "single": 3,
+        "volume": 94,
+        "note_link": "pdf/08.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=94"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-04",
+    "component": "pools",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Block corrections, rank loss and a nonuniform remainder example",
+    "items": [
+      "8.7",
+      "8.11"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ManyBridges.diagonal_correction",
+      "PHYS437.ManyBridges.singular_union",
+      "PHYS437.ManyBridges.unequal_scale"
+    ],
+    "sources": [
+      "lean/pools/Limits.lean#L87",
+      "lean/pools/Limits.lean#L73",
+      "lean/pools/Assembly.lean#L46"
+    ],
+    "successor": "",
+    "limits": "The Gaussian integrals must supply the leading limits and the four uniform log errors. Rank loss alone does not determine singular asymptotics.",
+    "locations": [
+      {
+        "id": "8.7",
+        "label": "po:det",
+        "source": "notes/08.tex#L102",
+        "single": 3,
+        "volume": 94,
+        "note_link": "pdf/08.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=94"
+      },
+      {
+        "id": "8.11",
+        "label": "po:rank",
+        "source": "notes/08.tex#L165",
+        "single": 4,
+        "volume": 95,
+        "note_link": "pdf/08.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=95"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-05",
+    "component": "pools",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H5 combines four log expansions with remainder at most 4C/t⁴",
+    "items": [
+      "8.7"
+    ],
+    "prerequisites": [
+      "pools.H5"
+    ],
+    "declarations": [
+      "PHYS437.ManyBridges.combine_sectors",
+      "PHYS437.ManyBridges.sector_example"
+    ],
+    "sources": [
+      "lean/pools/Assembly.lean#L21",
+      "lean/pools/Assembly.lean#L38"
+    ],
+    "successor": "",
+    "limits": "The Gaussian integrals must supply the leading limits and the four uniform log errors.",
+    "locations": [
+      {
+        "id": "8.7",
+        "label": "po:det",
+        "source": "notes/08.tex#L102",
+        "single": 3,
+        "volume": 94,
+        "note_link": "pdf/08.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=94"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-06",
+    "component": "pools",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H3 and H4 with strictly ordered second coefficients imply eventual ordering",
+    "items": [
+      "8.9"
+    ],
+    "prerequisites": [
+      "pools.H3",
+      "pools.H4"
+    ],
+    "declarations": [
+      "PHYS437.ManyBridges.eventual_gain",
+      "PHYS437.ManyBridges.two_term_example"
+    ],
+    "sources": [
+      "lean/pools/Limits.lean#L99",
+      "lean/pools/Limits.lean#L121"
+    ],
+    "successor": "",
+    "limits": "Derive strict coefficient order and the uniform asymptotics from the integrals.",
+    "locations": [
+      {
+        "id": "8.9",
+        "label": "po:long",
+        "source": "notes/08.tex#L140",
+        "single": 4,
+        "volume": 95,
+        "note_link": "pdf/08.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=95"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-07",
+    "component": "pools",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Exact shared-pool occupancy rule, including neutral and reverse cases",
+    "items": [
+      "8.13"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ManyBridges.Bath.factor",
+      "PHYS437.ManyBridges.decomposition",
+      "PHYS437.ManyBridges.Pool.open_probability",
+      "PHYS437.ManyBridges.Pool.matched",
+      "PHYS437.ManyBridges.Pool.effect",
+      "PHYS437.ManyBridges.pool_reduction",
+      "PHYS437.ManyBridges.sign_criterion",
+      "PHYS437.ManyBridges.threshold",
+      "PHYS437.ManyBridges.threshold_reversed",
+      "PHYS437.ManyBridges.threshold_flat",
+      "PHYS437.ManyBridges.neutrality",
+      "PHYS437.ManyBridges.finite_controls"
+    ],
+    "sources": [
+      "lean/pools/Pool.lean#L33",
+      "lean/pools/Pool.lean#L43",
+      "lean/pools/Pool.lean#L71",
+      "lean/pools/Pool.lean#L81",
+      "lean/pools/Pool.lean#L88",
+      "lean/pools/Pool.lean#L99",
+      "lean/pools/Pool.lean#L105",
+      "lean/pools/Pool.lean#L113",
+      "lean/pools/Pool.lean#L117",
+      "lean/pools/Pool.lean#L121",
+      "lean/pools/Pool.lean#L109",
+      "lean/pools/Pool.lean#L141"
+    ],
+    "successor": "",
+    "limits": "Check that the common-pool assumptions hold for the intended model.",
+    "locations": [
+      {
+        "id": "8.13",
+        "label": "po:threshold",
+        "source": "notes/08.tex#L181",
+        "single": 5,
+        "volume": 96,
+        "note_link": "pdf/08.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=96"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-08",
+    "component": "pools",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Finite counterexamples with identical marginal data and opposite signs",
+    "items": [
+      "8.13",
+      "8.18"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ManyBridges.spectator_failure",
+      "PHYS437.ManyBridges.matched_failure"
+    ],
+    "sources": [
+      "lean/pools/Pool.lean#L164",
+      "lean/pools/Pool.lean#L187"
+    ],
+    "successor": "",
+    "limits": "Check that the common-pool assumptions hold for the intended model. The 5/6 and 6/5 sector identities are checked. Full count-law matching requires the coefficient comparison.",
+    "locations": [
+      {
+        "id": "8.13",
+        "label": "po:threshold",
+        "source": "notes/08.tex#L181",
+        "single": 5,
+        "volume": 96,
+        "note_link": "pdf/08.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=96"
+      },
+      {
+        "id": "8.18",
+        "label": "po:signs",
+        "source": "notes/08.tex#L269",
+        "single": 7,
+        "volume": 98,
+        "note_link": "pdf/08.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=98"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-09",
+    "component": "pools",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H1 gives the calibrated rounding interval at one fifth",
+    "items": [
+      "8.14"
+    ],
+    "prerequisites": [
+      "pools.H1"
+    ],
+    "declarations": [
+      "PHYS437.ManyBridges.clamp_rounding",
+      "PHYS437.ManyBridges.clamp_consistent"
+    ],
+    "sources": [
+      "lean/pools/Pool.lean#L129",
+      "lean/pools/Pool.lean#L174"
+    ],
+    "successor": "",
+    "limits": "Pools H1 requires physical clamp enclosures.",
+    "locations": [
+      {
+        "id": "8.14",
+        "label": "po:reference",
+        "source": "notes/08.tex#L192",
+        "single": 5,
+        "volume": 96,
+        "note_link": "pdf/08.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=96"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-10",
+    "component": "pools",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Finite stocks one and two, normalized occupancy and exact-rule cases",
+    "items": [
+      "8.15",
+      "8.20"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ManyBridges.canonical_weights",
+      "PHYS437.ManyBridges.occupancy_bounds",
+      "PHYS437.ManyBridges.calibrated",
+      "PHYS437.ManyBridges.rule_quotient",
+      "PHYS437.ManyBridges.zero_strength",
+      "PHYS437.ManyBridges.disjoint_exact",
+      "PHYS437.ManyBridges.effective_control"
+    ],
+    "sources": [
+      "lean/pools/Competition.lean#L51",
+      "lean/pools/Competition.lean#L37",
+      "lean/pools/Competition.lean#L46",
+      "lean/pools/Competition.lean#L61",
+      "lean/pools/Competition.lean#L72",
+      "lean/pools/Competition.lean#L78",
+      "lean/pools/Competition.lean#L86"
+    ],
+    "successor": "",
+    "limits": "Stocks one and two do not cover all capacities or calibration limits. Actual conditional moments and all-activity bounds need integration.",
+    "locations": [
+      {
+        "id": "8.15",
+        "label": "po:pool",
+        "source": "notes/08.tex#L203",
+        "single": 5,
+        "volume": 96,
+        "note_link": "pdf/08.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=96"
+      },
+      {
+        "id": "8.20",
+        "label": "po:pair",
+        "source": "notes/08.tex#L294",
+        "single": 8,
+        "volume": 99,
+        "note_link": "pdf/08.pdf#page=8",
+        "volume_link": "pdf/volume.pdf#page=99"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "pools-11",
+    "component": "pools",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Positive conditional moments reduce synergy to a quadratic sign",
+    "items": [
+      "8.20"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ManyBridges.affine_full",
+      "PHYS437.ManyBridges.affine_rule",
+      "PHYS437.ManyBridges.quadratic_test",
+      "PHYS437.ManyBridges.all_strengths",
+      "PHYS437.ManyBridges.quadratic_cancel",
+      "PHYS437.ManyBridges.Response.tendsto",
+      "PHYS437.ManyBridges.ratio_limit",
+      "PHYS437.ManyBridges.rule_limit"
+    ],
+    "sources": [
+      "lean/pools/Competition.lean#L128",
+      "lean/pools/Competition.lean#L132",
+      "lean/pools/Competition.lean#L145",
+      "lean/pools/Competition.lean#L160",
+      "lean/pools/Competition.lean#L166",
+      "lean/pools/Competition.lean#L171",
+      "lean/pools/Competition.lean#L182",
+      "lean/pools/Competition.lean#L186"
+    ],
+    "successor": "",
+    "limits": "Actual conditional moments and all-activity bounds need integration.",
+    "locations": [
+      {
+        "id": "8.20",
+        "label": "po:pair",
+        "source": "notes/08.tex#L294",
+        "single": 8,
+        "volume": 99,
+        "note_link": "pdf/08.pdf#page=8",
+        "volume_link": "pdf/volume.pdf#page=99"
+      }
+    ],
+    "assumption_scope": "pools"
+  },
+  {
+    "key": "clusters-01",
+    "component": "clusters",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Zero-loading derivative for finite pose measure and bounded increment",
+    "items": [
+      "10.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.log_partition_deriv",
+      "PHYS437.ShieldingAndClusters.odds_deriv",
+      "PHYS437.ShieldingAndClusters.attribution",
+      "PHYS437.ShieldingAndClusters.all_clear",
+      "PHYS437.ShieldingAndClusters.transparent_eq_host"
+    ],
+    "sources": [
+      "lean/clusters/Response.lean#L21",
+      "lean/clusters/Response.lean#L79",
+      "lean/clusters/Response.lean#L90",
+      "lean/clusters/Response.lean#L109",
+      "lean/clusters/Response.lean#L119"
+    ],
+    "successor": "",
+    "limits": "Geometric integrals, continuity and endpoint boxes require separate estimates.",
+    "locations": [
+      {
+        "id": "10.6",
+        "label": "geo:shield",
+        "source": "notes/10.tex#L103",
+        "single": 4,
+        "volume": 108,
+        "note_link": "pdf/10.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=108"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-02",
+    "component": "clusters",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Two refined rational lower endpoints exceed the earlier upper endpoints",
+    "items": [
+      "10.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.refinement_check"
+    ],
+    "sources": [
+      "lean/clusters/Tests.lean#L88"
+    ],
+    "successor": "",
+    "limits": "Geometric integrals, continuity and endpoint boxes require separate estimates.",
+    "locations": [
+      {
+        "id": "10.6",
+        "label": "geo:shield",
+        "source": "notes/10.tex#L103",
+        "single": 4,
+        "volume": 108,
+        "note_link": "pdf/10.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=108"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-03",
+    "component": "clusters",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "Endpoint bounds and continuity in H2 imply two crossing brackets",
+    "items": [
+      "10.6"
+    ],
+    "prerequisites": [
+      "clusters.H2"
+    ],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.crossings",
+      "PHYS437.ShieldingAndClusters.H2_consistent"
+    ],
+    "sources": [
+      "lean/clusters/Tests.lean#L45",
+      "lean/clusters/Tests.lean#L23"
+    ],
+    "successor": "",
+    "limits": "Geometric integrals, continuity and endpoint boxes require separate estimates.",
+    "locations": [
+      {
+        "id": "10.6",
+        "label": "geo:shield",
+        "source": "notes/10.tex#L103",
+        "single": 4,
+        "volume": 108,
+        "note_link": "pdf/10.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=108"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-04",
+    "component": "clusters",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Sign comparisons for specified rounded register inputs",
+    "items": [
+      "11.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.register_test",
+      "PHYS437.ShieldingAndClusters.holdout_test"
+    ],
+    "sources": [
+      "lean/clusters/Tests.lean#L55",
+      "lean/clusters/Tests.lean#L72"
+    ],
+    "successor": "",
+    "limits": "Arithmetic on rounded values cannot certify the underlying register model.",
+    "locations": [
+      {
+        "id": "11.5",
+        "label": "calc:screen",
+        "source": "notes/11.tex#L77",
+        "single": 2,
+        "volume": 111,
+        "note_link": "pdf/11.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=111"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-05",
+    "component": "clusters",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Far occupancy threshold and initial slope for differentiable moments",
+    "items": [
+      "10.7",
+      "11.4"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.contact_cell",
+      "PHYS437.ShieldingAndClusters.near_of_odds",
+      "PHYS437.ShieldingAndClusters.contact_deriv",
+      "PHYS437.ShieldingAndClusters.finite_sign",
+      "PHYS437.ShieldingAndClusters.exchange_sign"
+    ],
+    "sources": [
+      "lean/clusters/Contact.lean#L10",
+      "lean/clusters/Contact.lean#L18",
+      "lean/clusters/Contact.lean#L31",
+      "lean/clusters/Contact.lean#L41",
+      "lean/clusters/Contact.lean#L48"
+    ],
+    "successor": "",
+    "limits": "Actual pose moments have to be supplied. The empirical coefficient intervals are inputs. No systematic error guarantee.",
+    "locations": [
+      {
+        "id": "10.7",
+        "label": "geo:contact",
+        "source": "notes/10.tex#L122",
+        "single": 4,
+        "volume": 108,
+        "note_link": "pdf/10.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=108"
+      },
+      {
+        "id": "11.4",
+        "label": "calc:controls",
+        "source": "notes/11.tex#L53",
+        "single": 2,
+        "volume": 111,
+        "note_link": "pdf/11.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=111"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-06",
+    "component": "clusters",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H3 implies two threshold intervals at specified accuracy",
+    "items": [
+      "11.4"
+    ],
+    "prerequisites": [
+      "clusters.H3"
+    ],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.two_thresholds",
+      "PHYS437.ShieldingAndClusters.H3_consistent"
+    ],
+    "sources": [
+      "lean/clusters/Contact.lean#L78",
+      "lean/clusters/Contact.lean#L72"
+    ],
+    "successor": "",
+    "limits": "The empirical coefficient intervals are inputs. No systematic error guarantee.",
+    "locations": [
+      {
+        "id": "11.4",
+        "label": "calc:controls",
+        "source": "notes/11.tex#L53",
+        "single": 2,
+        "volume": 111,
+        "note_link": "pdf/11.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=111"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-07",
+    "component": "clusters",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "Neighbour admissibility, far occupancy 1/9 and rounded controls",
+    "items": [
+      "10.8",
+      "11.4"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.neighbour_band",
+      "PHYS437.ShieldingAndClusters.triplet_mask",
+      "PHYS437.ShieldingAndClusters.capture_survives",
+      "PHYS437.ShieldingAndClusters.reference_change",
+      "PHYS437.ShieldingAndClusters.printed_controls"
+    ],
+    "sources": [
+      "lean/clusters/Contact.lean#L87",
+      "lean/clusters/Contact.lean#L97",
+      "lean/clusters/Contact.lean#L115",
+      "lean/clusters/Contact.lean#L122",
+      "lean/clusters/Contact.lean#L129"
+    ],
+    "successor": "",
+    "limits": "The angular mass and sector integrals require geometric justification. The empirical coefficient intervals are inputs. No systematic error guarantee.",
+    "locations": [
+      {
+        "id": "10.8",
+        "label": "geo:band",
+        "source": "notes/10.tex#L135",
+        "single": 4,
+        "volume": 108,
+        "note_link": "pdf/10.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=108"
+      },
+      {
+        "id": "11.4",
+        "label": "calc:controls",
+        "source": "notes/11.tex#L53",
+        "single": 2,
+        "volume": 111,
+        "note_link": "pdf/11.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=111"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-08",
+    "component": "clusters",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Of 1820 placements, 270 are connected and 1550 disconnected",
+    "items": [
+      "10.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.connected_iff",
+      "PHYS437.ShieldingAndClusters.complete",
+      "PHYS437.ShieldingAndClusters.unique_configurations",
+      "PHYS437.ShieldingAndClusters.cluster_iff",
+      "PHYS437.ShieldingAndClusters.split_iff",
+      "PHYS437.ShieldingAndClusters.exact_counts",
+      "PHYS437.ShieldingAndClusters.fixed_sums",
+      "PHYS437.ShieldingAndClusters.boltzmann",
+      "PHYS437.ShieldingAndClusters.scaled_Z",
+      "PHYS437.ShieldingAndClusters.zero_Z",
+      "PHYS437.ShieldingAndClusters.uncrowded"
+    ],
+    "sources": [
+      "lean/clusters/Clusters.lean#L40",
+      "lean/clusters/Clusters.lean#L75",
+      "lean/clusters/Clusters.lean#L87",
+      "lean/clusters/Clusters.lean#L108",
+      "lean/clusters/Clusters.lean#L112",
+      "lean/clusters/Clusters.lean#L117",
+      "lean/clusters/Weights.lean#L18",
+      "lean/clusters/Weights.lean#L33",
+      "lean/clusters/Weights.lean#L63",
+      "lean/clusters/Weights.lean#L38",
+      "lean/clusters/Weights.lean#L51"
+    ],
+    "successor": "",
+    "limits": "The physical kernel and H1 values are external to the finite enumeration.",
+    "locations": [
+      {
+        "id": "10.5",
+        "label": "geo:cluster",
+        "source": "notes/10.tex#L86",
+        "single": 3,
+        "volume": 107,
+        "note_link": "pdf/10.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=107"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "clusters-09",
+    "component": "clusters",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H1 implies redistribution intervals at loading one fifth",
+    "items": [
+      "10.5"
+    ],
+    "prerequisites": [
+      "clusters.H1"
+    ],
+    "declarations": [
+      "PHYS437.ShieldingAndClusters.redistribution",
+      "PHYS437.ShieldingAndClusters.H1_consistent"
+    ],
+    "sources": [
+      "lean/clusters/Weights.lean#L98",
+      "lean/clusters/Weights.lean#L134"
+    ],
+    "successor": "",
+    "limits": "The physical kernel and H1 values are external to the finite enumeration.",
+    "locations": [
+      {
+        "id": "10.5",
+        "label": "geo:cluster",
+        "source": "notes/10.tex#L86",
+        "single": 3,
+        "volume": 107,
+        "note_link": "pdf/10.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=107"
+      }
+    ],
+    "assumption_scope": "clusters"
+  },
+  {
+    "key": "threshold-12",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "The lens volume implies H2 and the true triple-overlap H1",
+    "items": [
+      "7.1",
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.pair_volume",
+      "PHYS437.BridgeThreshold.physical_H1"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Physical.lean#L7",
+      "lean/threshold/BridgeThreshold/Physical.lean#L10"
+    ],
+    "successor": "",
+    "limits": "The window and volume identities use cosine coordinates. The physical reduction is written. The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.1",
+        "label": "ph:capture",
+        "source": "notes/07.tex#L8",
+        "single": 1,
+        "volume": 81,
+        "note_link": "pdf/07.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=81"
+      },
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-13",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Physical weights are integrable with the claimed positivity sets",
+    "items": [
+      "7.1",
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.physical_legal"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Physical.lean#L13"
+    ],
+    "successor": "",
+    "limits": "The window and volume identities use cosine coordinates. The physical reduction is written. The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.1",
+        "label": "ph:capture",
+        "source": "notes/07.tex#L8",
+        "single": 1,
+        "volume": 81,
+        "note_link": "pdf/07.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=81"
+      },
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-14",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Contact substitution proves H4 and the formula for the sign of G",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.contact_substitution",
+      "PHYS437.BridgeThreshold.contact_jacobian",
+      "PHYS437.BridgeThreshold.contact_Nphi_unconditional",
+      "PHYS437.BridgeThreshold.sign_unconditional"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Substitution.lean#L8",
+      "lean/threshold/BridgeThreshold/ClosedInputs.lean#L8",
+      "lean/threshold/BridgeThreshold/ClosedInputs.lean#L10",
+      "lean/threshold/BridgeThreshold/ClosedInputs.lean#L14"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-15",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Continuity at the forward pole supplies H3",
+    "items": [
+      "7.6",
+      "7.7"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.lens_continuous",
+      "PHYS437.BridgeThreshold.axis_ae_off",
+      "PHYS437.BridgeThreshold.axis_ball_meas",
+      "PHYS437.BridgeThreshold.axis_ball_finite",
+      "PHYS437.BridgeThreshold.region_meas",
+      "PHYS437.BridgeThreshold.stable_sign",
+      "PHYS437.BridgeThreshold.stable_region",
+      "PHYS437.BridgeThreshold.triple_continuousAt",
+      "PHYS437.BridgeThreshold.pole_continuity"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Continuity.lean#L9",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L22",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L36",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L40",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L47",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L60",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L68",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L81",
+      "lean/threshold/BridgeThreshold/Continuity.lean#L111"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates. Endpoint approximation does not characterize minimizing sequences or prove the large-size limit.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      },
+      {
+        "id": "7.7",
+        "label": "ph:limits",
+        "source": "notes/07.tex#L141",
+        "single": 4,
+        "volume": 84,
+        "note_link": "pdf/07.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=84"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-16",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Negative G gives reversal, zero G gives laws arbitrarily close to neutrality",
+    "items": [
+      "7.6",
+      "7.7"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.negative_G_pair_unconditional",
+      "PHYS437.BridgeThreshold.scalar_upper_unconditional",
+      "PHYS437.BridgeThreshold.no_uniform_at_zero_unconditional"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/ClosedInputs.lean#L18",
+      "lean/threshold/BridgeThreshold/ClosedInputs.lean#L24",
+      "lean/threshold/BridgeThreshold/ClosedInputs.lean#L28"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates. Endpoint approximation does not characterize minimizing sequences or prove the large-size limit.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      },
+      {
+        "id": "7.7",
+        "label": "ph:limits",
+        "source": "notes/07.tex#L141",
+        "single": 4,
+        "volume": 84,
+        "note_link": "pdf/07.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=84"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "threshold-17",
+    "component": "threshold",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Model-level C exceeds 21/20 for q at least one and 23/20 for q equal to two",
+    "items": [
+      "7.6"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.BridgeThreshold.physical_lower",
+      "PHYS437.BridgeThreshold.physical_bounds_unconditional",
+      "PHYS437.BridgeThreshold.two_C_unconditional",
+      "PHYS437.BridgeThreshold.scalar_positive_large"
+    ],
+    "sources": [
+      "lean/threshold/BridgeThreshold/Physical.lean#L17",
+      "lean/threshold/BridgeThreshold/Physical.lean#L21",
+      "lean/threshold/BridgeThreshold/Physical.lean#L28",
+      "lean/threshold/BridgeThreshold/ClosedInputs.lean#L34"
+    ],
+    "successor": "",
+    "limits": "The exact threshold below one, sharp infimum and minimizing sequences are outside the checked estimates.",
+    "locations": [
+      {
+        "id": "7.6",
+        "label": "ph:sharp",
+        "source": "notes/07.tex#L107",
+        "single": 3,
+        "volume": 83,
+        "note_link": "pdf/07.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=83"
+      }
+    ],
+    "assumption_scope": "threshold"
+  },
+  {
+    "key": "geometry-01",
+    "component": "geometry",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Tree decomposition, equality by null extra intersections and straight chains",
+    "items": [
+      "10.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ExclusionGeometry.attach_exact",
+      "PHYS437.ExclusionGeometry.ConnectedCut.growth",
+      "PHYS437.ExclusionGeometry.Growth.tree_exact",
+      "PHYS437.ExclusionGeometry.Growth.tree_bound",
+      "PHYS437.ExclusionGeometry.separated_release",
+      "PHYS437.ExclusionGeometry.body_tree"
+    ],
+    "sources": [
+      "lean/geometry/Tree.lean#L11",
+      "lean/geometry/Tree.lean#L33",
+      "lean/geometry/Tree.lean#L67",
+      "lean/geometry/Tree.lean#L110",
+      "lean/geometry/Tree.lean#L138",
+      "lean/geometry/Examples.lean#L14"
+    ],
+    "successor": "",
+    "limits": "The positive-volume tapered equality construction remains.",
+    "locations": [
+      {
+        "id": "10.1",
+        "label": "geo:gap",
+        "source": "notes/10.tex#L4",
+        "single": 1,
+        "volume": 105,
+        "note_link": "pdf/10.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=105"
+      }
+    ],
+    "assumption_scope": "geometry"
+  },
+  {
+    "key": "geometry-02",
+    "component": "geometry",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "special case",
+    "statement": "The four-ball straight chain has pair sum 199/32 and release 33/8",
+    "items": [
+      "10.1",
+      "10.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ExclusionGeometry.triple_overcount",
+      "PHYS437.ExclusionGeometry.four_overcount"
+    ],
+    "sources": [
+      "lean/geometry/Tree.lean#L126",
+      "lean/geometry/Chain.lean#L167"
+    ],
+    "successor": "",
+    "limits": "The positive-volume tapered equality construction remains. The tetrahedral maximum and its uniqueness remain.",
+    "locations": [
+      {
+        "id": "10.1",
+        "label": "geo:gap",
+        "source": "notes/10.tex#L4",
+        "single": 1,
+        "volume": 105,
+        "note_link": "pdf/10.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=105"
+      },
+      {
+        "id": "10.3",
+        "label": "geo:four",
+        "source": "notes/10.tex#L46",
+        "single": 2,
+        "volume": 106,
+        "note_link": "pdf/10.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=106"
+      }
+    ],
+    "assumption_scope": "geometry"
+  },
+  {
+    "key": "geometry-03",
+    "component": "geometry",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Equal-ball lens volume including contact and separation",
+    "items": [
+      "10.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ExclusionGeometry.slicing",
+      "PHYS437.ExclusionGeometry.cap_integral",
+      "PHYS437.ExclusionGeometry.lens_volume",
+      "PHYS437.ExclusionGeometry.lens_zero",
+      "PHYS437.ExclusionGeometry.lens_antitone",
+      "PHYS437.ExclusionGeometry.ball_volume",
+      "PHYS437.ExclusionGeometry.product_lens",
+      "PHYS437.ExclusionGeometry.product_lens_q"
+    ],
+    "sources": [
+      "lean/geometry/Cap.lean#L28",
+      "lean/geometry/Cap.lean#L58",
+      "lean/geometry/Lens.lean#L77",
+      "lean/geometry/Lens.lean#L82",
+      "lean/geometry/Bounds.lean#L34",
+      "lean/geometry/Bounds.lean#L27",
+      "lean/geometry/Product.lean#L25",
+      "lean/geometry/Product.lean#L51"
+    ],
+    "successor": "",
+    "limits": "The positive-volume tapered equality construction remains.",
+    "locations": [
+      {
+        "id": "10.1",
+        "label": "geo:gap",
+        "source": "notes/10.tex#L4",
+        "single": 1,
+        "volume": 105,
+        "note_link": "pdf/10.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=105"
+      }
+    ],
+    "assumption_scope": "geometry"
+  },
+  {
+    "key": "geometry-04",
+    "component": "geometry",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Connected gap lower bounds for compact sets and equal balls",
+    "items": [
+      "10.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ExclusionGeometry.body_lower",
+      "PHYS437.ExclusionGeometry.sphere_exclusion",
+      "PHYS437.ExclusionGeometry.sphere_lower",
+      "PHYS437.ExclusionGeometry.between",
+      "PHYS437.ExclusionGeometry.line_gain",
+      "PHYS437.ExclusionGeometry.attainment",
+      "PHYS437.ExclusionGeometry.zero_attainment"
+    ],
+    "sources": [
+      "lean/geometry/Bounds.lean#L74",
+      "lean/geometry/Bounds.lean#L93",
+      "lean/geometry/Bounds.lean#L99",
+      "lean/geometry/Chain.lean#L13",
+      "lean/geometry/Chain.lean#L104",
+      "lean/geometry/Chain.lean#L144",
+      "lean/geometry/Chain.lean#L155"
+    ],
+    "successor": "",
+    "limits": "The positive-volume tapered equality construction remains.",
+    "locations": [
+      {
+        "id": "10.1",
+        "label": "geo:gap",
+        "source": "notes/10.tex#L4",
+        "single": 1,
+        "volume": 105,
+        "note_link": "pdf/10.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=105"
+      }
+    ],
+    "assumption_scope": "geometry"
+  },
+  {
+    "key": "geometry-05",
+    "component": "geometry",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Four-ball minimum 33/8 and the two-angle equality criterion",
+    "items": [
+      "10.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ExclusionGeometry.contact_four",
+      "PHYS437.ExclusionGeometry.turn_bound",
+      "PHYS437.ExclusionGeometry.triple_iff",
+      "PHYS437.ExclusionGeometry.outer_cover",
+      "PHYS437.ExclusionGeometry.chain_iff",
+      "PHYS437.ExclusionGeometry.star_strict",
+      "PHYS437.ExclusionGeometry.span_four",
+      "PHYS437.ExclusionGeometry.contact_characterization",
+      "PHYS437.ExclusionGeometry.four_attains",
+      "PHYS437.ExclusionGeometry.bent_attains"
+    ],
+    "sources": [
+      "lean/geometry/Bounds.lean#L106",
+      "lean/geometry/Bend.lean#L10",
+      "lean/geometry/Bend.lean#L103",
+      "lean/geometry/Bend.lean#L142",
+      "lean/geometry/Four.lean#L49",
+      "lean/geometry/Four.lean#L70",
+      "lean/geometry/Contacts.lean#L7",
+      "lean/geometry/Contacts.lean#L92",
+      "lean/geometry/Examples.lean#L58",
+      "lean/geometry/Examples.lean#L98"
+    ],
+    "successor": "",
+    "limits": "The tetrahedral maximum and its uniqueness remain.",
+    "locations": [
+      {
+        "id": "10.3",
+        "label": "geo:four",
+        "source": "notes/10.tex#L46",
+        "single": 2,
+        "volume": 106,
+        "note_link": "pdf/10.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=106"
+      }
+    ],
+    "assumption_scope": "geometry"
+  },
+  {
+    "key": "geometry-06",
+    "component": "geometry",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Two-state threshold including zero gain and density caps",
+    "items": [
+      "10.4"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.ExclusionGeometry.threshold",
+      "PHYS437.ExclusionGeometry.onset_zero",
+      "PHYS437.ExclusionGeometry.no_gain",
+      "PHYS437.ExclusionGeometry.loading_cap",
+      "PHYS437.ExclusionGeometry.reciprocal",
+      "PHYS437.ExclusionGeometry.reference_enclosure",
+      "PHYS437.ExclusionGeometry.threshold_enclosure",
+      "PHYS437.ExclusionGeometry.four_threshold",
+      "PHYS437.ExclusionGeometry.four_attains"
+    ],
+    "sources": [
+      "lean/geometry/Threshold.lean#L10",
+      "lean/geometry/Threshold.lean#L19",
+      "lean/geometry/Threshold.lean#L25",
+      "lean/geometry/Threshold.lean#L27",
+      "lean/geometry/Threshold.lean#L38",
+      "lean/geometry/Threshold.lean#L70",
+      "lean/geometry/Threshold.lean#L81",
+      "lean/geometry/Examples.lean#L46",
+      "lean/geometry/Examples.lean#L58"
+    ],
+    "successor": "",
+    "limits": "The tetrahedral integral and lower threshold endpoint remain.",
+    "locations": [
+      {
+        "id": "10.4",
+        "label": "geo:tet",
+        "source": "notes/10.tex#L56",
+        "single": 2,
+        "volume": 106,
+        "note_link": "pdf/10.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=106"
+      }
+    ],
+    "assumption_scope": "geometry"
+  },
+  {
+    "key": "hidden-01",
+    "component": "hidden",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "All ordered pair statistics coincide at every natural lag",
+    "items": [
+      "5.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.HiddenStructure.seedCertificate",
+      "PHYS437.HiddenStructure.copyCertificate",
+      "PHYS437.HiddenStructure.periodic",
+      "PHYS437.HiddenStructure.reducePair",
+      "PHYS437.HiddenStructure.allLags",
+      "PHYS437.HiddenStructure.actualLayout"
+    ],
+    "sources": [
+      "lean/hidden/HiddenStructure.lean#L40",
+      "lean/hidden/HiddenStructure.lean#L45",
+      "lean/hidden/HiddenStructure.lean#L50",
+      "lean/hidden/HiddenStructure.lean#L71",
+      "lean/hidden/HiddenStructure.lean#L94",
+      "lean/hidden/HiddenStructure.lean#L176"
+    ],
+    "successor": "",
+    "limits": "The finite lag, size-law and TV statements are checked in the cycle encoding. The passage to abstract graph automorphisms and all admissibility conventions is written separately.",
+    "locations": [
+      {
+        "id": "5.1",
+        "label": "ho:finite",
+        "source": "notes/05.tex#L9",
+        "single": 1,
+        "volume": 26,
+        "note_link": "pdf/05.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=26"
+      }
+    ],
+    "assumption_scope": "hidden"
+  },
+  {
+    "key": "hidden-02",
+    "component": "hidden",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Within each experiment, all matching-size probabilities agree",
+    "items": [
+      "5.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.HiddenStructure.cycleMembership",
+      "PHYS437.HiddenStructure.uniqueCycles",
+      "PHYS437.HiddenStructure.closedTrace",
+      "PHYS437.HiddenStructure.markedIdentity",
+      "PHYS437.HiddenStructure.withSize",
+      "PHYS437.HiddenStructure.coeffMass",
+      "PHYS437.HiddenStructure.emptyMass",
+      "PHYS437.HiddenStructure.positive",
+      "PHYS437.HiddenStructure.equalLaws"
+    ],
+    "sources": [
+      "lean/hidden/HiddenStructure.lean#L239",
+      "lean/hidden/HiddenStructure.lean#L244",
+      "lean/hidden/HiddenStructure.lean#L280",
+      "lean/hidden/HiddenStructure.lean#L332",
+      "lean/hidden/HiddenStructure.lean#L302",
+      "lean/hidden/HiddenStructure.lean#L317",
+      "lean/hidden/HiddenStructure.lean#L357",
+      "lean/hidden/HiddenStructure.lean#L336",
+      "lean/hidden/HiddenStructure.lean#L352"
+    ],
+    "successor": "",
+    "limits": "The finite lag, size-law and TV statements are checked in the cycle encoding. The passage to abstract graph automorphisms and all admissibility conventions is written separately.",
+    "locations": [
+      {
+        "id": "5.1",
+        "label": "ho:finite",
+        "source": "notes/05.tex#L9",
+        "single": 1,
+        "volume": 26,
+        "note_link": "pdf/05.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=26"
+      }
+    ],
+    "assumption_scope": "hidden"
+  },
+  {
+    "key": "hidden-03",
+    "component": "hidden",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "1152-edge multiplicities, dihedral exclusion and marked signs",
+    "items": [
+      "5.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.HiddenStructure.gainsAndCaps",
+      "PHYS437.HiddenStructure.balanced",
+      "PHYS437.HiddenStructure.noRelabeling",
+      "PHYS437.HiddenStructure.identified",
+      "PHYS437.HiddenStructure.scaleWeight",
+      "PHYS437.HiddenStructure.baselineScale",
+      "PHYS437.HiddenStructure.scaleCases",
+      "PHYS437.HiddenStructure.baseline",
+      "PHYS437.HiddenStructure.finiteSigns"
+    ],
+    "sources": [
+      "lean/hidden/HiddenStructure.lean#L297",
+      "lean/hidden/HiddenStructure.lean#L393",
+      "lean/hidden/HiddenStructure.lean#L384",
+      "lean/hidden/HiddenStructure.lean#L531",
+      "lean/hidden/HiddenStructure.lean#L541",
+      "lean/hidden/HiddenStructure.lean#L593",
+      "lean/hidden/HiddenStructure.lean#L590",
+      "lean/hidden/HiddenStructure.lean#L576",
+      "lean/hidden/HiddenStructure.lean#L580"
+    ],
+    "successor": "",
+    "limits": "The finite lag, size-law and TV statements are checked in the cycle encoding. The passage to abstract graph automorphisms and all admissibility conventions is written separately.",
+    "locations": [
+      {
+        "id": "5.1",
+        "label": "ho:finite",
+        "source": "notes/05.tex#L9",
+        "single": 1,
+        "volume": 26,
+        "note_link": "pdf/05.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=26"
+      }
+    ],
+    "assumption_scope": "hidden"
+  },
+  {
+    "key": "hidden-04",
+    "component": "hidden",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "The mean site TV gap lies between 27684702413 and 27684702414 times 10⁻¹⁵",
+    "items": [
+      "5.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.HiddenStructure.finiteDifference",
+      "PHYS437.HiddenStructure.signedTV",
+      "PHYS437.HiddenStructure.signedTotal",
+      "PHYS437.HiddenStructure.countMeans",
+      "PHYS437.HiddenStructure.commonTotal",
+      "PHYS437.HiddenStructure.fastScore",
+      "PHYS437.HiddenStructure.divideGap",
+      "PHYS437.HiddenStructure.scoreInterval",
+      "PHYS437.HiddenStructure.obstruction"
+    ],
+    "sources": [
+      "lean/hidden/HiddenStructure.lean#L440",
+      "lean/hidden/HiddenStructure.lean#L606",
+      "lean/hidden/HiddenStructure.lean#L616",
+      "lean/hidden/HiddenStructure.lean#L633",
+      "lean/hidden/HiddenStructure.lean#L637",
+      "lean/hidden/HiddenStructure.lean#L649",
+      "lean/hidden/HiddenStructure.lean#L655",
+      "lean/hidden/HiddenStructure.lean#L674",
+      "lean/hidden/HiddenStructure.lean#L683"
+    ],
+    "successor": "",
+    "limits": "The finite lag, size-law and TV statements are checked in the cycle encoding. The passage to abstract graph automorphisms and all admissibility conventions is written separately.",
+    "locations": [
+      {
+        "id": "5.1",
+        "label": "ho:finite",
+        "source": "notes/05.tex#L9",
+        "single": 1,
+        "volume": 26,
+        "note_link": "pdf/05.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=26"
+      }
+    ],
+    "assumption_scope": "hidden"
+  },
+  {
+    "key": "hidden-05",
+    "component": "hidden",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Labelled TV identities and a single-distance leaf test",
+    "items": [
+      "5.3",
+      "5.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.HiddenStructure.partnerIdentity",
+      "PHYS437.HiddenStructure.taggedIdentity",
+      "PHYS437.HiddenStructure.leafSum",
+      "PHYS437.HiddenStructure.complementaryPair"
+    ],
+    "sources": [
+      "lean/hidden/HiddenStructure.lean#L736",
+      "lean/hidden/HiddenStructure.lean#L729",
+      "lean/hidden/HiddenStructure.lean#L744",
+      "lean/hidden/HiddenStructure.lean#L752"
+    ],
+    "successor": "",
+    "limits": "The algebraic observation identity leaves the infinite chain and width analysis. One distance does not give the summed detector or global selection.",
+    "locations": [
+      {
+        "id": "5.3",
+        "label": "ho:layer",
+        "source": "notes/05.tex#L71",
+        "single": 2,
+        "volume": 27,
+        "note_link": "pdf/05.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=27"
+      },
+      {
+        "id": "5.5",
+        "label": "ho:leaf",
+        "source": "notes/05.tex#L133",
+        "single": 4,
+        "volume": 29,
+        "note_link": "pdf/05.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=29"
+      }
+    ],
+    "assumption_scope": "hidden"
+  },
+  {
+    "key": "hidden-06",
+    "component": "hidden",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Local matching table and reflected bond coefficients",
+    "items": [
+      "5.7",
+      "5.8"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.HiddenStructure.gadgetTable",
+      "PHYS437.HiddenStructure.columnTable",
+      "PHYS437.HiddenStructure.reflectedBond"
+    ],
+    "sources": [
+      "lean/hidden/HiddenStructure.lean#L795",
+      "lean/hidden/HiddenStructure.lean#L804",
+      "lean/hidden/HiddenStructure.lean#L822"
+    ],
+    "successor": "",
+    "limits": "Local table algebra leaves label normalization and finite and periodic comparisons. Full physical labels, interface estimates and global widths remain.",
+    "locations": [
+      {
+        "id": "5.7",
+        "label": "ho:ports",
+        "source": "notes/05.tex#L187",
+        "single": 6,
+        "volume": 31,
+        "note_link": "pdf/05.pdf#page=6",
+        "volume_link": "pdf/volume.pdf#page=31"
+      },
+      {
+        "id": "5.8",
+        "label": "ho:strip",
+        "source": "notes/05.tex#L215",
+        "single": 6,
+        "volume": 31,
+        "note_link": "pdf/05.pdf#page=6",
+        "volume_link": "pdf/volume.pdf#page=31"
+      }
+    ],
+    "assumption_scope": "hidden"
+  },
+  {
+    "key": "hidden-07",
+    "component": "hidden",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Extended bond table, curvature and adjacent sign identities",
+    "items": [
+      "5.12"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.HiddenStructure.pathTable",
+      "PHYS437.HiddenStructure.extendedBond",
+      "PHYS437.HiddenStructure.curvature",
+      "PHYS437.HiddenStructure.adjacentSign"
+    ],
+    "sources": [
+      "lean/hidden/HiddenStructure.lean#L800",
+      "lean/hidden/HiddenStructure.lean#L833",
+      "lean/hidden/HiddenStructure.lean#L843",
+      "lean/hidden/HiddenStructure.lean#L849"
+    ],
+    "successor": "",
+    "limits": "A finite bond identity does not give tangency or global winners.",
+    "locations": [
+      {
+        "id": "5.12",
+        "label": "ho:tangent",
+        "source": "notes/05.tex#L342",
+        "single": 10,
+        "volume": 35,
+        "note_link": "pdf/05.pdf#page=10",
+        "volume_link": "pdf/volume.pdf#page=35"
+      }
+    ],
+    "assumption_scope": "hidden"
+  },
+  {
+    "key": "transverse-01",
+    "component": "transverse",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Five partial derivatives and high-activity sign tests",
+    "items": [
+      "5.6",
+      "5.14"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.TransverseTests.odds",
+      "PHYS437.TransverseTests.fixedQPartials",
+      "PHYS437.TransverseTests.fixedAPartials",
+      "PHYS437.TransverseTests.occupancySlope",
+      "PHYS437.TransverseTests.numeratorSlope",
+      "PHYS437.TransverseTests.decreasingHigh",
+      "PHYS437.TransverseTests.decreasingRatio",
+      "PHYS437.TransverseTests.speedSigns"
+    ],
+    "sources": [
+      "lean/transverse/TransverseTests.lean#L14",
+      "lean/transverse/TransverseTests.lean#L31",
+      "lean/transverse/TransverseTests.lean#L53",
+      "lean/transverse/TransverseTests.lean#L81",
+      "lean/transverse/TransverseTests.lean#L86",
+      "lean/transverse/TransverseTests.lean#L99",
+      "lean/transverse/TransverseTests.lean#L108",
+      "lean/transverse/TransverseTests.lean#L123"
+    ],
+    "successor": "",
+    "limits": "The root derivatives cover only part of the marked reconstruction. Wall displacement, weak-coupling signs and selection require the graph estimates.",
+    "locations": [
+      {
+        "id": "5.6",
+        "label": "ho:marks",
+        "source": "notes/05.tex#L171",
+        "single": 5,
+        "volume": 30,
+        "note_link": "pdf/05.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=30"
+      },
+      {
+        "id": "5.14",
+        "label": "ho:hard",
+        "source": "notes/05.tex#L454",
+        "single": 13,
+        "volume": 38,
+        "note_link": "pdf/05.pdf#page=13",
+        "volume_link": "pdf/volume.pdf#page=38"
+      }
+    ],
+    "assumption_scope": "transverse"
+  },
+  {
+    "key": "transverse-02",
+    "component": "transverse",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Adjacent deficits and charging on finite cycles given strict individual margins",
+    "items": [
+      "5.13"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.TransverseTests.adjacentDeficits",
+      "PHYS437.TransverseTests.cyclicMargin"
+    ],
+    "sources": [
+      "lean/transverse/TransverseTests.lean#L217",
+      "lean/transverse/TransverseTests.lean#L224"
+    ],
+    "successor": "",
+    "limits": "Uniform power control, remote margins and the stationary limit are written steps.",
+    "locations": [
+      {
+        "id": "5.13",
+        "label": "ho:margins",
+        "source": "notes/05.tex#L410",
+        "single": 12,
+        "volume": 37,
+        "note_link": "pdf/05.pdf#page=12",
+        "volume_link": "pdf/volume.pdf#page=37"
+      }
+    ],
+    "assumption_scope": "transverse"
+  },
+  {
+    "key": "transverse-03",
+    "component": "transverse",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Edge and vacancy weights in finite column totals",
+    "items": [
+      "5.16",
+      "5.17"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.TransverseTests.cyclicTotal",
+      "PHYS437.TransverseTests.pendant"
+    ],
+    "sources": [
+      "lean/transverse/TransverseTests.lean#L199",
+      "lean/transverse/TransverseTests.lean#L209"
+    ],
+    "successor": "",
+    "limits": "The observation identity does not imply physical rigidity or parity rates. Actual six-vertex realization and its limiting analysis are separate.",
+    "locations": [
+      {
+        "id": "5.16",
+        "label": "ho:bound",
+        "source": "notes/05.tex#L536",
+        "single": 16,
+        "volume": 41,
+        "note_link": "pdf/05.pdf#page=16",
+        "volume_link": "pdf/volume.pdf#page=41"
+      },
+      {
+        "id": "5.17",
+        "label": "ho:six",
+        "source": "notes/05.tex#L624",
+        "single": 18,
+        "volume": 43,
+        "note_link": "pdf/05.pdf#page=18",
+        "volume_link": "pdf/volume.pdf#page=43"
+      }
+    ],
+    "assumption_scope": "transverse"
+  },
+  {
+    "key": "transverse-04",
+    "component": "transverse",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Seven tests, arbitrary finite closed walks and common quadratic scale loss",
+    "items": [
+      "5.19"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.TransverseTests.sevenIff",
+      "PHYS437.TransverseTests.closedWalk",
+      "PHYS437.TransverseTests.commonScale"
+    ],
+    "sources": [
+      "lean/transverse/TransverseTests.lean#L302",
+      "lean/transverse/TransverseTests.lean#L360",
+      "lean/transverse/TransverseTests.lean#L316"
+    ],
+    "successor": "",
+    "limits": "The seven-cycle reduction needs the spectral expansions, outside gaps and physical scale estimates.",
+    "locations": [
+      {
+        "id": "5.19",
+        "label": "ho:seven",
+        "source": "notes/05.tex#L659",
+        "single": 19,
+        "volume": 44,
+        "note_link": "pdf/05.pdf#page=19",
+        "volume_link": "pdf/volume.pdf#page=44"
+      }
+    ],
+    "assumption_scope": "transverse"
+  },
+  {
+    "key": "transverse-05",
+    "component": "transverse",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Reference threshold, two limiting slopes and next-order tests",
+    "items": [
+      "5.20",
+      "5.23"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.TransverseTests.threshold",
+      "PHYS437.TransverseTests.rateRatio",
+      "PHYS437.TransverseTests.limitingTests",
+      "PHYS437.TransverseTests.nextOrder",
+      "PHYS437.TransverseTests.thresholdSlope"
+    ],
+    "sources": [
+      "lean/transverse/TransverseTests.lean#L143",
+      "lean/transverse/TransverseTests.lean#L166",
+      "lean/transverse/TransverseTests.lean#L329",
+      "lean/transverse/TransverseTests.lean#L378",
+      "lean/transverse/TransverseTests.lean#L385"
+    ],
+    "successor": "",
+    "limits": "Reference slopes do not give a tuned graph or a global interval. Higher-order cancellation and physical selection do not follow from finite coefficients.",
+    "locations": [
+      {
+        "id": "5.20",
+        "label": "ho:real",
+        "source": "notes/05.tex#L721",
+        "single": 21,
+        "volume": 46,
+        "note_link": "pdf/05.pdf#page=21",
+        "volume_link": "pdf/volume.pdf#page=46"
+      },
+      {
+        "id": "5.23",
+        "label": "ho:moving",
+        "source": "notes/05.tex#L851",
+        "single": 26,
+        "volume": 51,
+        "note_link": "pdf/05.pdf#page=26",
+        "volume_link": "pdf/volume.pdf#page=51"
+      }
+    ],
+    "assumption_scope": "transverse"
+  },
+  {
+    "key": "transverse-06",
+    "component": "transverse",
+    "level": "L4",
+    "status": "NUMERICAL",
+    "relation": "external check",
+    "statement": "Finite counts and five fixed-scale comparisons by rational arithmetic",
+    "items": [
+      "5.7"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "External calculation only. No additional Lean theorem.",
+    "locations": [
+      {
+        "id": "5.7",
+        "label": "ho:ports",
+        "source": "notes/05.tex#L187",
+        "single": 6,
+        "volume": 31,
+        "note_link": "pdf/05.pdf#page=6",
+        "volume_link": "pdf/volume.pdf#page=31"
+      }
+    ],
+    "assumption_scope": "transverse"
+  },
+  {
+    "key": "rates-01",
+    "component": "rates",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Ordered spectral selector including equality and finite transfer",
+    "items": [
+      "6.9"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PrescribedRates.path_eigen",
+      "PHYS437.PrescribedRates.cell_ratio",
+      "PHYS437.PrescribedRates.ordered_spectrum",
+      "PHYS437.PrescribedRates.ordered_selector",
+      "PHYS437.PrescribedRates.words_mul",
+      "PHYS437.PrescribedRates.matching_transfer"
+    ],
+    "sources": [
+      "lean/rates/PrescribedRates.lean#L17",
+      "lean/rates/PrescribedRates.lean#L30",
+      "lean/rates/PrescribedRates.lean#L46",
+      "lean/rates/PrescribedRates.lean#L424",
+      "lean/rates/PrescribedRates.lean#L84",
+      "lean/rates/PrescribedRates.lean#L92"
+    ],
+    "successor": "",
+    "limits": "The selector and ideal loss table leave connected realization, joint retuning and stationary competitors.",
+    "locations": [
+      {
+        "id": "6.9",
+        "label": "ra:all",
+        "source": "notes/06.tex#L304",
+        "single": 8,
+        "volume": 59,
+        "note_link": "pdf/06.pdf#page=8",
+        "volume_link": "pdf/volume.pdf#page=59"
+      }
+    ],
+    "assumption_scope": "rates"
+  },
+  {
+    "key": "rates-02",
+    "component": "rates",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Positive private-leaf realization and tuning finite grades at zero coupling",
+    "items": [
+      "6.9"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PrescribedRates.private_leaf",
+      "PHYS437.PrescribedRates.ceiling_dimer",
+      "PHYS437.PrescribedRates.lower_congr",
+      "PHYS437.PrescribedRates.tune_grades"
+    ],
+    "sources": [
+      "lean/rates/PrescribedRates.lean#L110",
+      "lean/rates/PrescribedRates.lean#L121",
+      "lean/rates/PrescribedRates.lean#L146",
+      "lean/rates/PrescribedRates.lean#L154"
+    ],
+    "successor": "",
+    "limits": "The selector and ideal loss table leave connected realization, joint retuning and stationary competitors.",
+    "locations": [
+      {
+        "id": "6.9",
+        "label": "ra:all",
+        "source": "notes/06.tex#L304",
+        "single": 8,
+        "volume": 59,
+        "note_link": "pdf/06.pdf#page=8",
+        "volume_link": "pdf/volume.pdf#page=59"
+      }
+    ],
+    "assumption_scope": "rates"
+  },
+  {
+    "key": "rates-03",
+    "component": "rates",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Pure competition and widths for an ideal loss table",
+    "items": [
+      "6.9"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PrescribedRates.adjacent",
+      "PHYS437.PrescribedRates.crossing_width",
+      "PHYS437.PrescribedRates.pure_interval",
+      "PHYS437.PrescribedRates.curvature_pos",
+      "PHYS437.PrescribedRates.paired_curvature",
+      "PHYS437.PrescribedRates.ideal_limit",
+      "PHYS437.PrescribedRates.ordered_curvature",
+      "PHYS437.PrescribedRates.ideal_spacing",
+      "PHYS437.PrescribedRates.rate_ratio"
+    ],
+    "sources": [
+      "lean/rates/PrescribedRates.lean#L327",
+      "lean/rates/PrescribedRates.lean#L336",
+      "lean/rates/PrescribedRates.lean#L342",
+      "lean/rates/PrescribedRates.lean#L228",
+      "lean/rates/PrescribedRates.lean#L372",
+      "lean/rates/PrescribedRates.lean#L445",
+      "lean/rates/PrescribedRates.lean#L492",
+      "lean/rates/PrescribedRates.lean#L511",
+      "lean/rates/PrescribedRates.lean#L533"
+    ],
+    "successor": "",
+    "limits": "The selector and ideal loss table leave connected realization, joint retuning and stationary competitors.",
+    "locations": [
+      {
+        "id": "6.9",
+        "label": "ra:all",
+        "source": "notes/06.tex#L304",
+        "single": 8,
+        "volume": 59,
+        "note_link": "pdf/06.pdf#page=8",
+        "volume_link": "pdf/volume.pdf#page=59"
+      }
+    ],
+    "assumption_scope": "rates"
+  },
+  {
+    "key": "rates-04",
+    "component": "rates",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Oriented width limit given the asymptotic errors",
+    "items": [
+      "6.4",
+      "6.9"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PrescribedRates.width_limit",
+      "PHYS437.PrescribedRates.oriented_width"
+    ],
+    "sources": [
+      "lean/rates/PrescribedRates.lean#L397",
+      "lean/rates/PrescribedRates.lean#L540"
+    ],
+    "successor": "",
+    "limits": "The bare contrast does not prove the physical score reduction, global selection or width asymptotics. The selector and ideal loss table leave connected realization, joint retuning and stationary competitors.",
+    "locations": [
+      {
+        "id": "6.4",
+        "label": "ra:intervals",
+        "source": "notes/06.tex#L145",
+        "single": 4,
+        "volume": 55,
+        "note_link": "pdf/06.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=55"
+      },
+      {
+        "id": "6.9",
+        "label": "ra:all",
+        "source": "notes/06.tex#L304",
+        "single": 8,
+        "volume": 59,
+        "note_link": "pdf/06.pdf#page=8",
+        "volume_link": "pdf/volume.pdf#page=59"
+      }
+    ],
+    "assumption_scope": "rates"
+  },
+  {
+    "key": "rates-05",
+    "component": "rates",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Choice of tail constants and a mixed-scale counterexample",
+    "items": [
+      "6.9",
+      "6.11"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PrescribedRates.choose_tail",
+      "PHYS437.PrescribedRates.mixed_counterexample",
+      "PHYS437.PrescribedRates.two_blocks",
+      "PHYS437.PrescribedRates.retained_cancellation"
+    ],
+    "sources": [
+      "lean/rates/PrescribedRates.lean#L184",
+      "lean/rates/PrescribedRates.lean#L210",
+      "lean/rates/PrescribedRates.lean#L243",
+      "lean/rates/PrescribedRates.lean#L258"
+    ],
+    "successor": "",
+    "limits": "The selector and ideal loss table leave connected realization, joint retuning and stationary competitors. Only particular cancellations are checked. The strengthened realization remains open.",
+    "locations": [
+      {
+        "id": "6.9",
+        "label": "ra:all",
+        "source": "notes/06.tex#L304",
+        "single": 8,
+        "volume": 59,
+        "note_link": "pdf/06.pdf#page=8",
+        "volume_link": "pdf/volume.pdf#page=59"
+      },
+      {
+        "id": "6.11",
+        "label": "ra:restricted",
+        "source": "notes/06.tex#L455",
+        "single": 13,
+        "volume": 64,
+        "note_link": "pdf/06.pdf#page=13",
+        "volume_link": "pdf/volume.pdf#page=64"
+      }
+    ],
+    "assumption_scope": "rates"
+  },
+  {
+    "key": "rates-06",
+    "component": "rates",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Length-term cancellation and same-cell normalization",
+    "items": [
+      "6.11",
+      "6.12"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.PrescribedRates.extensive_cancel",
+      "PHYS437.PrescribedRates.wall_normalization",
+      "PHYS437.PrescribedRates.projector_entries",
+      "PHYS437.PrescribedRates.same_cell_contact"
+    ],
+    "sources": [
+      "lean/rates/PrescribedRates.lean#L266",
+      "lean/rates/PrescribedRates.lean#L273",
+      "lean/rates/PrescribedRates.lean#L284",
+      "lean/rates/PrescribedRates.lean#L303"
+    ],
+    "successor": "",
+    "limits": "Only particular cancellations are checked. The strengthened realization remains open. The contact formula leaves simultaneous physical tuning.",
+    "locations": [
+      {
+        "id": "6.11",
+        "label": "ra:restricted",
+        "source": "notes/06.tex#L455",
+        "single": 13,
+        "volume": 64,
+        "note_link": "pdf/06.pdf#page=13",
+        "volume_link": "pdf/volume.pdf#page=64"
+      },
+      {
+        "id": "6.12",
+        "label": "ra:contact",
+        "source": "notes/06.tex#L473",
+        "single": 14,
+        "volume": 65,
+        "note_link": "pdf/06.pdf#page=14",
+        "volume_link": "pdf/volume.pdf#page=65"
+      }
+    ],
+    "assumption_scope": "rates"
+  },
+  {
+    "key": "rings-01",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Cycle sample space, positive normalization and three-state TV",
+    "items": [
+      "4.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.mass_nonneg",
+      "PHYS437.RingOptimization.Z_pos",
+      "PHYS437.RingOptimization.normalized",
+      "PHYS437.RingOptimization.probabilities_nonneg",
+      "PHYS437.RingOptimization.tv_zero_sum",
+      "PHYS437.RingOptimization.labeled_tv"
+    ],
+    "sources": [
+      "lean/rings/FiniteRing.lean#L54",
+      "lean/rings/FiniteRing.lean#L61",
+      "lean/rings/FiniteRing.lean#L65",
+      "lean/rings/FiniteRing.lean#L125",
+      "lean/rings/FiniteRing.lean#L82",
+      "lean/rings/FiniteRing.lean#L92"
+    ],
+    "successor": "",
+    "limits": "The affine TV identity and periodic law do not give the spectral limit or converse realization.",
+    "locations": [
+      {
+        "id": "4.1",
+        "label": "cy:bulk",
+        "source": "notes/04.tex#L11",
+        "single": 1,
+        "volume": 14,
+        "note_link": "pdf/04.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=14"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "rings-02",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Stationarity and means of the uniformly shifted periodic word",
+    "items": [
+      "4.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.orbit_one",
+      "PHYS437.RingOptimization.periodic_shift",
+      "PHYS437.RingOptimization.ringLaw_probability",
+      "PHYS437.RingOptimization.ringLaw_invariant"
+    ],
+    "sources": [
+      "lean/rings/FiniteRing.lean#L27",
+      "lean/rings/FiniteRing.lean#L31",
+      "lean/rings/FiniteRing.lean#L105",
+      "lean/rings/FiniteRing.lean#L112"
+    ],
+    "successor": "",
+    "limits": "The affine TV identity and periodic law do not give the spectral limit or converse realization.",
+    "locations": [
+      {
+        "id": "4.1",
+        "label": "cy:bulk",
+        "source": "notes/04.tex#L11",
+        "single": 1,
+        "volume": 14,
+        "note_link": "pdf/04.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=14"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "rings-03",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "An affine rescaling multiplies the three-state TV by its slope",
+    "items": [
+      "4.1"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.tv_scaling"
+    ],
+    "sources": [
+      "lean/rings/FiniteRing.lean#L137"
+    ],
+    "successor": "",
+    "limits": "The affine TV identity and periodic law do not give the spectral limit or converse realization.",
+    "locations": [
+      {
+        "id": "4.1",
+        "label": "cy:bulk",
+        "source": "notes/04.tex#L11",
+        "single": 1,
+        "volume": 14,
+        "note_link": "pdf/04.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=14"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "rings-04",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Unique boundary root and residual sign",
+    "items": [
+      "4.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.root_order",
+      "PHYS437.RingOptimization.root_unique",
+      "PHYS437.RingOptimization.numerator_strict",
+      "PHYS437.RingOptimization.critical_exists",
+      "PHYS437.RingOptimization.denominator_pos",
+      "PHYS437.RingOptimization.boundary_classification",
+      "PHYS437.RingOptimization.unique_boundary"
+    ],
+    "sources": [
+      "lean/rings/Boundary.lean#L23",
+      "lean/rings/Boundary.lean#L35",
+      "lean/rings/Boundary.lean#L48",
+      "lean/rings/Boundary.lean#L80",
+      "lean/rings/Boundary.lean#L122",
+      "lean/rings/Boundary.lean#L130",
+      "lean/rings/Boundary.lean#L151"
+    ],
+    "successor": "",
+    "limits": "The boundary equation alone does not classify optimal inputs.",
+    "locations": [
+      {
+        "id": "4.3",
+        "label": "cy:critical",
+        "source": "notes/04.tex#L103",
+        "single": 3,
+        "volume": 16,
+        "note_link": "pdf/04.pdf#page=3",
+        "volume_link": "pdf/volume.pdf#page=16"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "rings-05",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Zero change frequency in an invariant law forces constant words almost surely",
+    "items": [
+      "4.5"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.zero_interface"
+    ],
+    "sources": [
+      "lean/rings/Interfaces.lean#L22"
+    ],
+    "successor": "",
+    "limits": "Zero changes must first be derived from optimality.",
+    "locations": [
+      {
+        "id": "4.5",
+        "label": "cy:rigid",
+        "source": "notes/04.tex#L175",
+        "single": 5,
+        "volume": 18,
+        "note_link": "pdf/04.pdf#page=5",
+        "volume_link": "pdf/volume.pdf#page=18"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "rings-06",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Cyclic recurrence bounds proportional to the number of changes",
+    "items": [
+      "4.7"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.sparse_error"
+    ],
+    "sources": [
+      "lean/rings/Interfaces.lean#L46"
+    ],
+    "successor": "",
+    "limits": "Derive the model recurrence and strict loss per unequal join, including sparse defects.",
+    "locations": [
+      {
+        "id": "4.7",
+        "label": "cy:interface",
+        "source": "notes/04.tex#L240",
+        "single": 6,
+        "volume": 19,
+        "note_link": "pdf/04.pdf#page=6",
+        "volume_link": "pdf/volume.pdf#page=19"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "rings-07",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Positivity of the width factor for positive ordered odds",
+    "items": [
+      "4.8"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.quadratic_pos",
+      "PHYS437.RingOptimization.gamma_pos"
+    ],
+    "sources": [
+      "lean/rings/Interfaces.lean#L69",
+      "lean/rings/Interfaces.lean#L81"
+    ],
+    "successor": "",
+    "limits": "Widths and global competition need the full remainder estimate.",
+    "locations": [
+      {
+        "id": "4.8",
+        "label": "cy:width",
+        "source": "notes/04.tex#L292",
+        "single": 7,
+        "volume": 20,
+        "note_link": "pdf/04.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=20"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "rings-08",
+    "component": "rings",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Spacing d gives primitive period d for odd d and 2d for even d",
+    "items": [
+      "4.8",
+      "4.12"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.RingOptimization.wall_step",
+      "PHYS437.RingOptimization.primitive_period",
+      "PHYS437.RingOptimization.walls_realized"
+    ],
+    "sources": [
+      "lean/rings/Interfaces.lean#L98",
+      "lean/rings/Interfaces.lean#L126",
+      "lean/rings/Interfaces.lean#L163"
+    ],
+    "successor": "",
+    "limits": "Widths and global competition need the full remainder estimate. The pure comparisons leave other spacings, noncomplementary, mixed and variable-scale competitors. See the separate finite certificate.",
+    "locations": [
+      {
+        "id": "4.8",
+        "label": "cy:width",
+        "source": "notes/04.tex#L292",
+        "single": 7,
+        "volume": 20,
+        "note_link": "pdf/04.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=20"
+      },
+      {
+        "id": "4.12",
+        "label": "cy:eight",
+        "source": "notes/04.tex#L401",
+        "single": 10,
+        "volume": 23,
+        "note_link": "pdf/04.pdf#page=10",
+        "volume_link": "pdf/volume.pdf#page=23"
+      }
+    ],
+    "assumption_scope": "rings"
+  },
+  {
+    "key": "stability-01",
+    "component": "stability",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Four rational edge tables have simple connected lifts and positive bounded weights",
+    "items": [
+      "6.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.InteriorStability.ordered_pair",
+      "PHYS437.InteriorStability.coeff_bounds",
+      "PHYS437.InteriorStability.certify_sound",
+      "PHYS437.InteriorStability.g106_certificate",
+      "PHYS437.InteriorStability.g106_260_certificate",
+      "PHYS437.InteriorStability.g126_certificate",
+      "PHYS437.InteriorStability.g50_certificate",
+      "PHYS437.InteriorStability.strip106",
+      "PHYS437.InteriorStability.strip106_second",
+      "PHYS437.InteriorStability.strip126",
+      "PHYS437.InteriorStability.strip50",
+      "PHYS437.InteriorStability.fixed_topology"
+    ],
+    "sources": [
+      "lean/stability/InteriorStability.lean#L45",
+      "lean/stability/InteriorStability.lean#L60",
+      "lean/stability/InteriorStability.lean#L166",
+      "lean/stability/InteriorStability.lean#L656",
+      "lean/stability/InteriorStability.lean#L899",
+      "lean/stability/InteriorStability.lean#L1190",
+      "lean/stability/InteriorStability.lean#L1301",
+      "lean/stability/InteriorStability.lean#L1372",
+      "lean/stability/InteriorStability.lean#L1381",
+      "lean/stability/InteriorStability.lean#L1375",
+      "lean/stability/InteriorStability.lean#L1378",
+      "lean/stability/InteriorStability.lean#L1384"
+    ],
+    "successor": "",
+    "limits": "Four graph tables and selected fast centres cover a subset of the seven constructions.",
+    "locations": [
+      {
+        "id": "6.3",
+        "label": "ra:cells",
+        "source": "notes/06.tex#L69",
+        "single": 2,
+        "volume": 53,
+        "note_link": "pdf/06.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=53"
+      }
+    ],
+    "assumption_scope": "stability"
+  },
+  {
+    "key": "stability-02",
+    "component": "stability",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Finite transfer equals the product on compatible concatenated blocks",
+    "items": [
+      "6.1",
+      "6.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.InteriorStability.matching_join",
+      "PHYS437.InteriorStability.matching_transfer"
+    ],
+    "sources": [
+      "lean/stability/InteriorStability.lean#L196",
+      "lean/stability/InteriorStability.lean#L242"
+    ],
+    "successor": "",
+    "limits": "The finite product identity leaves contraction and stationary comparison. Four graph tables and selected fast centres cover a subset of the seven constructions.",
+    "locations": [
+      {
+        "id": "6.1",
+        "label": "ra:transfer",
+        "source": "notes/06.tex#L12",
+        "single": 1,
+        "volume": 52,
+        "note_link": "pdf/06.pdf#page=1",
+        "volume_link": "pdf/volume.pdf#page=52"
+      },
+      {
+        "id": "6.3",
+        "label": "ra:cells",
+        "source": "notes/06.tex#L69",
+        "single": 2,
+        "volume": 53,
+        "note_link": "pdf/06.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=53"
+      }
+    ],
+    "assumption_scope": "stability"
+  },
+  {
+    "key": "stability-03",
+    "component": "stability",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Fast-centre coefficients reconstructed from three positive-base tables",
+    "items": [
+      "6.3"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.InteriorStability.fast106",
+      "PHYS437.InteriorStability.fast106_second",
+      "PHYS437.InteriorStability.fast126",
+      "PHYS437.InteriorStability.parameter_unique"
+    ],
+    "sources": [
+      "lean/stability/InteriorStability.lean#L1351",
+      "lean/stability/InteriorStability.lean#L1354",
+      "lean/stability/InteriorStability.lean#L1357",
+      "lean/stability/InteriorStability.lean#L1360"
+    ],
+    "successor": "",
+    "limits": "Four graph tables and selected fast centres cover a subset of the seven constructions.",
+    "locations": [
+      {
+        "id": "6.3",
+        "label": "ra:cells",
+        "source": "notes/06.tex#L69",
+        "single": 2,
+        "volume": 53,
+        "note_link": "pdf/06.pdf#page=2",
+        "volume_link": "pdf/volume.pdf#page=53"
+      }
+    ],
+    "assumption_scope": "stability"
+  },
+  {
+    "key": "stability-04",
+    "component": "stability",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Bare unit-drive contrast increases, with candidate log ratio 12",
+    "items": [
+      "6.4"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.InteriorStability.ceiling_contrast",
+      "PHYS437.InteriorStability.thresholds",
+      "PHYS437.InteriorStability.rate_values"
+    ],
+    "sources": [
+      "lean/stability/InteriorStability.lean#L254",
+      "lean/stability/InteriorStability.lean#L306",
+      "lean/stability/InteriorStability.lean#L318"
+    ],
+    "successor": "",
+    "limits": "The bare contrast does not prove the physical score reduction, global selection or width asymptotics.",
+    "locations": [
+      {
+        "id": "6.4",
+        "label": "ra:intervals",
+        "source": "notes/06.tex#L145",
+        "single": 4,
+        "volume": 55,
+        "note_link": "pdf/06.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=55"
+      }
+    ],
+    "assumption_scope": "stability"
+  },
+  {
+    "key": "stability-05",
+    "component": "stability",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Bare drive-four optimum at 1/(4√q) and candidate ratios m/13",
+    "items": [
+      "6.4"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.InteriorStability.scale_square",
+      "PHYS437.InteriorStability.unique_interior",
+      "PHYS437.InteriorStability.thresholds",
+      "PHYS437.InteriorStability.rate_formula",
+      "PHYS437.InteriorStability.rate_values"
+    ],
+    "sources": [
+      "lean/stability/InteriorStability.lean#L264",
+      "lean/stability/InteriorStability.lean#L273",
+      "lean/stability/InteriorStability.lean#L306",
+      "lean/stability/InteriorStability.lean#L312",
+      "lean/stability/InteriorStability.lean#L318"
+    ],
+    "successor": "",
+    "limits": "The bare contrast does not prove the physical score reduction, global selection or width asymptotics.",
+    "locations": [
+      {
+        "id": "6.4",
+        "label": "ra:intervals",
+        "source": "notes/06.tex#L145",
+        "single": 4,
+        "volume": 55,
+        "note_link": "pdf/06.pdf#page=4",
+        "volume_link": "pdf/volume.pdf#page=55"
+      }
+    ],
+    "assumption_scope": "stability"
+  },
+  {
+    "key": "stability-06",
+    "component": "stability",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Upper and lower radius hypotheses imply the logarithmic decay rate",
+    "items": [
+      "6.8"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.InteriorStability.radius_bounds",
+      "PHYS437.InteriorStability.log_squeeze",
+      "PHYS437.InteriorStability.radius_limit"
+    ],
+    "sources": [
+      "lean/stability/InteriorStability.lean#L346",
+      "lean/stability/InteriorStability.lean#L357",
+      "lean/stability/InteriorStability.lean#L399"
+    ],
+    "successor": "",
+    "limits": "Both failure and stability estimates must be established for the actual optimized predicates.",
+    "locations": [
+      {
+        "id": "6.8",
+        "label": "ra:radius",
+        "source": "notes/06.tex#L259",
+        "single": 7,
+        "volume": 58,
+        "note_link": "pdf/06.pdf#page=7",
+        "volume_link": "pdf/volume.pdf#page=58"
+      }
+    ],
+    "assumption_scope": "stability"
+  },
+  {
+    "key": "rays-01",
+    "component": "rays",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Unique periodic ray and finite matrix recurrence",
+    "items": [
+      "4.10"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EarlyPhases.ray_exists",
+      "PHYS437.EarlyPhases.ray_unique",
+      "PHYS437.EarlyPhases.power_action",
+      "PHYS437.EarlyPhases.transfer_ray",
+      "PHYS437.EarlyPhases.periodic_eigenvector",
+      "PHYS437.EarlyPhases.shifted_edge"
+    ],
+    "sources": [
+      "lean/rays/Rays.lean#L35",
+      "lean/rays/Rays.lean#L77",
+      "lean/rays/Transfer.lean#L12",
+      "lean/rays/Transfer.lean#L20",
+      "lean/rays/Transfer.lean#L37",
+      "lean/rays/Transfer.lean#L45"
+    ],
+    "successor": "",
+    "limits": "Individual crossings have existence brackets. Uniqueness and exclusions require more.",
+    "locations": [
+      {
+        "id": "4.10",
+        "label": "cy:scalar",
+        "source": "notes/04.tex#L354",
+        "single": 9,
+        "volume": 22,
+        "note_link": "pdf/04.pdf#page=9",
+        "volume_link": "pdf/volume.pdf#page=22"
+      }
+    ],
+    "assumption_scope": "rays"
+  },
+  {
+    "key": "rays-02",
+    "component": "rays",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Unique Q(1) in the stated bracket",
+    "items": [
+      "4.10"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EarlyPhases.threshold_reduce",
+      "PHYS437.EarlyPhases.threshold_lift",
+      "PHYS437.EarlyPhases.threshold_unique"
+    ],
+    "sources": [
+      "lean/rays/Threshold.lean#L46",
+      "lean/rays/Threshold.lean#L69",
+      "lean/rays/Threshold.lean#L88"
+    ],
+    "successor": "",
+    "limits": "Individual crossings have existence brackets. Uniqueness and exclusions require more.",
+    "locations": [
+      {
+        "id": "4.10",
+        "label": "cy:scalar",
+        "source": "notes/04.tex#L354",
+        "single": 9,
+        "volume": 22,
+        "note_link": "pdf/04.pdf#page=9",
+        "volume_link": "pdf/volume.pdf#page=22"
+      }
+    ],
+    "assumption_scope": "rays"
+  },
+  {
+    "key": "rays-03",
+    "component": "rays",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Continuous periodic scores and existence of five bracketed crossings",
+    "items": [
+      "4.10"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EarlyPhases.score_cont",
+      "PHYS437.EarlyPhases.crossing",
+      "PHYS437.EarlyPhases.signs35",
+      "PHYS437.EarlyPhases.signs57",
+      "PHYS437.EarlyPhases.signs78",
+      "PHYS437.EarlyPhases.signs89",
+      "PHYS437.EarlyPhases.signs79",
+      "PHYS437.EarlyPhases.cross35",
+      "PHYS437.EarlyPhases.cross57",
+      "PHYS437.EarlyPhases.cross78",
+      "PHYS437.EarlyPhases.cross89",
+      "PHYS437.EarlyPhases.cross79",
+      "PHYS437.EarlyPhases.cross79_outside"
+    ],
+    "sources": [
+      "lean/rays/Crossings.lean#L80",
+      "lean/rays/Crossings.lean#L89",
+      "lean/rays/Tests.lean#L45",
+      "lean/rays/Tests.lean#L51",
+      "lean/rays/Tests.lean#L57",
+      "lean/rays/Tests.lean#L63",
+      "lean/rays/Tests.lean#L69",
+      "lean/rays/Crossings.lean#L104",
+      "lean/rays/Crossings.lean#L109",
+      "lean/rays/Crossings.lean#L114",
+      "lean/rays/Crossings.lean#L119",
+      "lean/rays/Crossings.lean#L124",
+      "lean/rays/EarlyPhases.lean#L25"
+    ],
+    "successor": "",
+    "limits": "Individual crossings have existence brackets. Uniqueness and exclusions require more.",
+    "locations": [
+      {
+        "id": "4.10",
+        "label": "cy:scalar",
+        "source": "notes/04.tex#L354",
+        "single": 9,
+        "volume": 22,
+        "note_link": "pdf/04.pdf#page=9",
+        "volume_link": "pdf/volume.pdf#page=22"
+      }
+    ],
+    "assumption_scope": "rays"
+  },
+  {
+    "key": "rays-04",
+    "component": "rays",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Pure spacing 8 beats 7 and 9 on the narrow band and has period 16",
+    "items": [
+      "4.12"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EarlyPhases.narrow",
+      "PHYS437.EarlyPhases.center",
+      "PHYS437.EarlyPhases.period_eight",
+      "PHYS437.EarlyPhases.tv_cap"
+    ],
+    "sources": [
+      "lean/rays/Tests.lean#L8",
+      "lean/rays/Tests.lean#L17",
+      "lean/rays/Rays.lean#L115",
+      "lean/rays/Rays.lean#L121"
+    ],
+    "successor": "",
+    "limits": "The pure comparisons leave other spacings, noncomplementary, mixed and variable-scale competitors. See the separate finite certificate.",
+    "locations": [
+      {
+        "id": "4.12",
+        "label": "cy:eight",
+        "source": "notes/04.tex#L401",
+        "single": 10,
+        "volume": 23,
+        "note_link": "pdf/04.pdf#page=10",
+        "volume_link": "pdf/volume.pdf#page=23"
+      }
+    ],
+    "assumption_scope": "rays"
+  },
+  {
+    "key": "rays-05",
+    "component": "rays",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Two closed intervals cover the restricted domain and two pure crossings exist",
+    "items": [
+      "4.10",
+      "4.14"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EarlyPhases.eight_boxes",
+      "PHYS437.EarlyPhases.cross35",
+      "PHYS437.EarlyPhases.cross57"
+    ],
+    "sources": [
+      "lean/rays/EarlyPhases.lean#L19",
+      "lean/rays/Crossings.lean#L104",
+      "lean/rays/Crossings.lean#L109"
+    ],
+    "successor": "",
+    "limits": "Interval splitting and scalar crossings only. This is supporting context for the proposed cover.",
+    "locations": [
+      {
+        "id": "4.10",
+        "label": "cy:scalar",
+        "source": "notes/04.tex#L354",
+        "single": 9,
+        "volume": 22,
+        "note_link": "pdf/04.pdf#page=9",
+        "volume_link": "pdf/volume.pdf#page=22"
+      },
+      {
+        "id": "4.14",
+        "label": "cy:conditional",
+        "source": "notes/04.tex#L436",
+        "single": 11,
+        "volume": 24,
+        "note_link": "pdf/04.pdf#page=11",
+        "volume_link": "pdf/volume.pdf#page=24"
+      }
+    ],
+    "assumption_scope": "rays"
+  },
+  {
+    "key": "rays-06",
+    "component": "rays",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Enclosure soundness and splitting for periodic comparisons",
+    "items": [
+      "4.10",
+      "4.14"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.EarlyPhases.Box.ratio_ok",
+      "PHYS437.EarlyPhases.Box.gap_ok",
+      "PHYS437.EarlyPhases.rayBox_ok",
+      "PHYS437.EarlyPhases.start_ok",
+      "PHYS437.EarlyPhases.pairBox_ok",
+      "PHYS437.EarlyPhases.totBox_ok",
+      "PHYS437.EarlyPhases.enclose_ok",
+      "PHYS437.EarlyPhases.wins_ok",
+      "PHYS437.EarlyPhases.sample",
+      "PHYS437.EarlyPhases.split_closed"
+    ],
+    "sources": [
+      "lean/rays/Bounds.lean#L40",
+      "lean/rays/Bounds.lean#L66",
+      "lean/rays/Cells.lean#L39",
+      "lean/rays/Cells.lean#L45",
+      "lean/rays/Cells.lean#L54",
+      "lean/rays/Cells.lean#L62",
+      "lean/rays/Cells.lean#L75",
+      "lean/rays/Cells.lean#L90",
+      "lean/rays/Cells.lean#L108",
+      "lean/rays/EarlyPhases.lean#L8"
+    ],
+    "successor": "",
+    "limits": "Individual crossings have existence brackets. Uniqueness and exclusions require more. Interval splitting does not construct global potentials or certify the proposed broad cover.",
+    "locations": [
+      {
+        "id": "4.10",
+        "label": "cy:scalar",
+        "source": "notes/04.tex#L354",
+        "single": 9,
+        "volume": 22,
+        "note_link": "pdf/04.pdf#page=9",
+        "volume_link": "pdf/volume.pdf#page=22"
+      },
+      {
+        "id": "4.14",
+        "label": "cy:conditional",
+        "source": "notes/04.tex#L436",
+        "single": 11,
+        "volume": 24,
+        "note_link": "pdf/04.pdf#page=11",
+        "volume_link": "pdf/volume.pdf#page=24"
+      }
+    ],
+    "assumption_scope": "rays"
+  },
+  {
+    "key": "obstructions-01",
+    "component": "obstructions",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Nested global requirements and transverse change of sign",
+    "items": [
+      "6.16"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.StationaryObstructions.p3_to_p2",
+      "PHYS437.StationaryObstructions.p2_to_p1",
+      "PHYS437.StationaryObstructions.threshold_crossing"
+    ],
+    "sources": [
+      "lean/obstructions/StationaryObstructions.lean#L251",
+      "lean/obstructions/StationaryObstructions.lean#L255",
+      "lean/obstructions/StationaryObstructions.lean#L259"
+    ],
+    "successor": "",
+    "limits": "P1 implies L only with the three component inputs. General L and unrestricted P1 through P3 remain open.",
+    "locations": [
+      {
+        "id": "6.16",
+        "label": "ra:select",
+        "source": "notes/06.tex#L553",
+        "single": 16,
+        "volume": 67,
+        "note_link": "pdf/06.pdf#page=16",
+        "volume_link": "pdf/volume.pdf#page=67"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  },
+  {
+    "key": "obstructions-02",
+    "component": "obstructions",
+    "level": "L2",
+    "status": "IMPLICATION_CHECKED",
+    "relation": "conditional implication",
+    "statement": "H1–H3 give the implication from P1 to L",
+    "items": [
+      "6.14",
+      "6.16"
+    ],
+    "prerequisites": [
+      "obstructions.H1",
+      "obstructions.H2",
+      "obstructions.H3"
+    ],
+    "declarations": [
+      "PHYS437.StationaryObstructions.active_sandwich",
+      "PHYS437.StationaryObstructions.accumulating_contact",
+      "PHYS437.StationaryObstructions.global_local",
+      "PHYS437.StationaryObstructions.p1_to_local",
+      "PHYS437.StationaryObstructions.testScores_inputs",
+      "PHYS437.StationaryObstructions.testScores_threshold"
+    ],
+    "sources": [
+      "lean/obstructions/StationaryObstructions.lean#L266",
+      "lean/obstructions/StationaryObstructions.lean#L321",
+      "lean/obstructions/StationaryObstructions.lean#L336",
+      "lean/obstructions/StationaryObstructions.lean#L364",
+      "lean/obstructions/StationaryObstructions.lean#L505",
+      "lean/obstructions/StationaryObstructions.lean#L525"
+    ],
+    "successor": "",
+    "limits": "Supply regularity and support from the actual strip. P1 implies L only with the three component inputs. General L and unrestricted P1 through P3 remain open.",
+    "locations": [
+      {
+        "id": "6.14",
+        "label": "ra:ties",
+        "source": "notes/06.tex#L535",
+        "single": 15,
+        "volume": 66,
+        "note_link": "pdf/06.pdf#page=15",
+        "volume_link": "pdf/volume.pdf#page=66"
+      },
+      {
+        "id": "6.16",
+        "label": "ra:select",
+        "source": "notes/06.tex#L553",
+        "single": 16,
+        "volume": 67,
+        "note_link": "pdf/06.pdf#page=16",
+        "volume_link": "pdf/volume.pdf#page=67"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  },
+  {
+    "key": "obstructions-03",
+    "component": "obstructions",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Direct private rows imply countable fibres and exclude an open ball",
+    "items": [
+      "6.18"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.StationaryObstructions.directPoly_ne_zero",
+      "PHYS437.StationaryObstructions.direct_eliminate",
+      "PHYS437.StationaryObstructions.direct_log_countable",
+      "PHYS437.StationaryObstructions.direct_private_no_ball"
+    ],
+    "sources": [
+      "lean/obstructions/StationaryObstructions.lean#L34",
+      "lean/obstructions/StationaryObstructions.lean#L49",
+      "lean/obstructions/StationaryObstructions.lean#L77",
+      "lean/obstructions/StationaryObstructions.lean#L100"
+    ],
+    "successor": "",
+    "limits": "Derive the direct rows and justify projection for shared components.",
+    "locations": [
+      {
+        "id": "6.18",
+        "label": "ra:columns",
+        "source": "notes/06.tex#L584",
+        "single": 17,
+        "volume": 68,
+        "note_link": "pdf/06.pdf#page=17",
+        "volume_link": "pdf/volume.pdf#page=68"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  },
+  {
+    "key": "obstructions-04",
+    "component": "obstructions",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Shared endpoint contradiction, path and rail algebra",
+    "items": [
+      "6.18",
+      "6.22",
+      "6.23"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.StationaryObstructions.exceptional_end_parity",
+      "PHYS437.StationaryObstructions.shared_terminal_contradiction",
+      "PHYS437.StationaryObstructions.path_fiber_unique",
+      "PHYS437.StationaryObstructions.path_pair_negative",
+      "PHYS437.StationaryObstructions.rail_decrease",
+      "PHYS437.StationaryObstructions.rail_positive"
+    ],
+    "sources": [
+      "lean/obstructions/StationaryObstructions.lean#L424",
+      "lean/obstructions/StationaryObstructions.lean#L429",
+      "lean/obstructions/StationaryObstructions.lean#L439",
+      "lean/obstructions/StationaryObstructions.lean#L455",
+      "lean/obstructions/StationaryObstructions.lean#L478",
+      "lean/obstructions/StationaryObstructions.lean#L487"
+    ],
+    "successor": "",
+    "limits": "Derive the direct rows and justify projection for shared components. The fibre identity leaves analytic elimination and physical sign pairing. The overlap and slope assumptions remain to be obtained from the transfer.",
+    "locations": [
+      {
+        "id": "6.18",
+        "label": "ra:columns",
+        "source": "notes/06.tex#L584",
+        "single": 17,
+        "volume": 68,
+        "note_link": "pdf/06.pdf#page=17",
+        "volume_link": "pdf/volume.pdf#page=68"
+      },
+      {
+        "id": "6.22",
+        "label": "ra:path",
+        "source": "notes/06.tex#L702",
+        "single": 20,
+        "volume": 71,
+        "note_link": "pdf/06.pdf#page=20",
+        "volume_link": "pdf/volume.pdf#page=71"
+      },
+      {
+        "id": "6.23",
+        "label": "ra:rails",
+        "source": "notes/06.tex#L728",
+        "single": 21,
+        "volume": 72,
+        "note_link": "pdf/06.pdf#page=21",
+        "volume_link": "pdf/volume.pdf#page=72"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  },
+  {
+    "key": "obstructions-05",
+    "component": "obstructions",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Analytic exclusion and microscopic exchange identities",
+    "items": [
+      "6.21",
+      "6.24"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.StationaryObstructions.analytic_table_exclusion",
+      "PHYS437.StationaryObstructions.exchange_products",
+      "PHYS437.StationaryObstructions.tuned_diagonal"
+    ],
+    "sources": [
+      "lean/obstructions/StationaryObstructions.lean#L372",
+      "lean/obstructions/StationaryObstructions.lean#L399",
+      "lean/obstructions/StationaryObstructions.lean#L409"
+    ],
+    "successor": "",
+    "limits": "The finite exchange identity leaves the conditional limit. Nonzero coefficients and generic rank must be supplied.",
+    "locations": [
+      {
+        "id": "6.21",
+        "label": "ra:exchange",
+        "source": "notes/06.tex#L690",
+        "single": 20,
+        "volume": 71,
+        "note_link": "pdf/06.pdf#page=20",
+        "volume_link": "pdf/volume.pdf#page=71"
+      },
+      {
+        "id": "6.24",
+        "label": "ra:weak",
+        "source": "notes/06.tex#L745",
+        "single": 22,
+        "volume": 73,
+        "note_link": "pdf/06.pdf#page=22",
+        "volume_link": "pdf/volume.pdf#page=73"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  },
+  {
+    "key": "obstructions-06",
+    "component": "obstructions",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "Characteristic-two response at fixed levels and reflection cancellation",
+    "items": [
+      "6.25",
+      "6.29"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.StationaryObstructions.fixed_level_factor",
+      "PHYS437.StationaryObstructions.fixed_level_iff",
+      "PHYS437.StationaryObstructions.fixed_level_center",
+      "PHYS437.StationaryObstructions.reflection_pair",
+      "PHYS437.StationaryObstructions.centered_seams",
+      "PHYS437.StationaryObstructions.vanished_row_off_center",
+      "PHYS437.StationaryObstructions.reflection_exception"
+    ],
+    "sources": [
+      "lean/obstructions/StationaryObstructions.lean#L123",
+      "lean/obstructions/StationaryObstructions.lean#L130",
+      "lean/obstructions/StationaryObstructions.lean#L139",
+      "lean/obstructions/StationaryObstructions.lean#L159",
+      "lean/obstructions/StationaryObstructions.lean#L167",
+      "lean/obstructions/StationaryObstructions.lean#L145",
+      "lean/obstructions/StationaryObstructions.lean#L605"
+    ],
+    "successor": "",
+    "limits": "Good reduction and the nonvanishing denominators still require verification. The fixed-level cancellation excludes neither moving-level terms nor failed reduction.",
+    "locations": [
+      {
+        "id": "6.25",
+        "label": "ra:mod",
+        "source": "notes/06.tex#L775",
+        "single": 23,
+        "volume": 74,
+        "note_link": "pdf/06.pdf#page=23",
+        "volume_link": "pdf/volume.pdf#page=74"
+      },
+      {
+        "id": "6.29",
+        "label": "ra:reflect",
+        "source": "notes/06.tex#L866",
+        "single": 25,
+        "volume": 76,
+        "note_link": "pdf/06.pdf#page=25",
+        "volume_link": "pdf/volume.pdf#page=76"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  },
+  {
+    "key": "obstructions-07",
+    "component": "obstructions",
+    "level": "L1",
+    "status": "CHECKED",
+    "relation": "sublemma",
+    "statement": "One-slot annihilator, gate conjugation and contraction of an eigenline",
+    "items": [
+      "6.28",
+      "6.30"
+    ],
+    "prerequisites": [],
+    "declarations": [
+      "PHYS437.StationaryObstructions.one_slot_annihilator",
+      "PHYS437.StationaryObstructions.annihilator_nonzero",
+      "PHYS437.StationaryObstructions.gate_involution",
+      "PHYS437.StationaryObstructions.gate_conjugation",
+      "PHYS437.StationaryObstructions.contraction_transport"
+    ],
+    "sources": [
+      "lean/obstructions/StationaryObstructions.lean#L539",
+      "lean/obstructions/StationaryObstructions.lean#L560",
+      "lean/obstructions/StationaryObstructions.lean#L573",
+      "lean/obstructions/StationaryObstructions.lean#L578",
+      "lean/obstructions/StationaryObstructions.lean#L591"
+    ],
+    "successor": "",
+    "limits": "The one-slot computation does not establish the general rank conditions. General eigenline regularity and repeated-parameter summation remain.",
+    "locations": [
+      {
+        "id": "6.28",
+        "label": "ra:dual",
+        "source": "notes/06.tex#L846",
+        "single": 25,
+        "volume": 76,
+        "note_link": "pdf/06.pdf#page=25",
+        "volume_link": "pdf/volume.pdf#page=76"
+      },
+      {
+        "id": "6.30",
+        "label": "ra:pure",
+        "source": "notes/06.tex#L870",
+        "single": 26,
+        "volume": 77,
+        "note_link": "pdf/06.pdf#page=26",
+        "volume_link": "pdf/volume.pdf#page=77"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  },
+  {
+    "key": "obstructions-08",
+    "component": "obstructions",
+    "level": "L4",
+    "status": "REPRODUCED",
+    "relation": "external check",
+    "statement": "External five-cell enumeration and parity control",
+    "items": [
+      "6.29"
+    ],
+    "prerequisites": [],
+    "declarations": [],
+    "sources": [],
+    "successor": "",
+    "limits": "Related example without an identical numbered statement. External calculation only. No additional Lean theorem.",
+    "locations": [
+      {
+        "id": "6.29",
+        "label": "ra:reflect",
+        "source": "notes/06.tex#L866",
+        "single": 25,
+        "volume": 76,
+        "note_link": "pdf/06.pdf#page=25",
+        "volume_link": "pdf/volume.pdf#page=76"
+      }
+    ],
+    "assumption_scope": "obstructions"
+  }
+]

@@ -1,0 +1,425 @@
+\section{When do crowders favour a two-ended bridge?}
+Find the threshold for a two-ended bridge under arbitrary spacing laws. For geometric closure, specify both the supply convention and the reference state.
+
+\subsection{Geometry and statistical weights}
+
+Measure lengths in bead diameters $\sigma$ and free energies in $k_BT$. Place beads at $A=0$, $B=se_z$ ($s\ge1$), core of an $A$-attached dimer at $C=n$ (uniform unit $n$), patches at $.6n,1.4n$. Set $\mu=n\cdot e_z$, $d^2=1+s^2-2s\mu$, azimuthal-integrated measure $d\mu/2$ (forbidden poses weighted $0$).
+
+\begin{lemma}[Capture and volume release]\label{ph:capture}
+The allowed $\mu$-interval is $[-1,t]$, $t=\min(1,s/2)$. Its bridge subinterval has lower endpoint $b=(s^2+1.490775)/(2.8s)$ when $b<t$, with positive measure iff
+\[
+ s\in I=(s_-,s_+),\qquad s_-=\sqrt{59631/16000},\qquad s_+=417/200.
+\]
+For crowder diameter $q>0$, set $R=(1+q)/2$, $v=\pi q^3/6$, and $T$ the triple overlap volume of the radius-$R$ balls at $A,B,C$ divided by $v$. Define
+\[
+ L(z)=\frac{(2+2q+z)(1+q-z)_+^2}{2q^3},\quad
+ f=L(1)=1+\frac{3}{2q},\quad g=f+L(d)-T,\quad G=L(s)+g.
+\]
+Volume released relative to isolated exclusions is $vL(s)$ without a dimer and $vG$ with one; in particular $f\le g\le 2f$.
+\end{lemma}
+\begin{proof}
+Core clearance $d\ge1$ gives $\mu\le t$; point patches clear beads by $\ge1-.4-.5=.1$. Free-patch capture within $.685$ of $B$ gives $\mu\ge b$; solving $b<s/2$ ($s<2$) and $b<1$ ($s\ge2$) yields $I$ (null circle/pole at endpoints). Integrating two spherical caps $\int_{z/2}^R\pi(R^2-h^2)\,dh$ for $z<2R$ and dividing by $v$ gives $L(z)$. Inclusion--exclusion and $0\le T\le L(d)$ finish.
+\end{proof}
+
+Let $j\in\{0,\phi\}$ be reservoir number density $\times v$. Ideal crowders in accessible volume $V$ contribute $\sum_{k\ge0}(jV/v)^k/k!=e^{jV/v}$; an isolated core excludes $c=(1+1/q)^3$ crowder volumes. Let $w>0$ be bare remote bound/empty odds and $r_j$ the free dimer concentration multiplier ($r_0=1$); activity multiplier $\lambda_j$ gives $r_j=\lambda_j e^{-jc}$ (free insertion costs $jc$). Under fixed free concentration, fixed chemical potential, and fixed remote occupancy (unchanged first-contact chemistry; fixed total number needs separate bookkeeping):
+\[
+ r_\phi=1,\qquad e^{-\phi c},\qquad e^{-\phi f}.
+\]
+Let $B,D$ denote captured and allowed uncaptured sectors, $u>0$ the second-end Boltzmann factor, $h=u$ on $B$, $1$ on $D$, $0$ otherwise, and
+\[
+ I_{j,k}(s)=\int_k e^{jg}\,\frac{d\mu}2,\quad
+ S_j=I_{j,D}+uI_{j,B},\quad J=S_0,\quad M_j=e^{jf}.
+\]
+The bare, nonbridge, and true-bridge weights (vanishing for $s<1$) are
+\[
+ E_j=e^{jL(s)},\qquad N_j=E_j(1+r_jwI_{j,D}),\qquad B_j=E_jr_jwuI_{j,B},
+\]
+from adding the core at incremental cost $j(c-g)$. Overlap volumes are continuous off sphere boundaries by dominated convergence; all three weights are Borel and bounded at fixed parameters, with $E_j,N_j\ge1$ for $s\ge1$.
+
+\begin{proposition}[Four conditions at a clamp]\label{ph:clamp}
+Let $O$ be the near/far weight ratio (common clamp measures) for dimer-allowed ($H$) and bare ($e$) ensembles. With $M=M_\phi$, $S=S_\phi$, $r=r_\phi$,
+\[
+ \Gamma=\frac{O_{H,\phi}O_{e,0}}{O_{H,0}O_{e,\phi}}
+ =\frac{1+w}{1+wJ}\frac{1+rwS}{1+rwM},\qquad
+ \frac{d\log\Gamma}{d\log r}=\frac{rwS}{1+rwS}-\frac{rwM}{1+rwM}\quad(r>0),
+\]
+so $-\log\Gamma$ is the mixed free-energy difference.
+\end{proposition}
+\begin{proof}
+Common clamp-measure ratios cancel; bare odds are $E_j$ and $H$-odds are $E_j(1+r_jwS_j)/(1+r_jwM_j)$ (remote core has $g\equiv f$). Divide and differentiate. Limits multiplying $(1+w)/(1+wJ)$ as $r\to0,\infty$ are $1$ and $S/M$. For $w>0$, $\operatorname{sgn}(\Gamma-1)=\operatorname{sgn}(1-J+rD_*)$ with $D_*=(1+w)S-(1+wJ)M$: neutrality needs $r=(J-1)/D_*$ in domain if $D_*\ne0$, or $J=1$ everywhere if $D_*=0$. At $w=0$, $\Gamma=1$; a crowder-invisible core ($S=J,M=1$) is neutral at $r=1$; setting $u=1$ alone keeps the volume effect.
+\end{proof}
+
+\begin{corollary}[Titration and binding sensitivity]\label{ph:titrate}
+At fixed free concentration ($p=w/(1+w)$), or generally with $V=rS$, $F=rM$:
+\[
+ \Gamma=\frac{1+(V-1)p}{[1+(J-1)p][1+(F-1)p]}.
+\]
+For $J,F,V>1$, $\operatorname{sgn}(\partial_p\Gamma)=\operatorname{sgn}\{V-J-F+1-(J-1)(F-1)[2p+(V-1)p^2]\}$. With $V,J$ linear in $u$, $u\partial_u\log\Gamma$ equals crowded minus bare true-bridge probability in the near ensemble.
+\end{corollary}
+\begin{proof}
+Substitute $w=p/(1-p)$ and differentiate: an interior maximum occurs iff endpoint derivatives have opposite signs $(+,-)$. At $s=q=2$, $u=e^{8.65}$, $\phi=.2$, $r=1$, the clamp check below gives $J\in(56,57)$, $V\in(102,103)$, $F\in(1.41,1.42)$, realizing this case; at $u=1$, $J=1$ and $V>F$ so $\Gamma$ increases. Differentiating in $u$ selects the captured near term. More generally, multiplying by $e^{\epsilon a}$ (bounded $a$) yields the difference of means (including far terms if affected); uniform log-weight error $\epsilon$ shifts each affected log partition by at most $\epsilon$.
+\end{proof}
+
+\subsection{An integration formula}
+
+\begin{lemma}[Three clipped bisectors]\label{ph:wall}
+For side $z$ of the centre triangle, let $A_z$ be the area on its bisector inside both balls and at least as close to that pair as to the third centre. At interior shapes,
+\[
+ G_z=-A_z/v,\qquad
+ G_q=\frac{q\sum_z zA_z/v-3G}{q(1+q)},\qquad
+ 0\le g_s\le -L'(s)
+\]
+(third side fixed in partial derivatives). At fixed $s$, $G$ and $e^{jG}$ are weakly decreasing and convex in $y=d^2/2$ (and likewise in $s^2/2$ at fixed $d$).
+\end{lemma}
+\begin{proof}
+Partition by nearest centre. Over displacement $h$, swept shells overlap in volume $O(h^2)$ at transverse intersections; zero total flux of constant velocity per cell leaves planar interface flux $A_z\dot z$ (tangencies follow by continuity). Differentiating degree-$3$ homogeneity of $vG$ gives $G_q$; the full bisector disc has area $-vL'(s)$, giving $g_s\le-L'(s)$.
+
+For opposite angle $\alpha$, the circumcentre formula clips the disc of radius $\sqrt{(R^2-z^2/4)_+}$ at offset $b_z=(z/2)\cot\alpha$ toward the third centre. For $z=d$,
+\[
+ \frac{db_d}{d\alpha}=\frac{s\cos\alpha(2+\sin^2\alpha)-1-s^2}{2d\sin^2\alpha}\le0
+\]
+since $3t-t^3\le2$ on $[-1,1]$. Thus $A_d/d$ decreases in $d$, so $G_y=-A_d/(vd)$ increases; symmetry and convex composition finish.
+\end{proof}
+
+\begin{calculation}[A formula for quadrature]\label{ph:face}
+For one disc set $h_0=z/2$, $a^2=R^2-h_0^2$, $b=b_z$, $C_0=R^3-\frac32 R^2h_0+\frac12 h_0^3$ (empty discs give $0$). For $|b|<a$, with $t_0=\sqrt{a^2-b^2}$ and $\theta=\arccos(b/a)$,
+\begin{align*}
+ A_z&=(\pi-\theta)a^2+bt_0,\\
+ F_z&=2(\pi-\theta)C_0-h_0bt_0+2R^3\arctan\frac{t_0b(R-h_0)}{b^2R+h_0t_0^2},\qquad
+ G=\frac{2}{3v}\sum_z F_z.
+\end{align*}
+Take $(0,0)$ for $b\le-a$, $(\pi a^2,2\pi C_0)$ for $b\ge a$, and limits at collinear shapes.
+\end{calculation}
+\begin{proof}
+A ray meeting the interface at distance $D$ loses volume $(R^3-D^3)d\Omega/3$ outside its cell, with $d\Omega=h_0\,dA/D^3$; thus $F_z$ integrates $h_0(R^3/D^3-1)$ over the clipped disc (counted once per adjoining cell). Chord integration gives $F_z'=2h_0t_0(R^2/(h_0^2+b^2)-1)$, matching the displayed antiderivative via $t_0'=-b/t_0$, $\theta'=-1/t_0$, vanishing at $-a$; $A_z$ integrates $2t_0$.
+\end{proof}
+
+\subsection{A sharp threshold for every spacing distribution}
+
+Fix $r=1$, $w=1/4$, $\phi=1/5$, and any Borel probability $\nu$ on $[1,\infty)$ with $\nu(I)>0$. Set
+\[
+ O_j=\frac{\int B_j\,d\nu}{\int N_j\,d\nu},\quad
+ C(q)=\inf_\nu\frac{O_\phi}{O_0},\quad D=\frac{217}{200},\quad
+ Y(q)=\int_1^2 e^{\phi g(1,d)}d\,dd.
+\]
+The odds are finite and positive, and common $u$ cancels (if $\nu(I)=0$, both probabilities vanish, even with atoms at $s_\pm$).
+
+\begin{theorem}[Sharp all-law threshold]\label{ph:sharp}
+The equation $H(q)=19e^{\phi L(D)}-16-2Y(q)=0$ has a unique positive root $q_c$, with $.2049344629<q_c<.2049344725$. Every admissible $\nu$ has strictly increased bridge odds (equivalently probability) iff $q\ge q_c$. On $[q_c,21]$,
+\[
+ C(q)=\frac{19e^{\phi L(D)}}{16+2Y(q)}
+\]
+is unattained; thus $C(q_c)=1$ and $C(q)>1$ for $q>q_c$. Moreover $C(q)>1.05$ for $q\ge1$, and $1.2901331567<C(2)<1.2901331570$.
+\end{theorem}
+\begin{proof}
+Normalize $B_0\nu,N_0\nu$ separately to probabilities $\beta,\eta$; with $b_1=B_\phi/B_0$ on $I$ and $n_1=N_\phi/N_0$, $O_\phi/O_0=\int b_1\,d\beta/\int n_1\,d\eta$ (distinct measures preclude averaging pointwise odds). On capture, $d\le.4+.685=D$ and $T\le L(s)$ give $b_1\ge b_*=Me^{\phi L(D)}$; as $s\uparrow s_+$ poses collapse to the pole with $C$ between $A,B$ ($AB$ lens inside $C$ ball), so $b_1\to b_*$. The bound is strict on $I$ for $q>.085$ ($d<D$ a.e.; for $q<.085$, $s>2+q$ in $I$ gives equality). At $s=1$, allowed fraction is $3/4$, $|d\mu|=d\,dd$, $N_0=19/16$, so $n_1(1)=M(16+2Y)/19$. Laws $(1-\epsilon)\delta_1+\epsilon\delta_s$ send $O_\phi/O_0\to b_1(s)/n_1(1)$ as $\epsilon\downarrow0$; when $H<0$, take $s\uparrow s_+$ then $\epsilon\downarrow0$.
+
+\emph{Sign of $H$.} With $x=(d-1)/q\in[0,1]$,
+\[
+ L(d)=(1-x)^2(f+x/2),\qquad
+ \partial_q(f+L(d))=\frac{3}{2q^2}\bigl[-2+4x-3x^2+qx(1-x^2)\bigr]<0
+\]
+for $q\le1$ (since $-2/3+.385q<0$; outside the lens only $f$ varies). For $T$ at $s=1$, the centres' circumradius is $\rho\ge1/\sqrt3$ (centroid bound), so nonempty triple intersection $K$ has inradius $R-\rho$; integrating nonincreasing inner parallel surface areas (nonexpansive nearest projection) gives $V=|K|\le(R-\rho)|\partial K|$, while outer parallel bodies give $V_q\ge|\partial K|/2$ a.e. Hence $V_q/V\ge1/(1+q-2\rho)\ge3/q$ for $q\le q_0=\sqrt3-3/2$; local Lipschitzness makes $T$ nondecreasing there, so $Y$ strictly decreases. In its active range, $\partial_q L(D)$ has the sign of $3x-1+.085(1+x)$ ($x=.085/q$), increasing up to at least $q_0$ with a single maximum. Thus $H$ strictly increases from $-\infty$ on $(0,q_0]$.
+
+For $q\in[q_0,1]$, dropping $T$ bounds $Y$ above by a decreasing integral; integrating the chord bound $e^{\phi L}-1\le(M-1)L/f$ at each left cell endpoint $a$ gives
+\[
+ 2Y\le M\Bigl[3+\frac{2q(M-1)}{f}\Bigl(\frac f3+\frac{1/2+qf}{12}+\frac q{60}\Bigr)\Bigr]_{q=a}.
+\]
+On cells $[q_0,.3],[.3,.5],[.5,1]$, upper bounds on $(16+2Y)/19$ are $1.680,1.456,1.250$, below endpoint minima of $e^{\phi L(D)}$ ($>1.848,1.755,1.530$). For $q\ge1$, $n_1\le M(4+M^2)/5$, $L(D)\ge.915^2f$, and $\log[(4+e^{2t})/5]\le.591t$ ($0\le t\le.5$, by convexity), giving $b_*/\sup n_1\ge e^{.246\phi f}>1.05$ (and $>23/20$ at $q=2$). Calculation~\ref{ph:verify} gives the root bracket and $C(2)$.
+
+\emph{Maximizing $n_1$.} Temporarily count captured poses as dangling: with $a=(1+t)/2$, $K=I_{\phi,D}+I_{\phi,B}$, set $\tilde n=E_\phi(1+wK)/(1+wa)$ and $\lambda=-\phi L'(s)=.3((1+q)^2-s^2)_+/q^3$. Since $K=(2s)^{-1}\int_{\max(1,s-1)}^{s+1}e^{\phi g}d\,dd\ge Ma$, Lemma~\ref{ph:wall} and $g(s,s+1)=f$ yield $K'\le\lambda K+M/4$ ($s<2$) and $K'\le\lambda K$ ($s>2$, lower-endpoint multiplier $\ge M$). Thus $\tilde n$ cannot increase for $s>2$, and for $s<2$:
+\[
+ (1+wK)(\log\tilde n)'\le-\lambda+(M-1)/16.
+\]
+For $.2\le q\le1.1$, $\lambda(1)>(M-1)/16$. If equality first occurs at $s_1\le2$, then $1+q-s_1\le(M-1)q^3/9.6$ and $\phi L(s_1)\le.3(1+q)(M-1)^2q^3/9.6^2<.019$ (endpoint bounds on $.2,.4,1,1.1$). With $1.6\le M\le9.05$, a concave quadratic endpoint test gives
+\[
+ \tilde n(s)\le e^{.019}(4+M^2)/5<M(16+3M)/19\le n_1(1)\qquad(s\ge s_1).
+\]
+For $1.1\le q\le21$ ($x=1/q\in[1/21,10/11]$), $\lambda(2)>(M-1)/16$ follows from $(e^{.2+.3x}-1)/4.8<x+2x^2-3x^3$ (left chord has slope $<1$ and lies below right at endpoints; right has slope $\ge1$ up to $2/9$, then is concave; $30$ Taylor terms on $[0,3]$ suffice). Hence $\tilde n(s)<n_1(1)$ for $s>1$. When $H\ge0$, the added capture poses have multipliers $\ge b_*\ge n_1(1)$, so removing them only lowers the ratio, proving $\max n_1=n_1(1)$ and the infimum formula (unattained by strictness on $I$). Finally $O\mapsto O/(1+O)$ strictly increases.
+\end{proof}
+
+\begin{corollary}[Limiting laws and the large-size limit]\label{ph:limits}
+On $[q_c,21]$, a sequence minimizes iff $\eta\Rightarrow\delta_1$ and $\beta\Rightarrow\delta_{s_+}$. Globally,
+\[
+ \lim_{q\to\infty}C(q)=\frac{5e^{1/5}}{4+e^{1/5}}.
+\]
+\end{corollary}
+\begin{proof}
+Minimizing requires both averages to attain their bounds. At $s_-$, $b_1$ extends continuously with $d=1<D$ (strict gap); $n_1$ is continuous and constant beyond $\max(q+2,s_+)$, so its strict maximum forces $\eta\Rightarrow\delta_1$ even on $[1,\infty)$. Conversely weak convergence achieves the bounds. As $q\to\infty$, $g\le c$ gives $n_1\le M(4+e^{\phi c})/5$; at $s=3$, all poses dangle with $f\le g\le c\to1$ uniformly and $L(3)\to1$, so two-atom laws at $3,s_+$ match the limit (no finite-$q$ claim beyond $21$).
+\end{proof}
+
+\begin{calculation}[One-dimensional interval checks]\label{ph:verify}
+\texttt{bridge\_check.py} encloses each $\int e^{\phi g}\,dy$ ($y=d^2/2$) by midpoint and trapezoid sums (Lemma~\ref{ph:wall}); for $Y$ it stops at $\min(2,1+q)$ and adds the constant tail. Using $2800$ equal cells at each $q_c$ endpoint and $7500$ at $q=2$ confirms $H<0,H>0$ and the $C(2)$ bracket of Theorem~\ref{ph:sharp}.
+
+At $q=s=2$, $w=1/4$, $\phi=.2$, $r=1$ ($1500$ capture, $8000$ complement cells):
+\[
+ 1.6173251<\Gamma(e^{8.65})<1.6173252,\qquad
+ 1.0133332<\Gamma(1)<1.0133334.
+\]
+At $s=1.4433521,1.4433522$ ($7000$ cells), $\Gamma-1$ is $<0$ and $>0$ for both $u$.
+\end{calculation}
+\begin{proof}
+Evaluate Calculation~\ref{ph:face} in closed intervals on the $10^{-22}$ lattice (outward integer division/square roots; at collinear endpoints the middle ball contains the outer lens; slack in $d$ costs $\le2(1+q)^2/q^3$ per unit by Lemma~\ref{ph:wall}). Use half-angle arctangent reduction, Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$, and argument halving for $\exp$. For $|x|\le1/8$, degree-$25$ arctan remainder ($\le8^{-27}/27$) and degree-$16$ exp remainder ($\le2\cdot8^{-17}/17!$) each fit within one lattice unit. Unrounded integer endpoints are compared against the rational bounds.
+\end{proof}
+
+\subsection{Moving endpoints}
+
+\begin{proposition}[Four separate Gaussian integrals]\label{ph:gauss}
+Set $x=\ell L_K/\sigma^2$ (contour length $\ell$, Kuhn length $L_K$), $\alpha=3/(2x)$, $k=4(3/2)^{3/2}/\sqrt\pi$. For the four weights
+\[
+ W_{e,j}=E_j,\qquad W_{H,j}=\frac{N_j+B_j}{1+r_jwM_j}\qquad(j=0,\phi),
+\]
+define $C_W=\int_1^{s_+}Ws^2e^{-\alpha s^2}\,ds$, $U_W=\int_{s_+}^\infty Ws^2e^{-\alpha s^2}\,ds$, $Q_W=C_W|_{\alpha=0}$. Closure odds are $C_W/U_W$, closure probabilities are $\sim kQ_Wx^{-3/2}$ at fixed local parameters, and
+\[
+ \Gamma_\infty=\frac{Q_{H,\phi}Q_{e,0}}{Q_{H,0}Q_{e,\phi}}.
+\]
+\end{proposition}
+\begin{proof}
+Independent Gaussian increments of component variance $L_K\,d\ell/(3\sigma^2)$ give radial measure $dG_x=kx^{-3/2}s^2e^{-\alpha s^2}\,ds$ (for an ideal ring replace $\ell$ by $\ell_1\ell_2/(\ell_1+\ell_2)$). Since $W=1$ beyond $\max(s_+,q+2)$, $U_W=x^{3/2}/k+O_q(1)$ and $C_W=Q_W+O_q(1/x)$, yielding the asymptotics (and showing why $U_W$ is needed at finite $x$; weights are averaged before division).
+\end{proof}
+
+\begin{theorem}[Lengths giving equal bridge probability]\label{ph:length}
+At fixed free concentration, true-bridge probability $P_j(x)$ satisfies
+\[
+ P_j(x)=\frac{\int B_j\,dG_x}{\int(N_j+B_j)\,dG_x}=A_jx^{-3/2}\bigl[1+O_q(x^{-1})\bigr],\qquad
+ A_j=\frac{k\int s^2B_j\,ds}{1+wM_j}.
+\]
+As $P\downarrow0$ on the long branches, $x_j=(A_j/P)^{2/3}[1+O_q(P^{2/3})]$ and
+\[
+ R_B^{3/2}:=\Bigl(\lim_{P\downarrow0}\frac{x_\phi}{x_0}\Bigr)^{3/2}
+ =\frac{A_\phi}{A_0}
+ =\Gamma_\infty\frac{Q_{e,\phi}}{Q_{e,0}}\frac{\Pr_\phi(B\mid C)_\infty}{\Pr_0(B\mid C)_\infty}
+ =\frac{\langle e^{\phi G}\rangle_{\rm cap}}{1-p+pe^{\phi f}},
+\]
+where $C$ is closure and $\langle\cdot\rangle_{\rm cap}$ averages over capture with normalized measure $s^2ds\,d\mu/2$.
+\end{theorem}
+\begin{proof}
+The normalized total differs from $1$ by $O_q(x^{-3/2})$ (bounded-support defect), while $B_j$'s compactly supported integral has a termwise-differentiable Taylor series in $1/x$, making $P_j$ eventually strictly decreasing; inversion gives $x_j$. Since bridging implies closure, $A_j/k=Q_{H,j}\Pr_j(B\mid C)_\infty$ (or cancel $wu$ directly). Substituting odds for probability at fixed $x$ introduces $(1-P_0)/(1-P_\phi)$.
+\end{proof}
+
+\begin{calculation}[Rational equal-length check]\label{ph:rational}
+At $q=2$, $p=\phi=.2$, fixed free concentration, $1.50267494808<R_B<1.50267494810$.
+\end{calculation}
+\begin{proof}
+Capture in $(d,s)$ is $1\le d\le1.085$, $3.5d^2+.2269375\le s^2\le(1+d)^2$. For $q\le2$, the $AB$ lens lies inside the core ball throughout capture: its radius from the $AB$ midpoint is $\sqrt{R^2-s^2/4}$, while midpoint-to-core distance is $\sqrt{(1+d^2)/2-s^2/4}<.262<1.5-\sqrt{1.5^2-s_-^2/4}$ ($>.35$). Thus $G=f+L(d)$. Integrating out $s$ at $q=2$ leaves weight $\propto P(d)=d[(1+d)^2-3.5d^2-.2269375]$ and integrand $e^z$, $z=(82-27d+d^3)/80$. Integrate $P\sum_{m=0}^{18}z^m/m!$ termwise (normalized error $\le2(.7)^{19}/19!$), use the same truncation for $e^{.35}$, and compare squares to cubes of the bounds (\texttt{length\_check.py}).
+\end{proof}
+
+\begin{proposition}[A decreasing branch and a tail test]\label{ph:branch}
+For $q=2$, $\phi=p=.2$, $r=1$, $u=e^{8.65}$, both $P_j(x)$ decrease on $x\ge16$, giving a unique crowded root for each bare $x_0\ge16$. If $R_B\ge1.5$, the equal-probability ratio $x_\phi/x_0$ decreases to $R_B$ from above on $x_0\ge100$.
+\end{proposition}
+\begin{proof}
+Set $t=1/x$, $D_j(t)=\int N_j\,dG_x/(1+wM_j)$, $J_j=\int_0^4 s^2|N_j/(1+wM_j)-1|\,ds$. Since $|3/2-y|e^{-y}\le3/2$ ($y\ge0$),
+\[
+ |(\log D_j)'|\le b(t,J_j):=\frac{3k\sqrt t\,J_j/2}{1-kt^{3/2}J_j}
+\]
+when the denominator is positive. Bounding $J_j$ via $1/3$ from $[0,1]$ and $300$ panels $[l,h]$ of width $.01$ on $[1,4]$—with $a(s)=(1+\min(1,s/2))/2$, $z=.01$ on panels meeting $I$ ($0$ else, since capture fraction $(t_{\rm allowed}-b)_+/2\le.01$), and normalized $N_j$ enclosed between
+\[
+ \frac{e^{jL(h)}(1+wM_j(a(l)-z))}{1+wM_j}\quad\text{and}\quad
+ \frac{e^{jL(l)}(1+wM_ja(h)e^{jL(\max(1,l-1))})}{1+wM_j}
+\]
+—gives $J_0<.4$, $J_\phi<1.8$ (degree-$16$ exponentials). The log-odds slope in $t$ is $3/(2t)-\frac32\langle s^2\rangle_{B,t}-(\log D_j)'>0$ for $t\le1/16$; Theorem~\ref{ph:sharp} on $s\ge1$ gives the initial comparison. For $c_1\ge1.5$, let $H_{c_1}(t)$ be crowded log-odds at $t/c_1$ minus bare log-odds at $t$. On $(0,.01]$,
+\[
+ H_{c_1}'\ge\tfrac32(s_-^2-s_+^2/c_1)-b(t,.4)-b(t/c_1,1.8)/c_1>.38
+\]
+(worst at $t=.01,c_1=1.5$); $H_{R_B}(0)=0$ and strict decrease in $c_1$ finish.
+\end{proof}
+
+\subsection{Changing the crowder size}
+
+Let $\langle\cdot\rangle$ denote evaluation at $s=2$ (clamp) or normalized $s^2ds$ on $[1,s_+]$ (closure). Corollary~\ref{ph:titrate} applies with $\bar J=\langle J\rangle$ and $V=r\langle E_\phi S\rangle/\langle E_\phi\rangle$, taking the remote/long-chain limit first.
+
+\begin{theorem}[Both size limits]\label{ph:size}
+Fix $\phi,w>0$, $u=e^{8.65}$, $a=3/2$. As $q\downarrow0$: at fixed free concentration,
+\[
+ \Gamma\sim\frac{(1+w)e^\phi}{1+w\bar J}q^2e^{\phi a/q}
+ \begin{cases}
+ u/(8\phi a),&\text{clamp},\\
+ 1/(4\phi a),&\text{closure},
+ \end{cases}\qquad
+ A_\phi\sim\frac{kue^\phi}{4\phi a}\Bigl(\int_{s_-}^2 s\,ds\Bigr)q^2e^{\phi a/q},
+\]
+whereas at fixed chemical potential $\Gamma\to(1+w)/(1+w\bar J)$. As $q\to\infty$, set $K=3(1+d-s)/4$, $l=3-3s/2$, $K_h=\int hK\,d\mu/2$, $P=1+zJ$, and $(z,\gamma,\delta)=(we^\phi,3,a)$ (fixed free) or $(w,0,-a)$ (fixed chemical potential). Then
+\begin{align*}
+ \Gamma_{\rm lim}&=\frac{\langle P\rangle(1+w)}{(1+z)(1+w\bar J)},\\
+ \log\Gamma&=\log\Gamma_{\rm lim}+\frac\phi q\Bigl[
+ \frac{\langle lP+z(\gamma J-K_h)\rangle}{\langle P\rangle}-\langle l\rangle-\frac{z\delta}{1+z}\Bigr]+O(q^{-2}),
+\end{align*}
+and at fixed free concentration $A_\phi/A_0\to e^{2\phi}/(1-p+pe^\phi)$.
+\end{theorem}
+\begin{proof}
+For $q<2/\sqrt3-1$, $T=0$ (centroid bound). Setting $d=1+q^2y$ gives $L(d)=f-2ay+O(q(y+y^2))$ and $L(d)-f\le-ay/2$ on $0\le y\le1/q$ for small $q$. Dominated convergence with $d\,dd/(2s)$ gives the contact angular layer $h_{\rm edge}e^{\phi f}q^2/(4s\phi a)$ (outside bounded), with $h_{\rm edge}=u$ at the clamp. In closure, the bare radial integral concentrates at $s=1+O(q^2)$ where both layers fit independently and $h_{\rm edge}=1$ (outside loses the radial exponential). Cancelling the far factor yields both formulas. At fixed chemical potential, $c-g\ge c-2f\to\infty$ uniformly. For $A_\phi$, $L(s)=0$ on capture for small $q$, and the angular layer converges a.e.\ to the captured contact value on $(s_-,2)$ and $0$ above $2$ (at fixed finite $x$, the denominator includes both layers near $s=1$, outweighing the bridge numerator as $q\downarrow0$).
+
+For large $q$, each ball at centre $y$ has support $q/2+1/2+y\cdot t+O(q^{-1})$ in direction $t$; cubing the maximum gives first-order volume coefficient $6\times$ mean excess support. For a planar polygon, mean support is perimeter$/8$ (projected width is half the sum of absolute edge projections, each averaging half its length). Subtracting doubled segment perimeter from triangle perimeter gives $c-g=K/q+O(q^{-2})$; also $L(s)=1+l/q+O(q^{-2})$. Expanding the three positive normalizations gives the result.
+\end{proof}
+
+\begin{corollary}[Unequal core and a positive gap]\label{ph:unequal}
+For core diameter $a_c>0$, first-centre distance $b_c=(1+a_c)/2$, hard clearance $d\ge b_c$, and $A=3a_c/(1+a_c)$: at fixed $s$ with allowed contact, an angular interval to contact, and constant weight $h_*>0$ there, the fixed-free $q\downarrow0$ equivalent is
+\[
+ \frac{(1+w)h_*e^\phi}{(1+wJ)4s\phi A}q^2e^{\phi A/q};
+\]
+with a uniform gap $d\ge b_c+\epsilon$ it tends instead to $(1+w)J/(1+wJ)$. For large $q$, the extra insertion-cost coefficient is $6\times$ the spherical mean of $[(a_c-1)/2+b_cn\cdot t-\max(0,se_z\cdot t)]_+$.
+\end{corollary}
+\begin{proof}
+Radii $R$ and $H=(a_c+q)/2$ give normalized lens $(R+H-d)_+^2[d^2+2d(R+H)-3(R-H)^2]/(2dq^3)$ (noncontainment range). At $d=b_c+q^2y$ this is $1+A/q-2Ay+O(q(y+y^2))$, and at $b_c+qx$ its ratio to contact is $(1-x)^2(1+O(qx))$ on $[0,1]$. Triple overlap vanishes for small $q$ by compactness; use Jacobian $d\,dd/(2sb_c)$. A gap kills the second lens for $q\le\epsilon$; large-$q$ uses the two physical radii. Capture and patch-clearance limits must be recomputed if $a_c$ changes.
+\end{proof}
+
+\subsection{Spacing and size tests}
+
+The spacing test uses uniform integral bounds; the size test states its remaining finite cover conditions explicitly.
+
+\begin{theorem}[Shape at fixed size]\label{ph:shape}
+Let $q=2$, $\phi=p=.2$, $r=1$, $u\in\{1,e^{8.65}\}$ (subscripts $0,1$ on $\Gamma$). Set
+\begin{gather*}
+ a=(1+\min(1,s/2))/2,\quad K=I_{\phi,B}+I_{\phi,D},\quad I_b=I_{\phi,B},\quad b_0=I_{0,B},\\
+ N=1+wK,\quad n=1+wa,\quad \omega=w(u-1),\\
+ k_0=(1+wM)/(1+w),\quad H_u=\frac{N+\omega I_b}{n+\omega b_0}.
+\end{gather*}
+With one-sided derivatives at endpoints (last two at $u=e^{8.65}$, $+$ on $[s_-,2]$, $-$ on $[2,s_+]$):
+\begin{align*}
+ &(s+1)M/2-K>1.02sk_0/4 &&(1\le s\le2),\\
+ &sK'<0 &&(2\le s\le3),\\
+ &\pm\bigl[N'-H_un'+\omega(I_b'-H_ub_0')\bigr]>0,\qquad \pm\bigl(\log H_u-\log(N/n)\bigr)'>0.
+\end{align*}
+Hence $\Gamma_0,\Gamma_1$ strictly increase on $[1,2]$, strictly decrease on $[2,4]$, equal $1$ on $[4,\infty)$, and share the unique nonplateau zero of $\log\Gamma$ in $(1.4433521,1.4433522)$. Both $-\log\Gamma_i$ and their difference (enabled minus disabled) have a unique global minimum at $s=2$.
+\end{theorem}
+\begin{proof}
+Here $\Gamma=H_u/k_0$. With $y=d^2/2$, $e=e^{\phi g}$, any piece $P=(2s)^{-1}\int_l^h e\,dy$ satisfies
+\[
+ sP'=\tfrac12\Bigl[e(h)h'-e(l)l'+\int_l^h\phi g_s e\,dy\Bigr]-P
+\]
+($l=\max(1,s-1)^2/2$, $h=(s+1)^2/2$ for $K$; $h=[1+s^2-(s^2+1.490775)/1.4]/2$ for $I_b$). \texttt{spacing\_check.py} verifies the first two inequalities on $80$ equal cells $[A,B]$ per branch: below $2$, $g_s\ge0$ bounds $K$ above by the $B$-integral$/(2A)$ ($25$ trapezoids); above $2$, $K$ is bounded below by the $A$-integral on $[(B-1)^2/2,(A+1)^2/2]$ divided by $2B$ ($16$ midpoints), with $g(s,s-1)=f+L(s-1)-L(s)$ decreasing by lens convexity. For $\int g_s e\,dy$ above $2$, split $d^2=(s-1)^2+4sz$ into $60$ $z$-cells ($dy=2s\,dz$), bounding $g$ above by $g(B,d_0)$ (when feasible) or $f+L(d_0)$ ($d_0=\min d$ in cell), squared disc radius $\le(9-A^2)/4$, and $\cos\alpha\ge(1+d_0^2-B^2)/(2d_0)$ (using $A$ for positive cosine, $B$ for negative in $(s/2)\cot\alpha$; whole disc if $\cos\alpha\le-1$). Calculation~\ref{ph:face} and~\ref{ph:verify} give margins $.026,.057$.
+
+Below $2$, $e(h)=M$, so the first inequality forces $\Gamma_0'>0$ wherever $\Gamma_0\le1.02$ (impossible to cross downward since $\Gamma_0(2)<1.02$). Above $2$, $n$ is constant; beyond $3$, $T=L(s)=0$ and $d$ increases in $s$ per angle, with $\Gamma_0-1\asymp(4-s)^3$ up to $4$. For the last two inequalities, set $H_0=N/n$, $P=I_b/b_0$, $\lambda=(u-1)b_0/[4+a+(u-1)b_0]$, so $H_u=H_0+\lambda(P-H_0)$. On $I$: $1\le H_0<1.125$; $g=f+L(d)-L(s)$ (Calculation~\ref{ph:rational}) gives $1.74<P<2.02$. At fixed fractional $d^2$, $0\le d'\le4/7$ on $[s_-,2]$ and $d'\ge4/(7\cdot1.085)$ on $[2,s_+]$; with $-L'(z)=3(9-z^2)/16$, $P'\ge0$ left and $P'<.08$ right. Also $0\le b_0<.01$, $b_0'>.137$ left, $b_0'<-.111$ right, so $\lambda'>.99$ left and $\lambda'<-.81$ right ($5710<u<5711$). From $K'\le-\phi L'(s)K+M/4$ (left) and $sK'\ge(s+1)M/2-(s-1)M^2/2-M^2$ (right), $H_0'<.16$ left and $H_0'>-.11$ right. Thus $H_0(H_u/H_0)'=\lambda'(P-H_0)+\lambda(P'-PH_0'/H_0)$ is strictly positive left and negative right (same for $H_u'$), forcing corners at $2$ and $s_\pm$ (constant off $I$). Calculation~\ref{ph:verify} locates the zero.
+\end{proof}
+
+\begin{theorem}[Opposite closure signs on the entire size axis]\label{ph:allsizes}
+At $p=\phi=.2$, $u=e^{8.65}$, long-chain closure has $\Gamma<1$ at fixed chemical potential and $\Gamma>1$ at fixed free concentration for all $q>0$. The fixed-free clamp at $s=2$ also has $\Gamma>1$ for all $q>0$.
+\end{theorem}
+\begin{proof}
+Set $X=1/q$, $E=e^{\phi L(s)}$, $Q=\langle E\rangle$, $V=r\langle ES_\phi\rangle/Q$, $a=(1+t)/2$, $b_0=(t-b)_+/2$, $P=(u-1)\langle b_0\rangle$, $H=(4+\bar J)/5$, $V_0=(s_+^3-1)/3$. Integrating $V_0\langle b_0\rangle=\int_1^{1.085}d[(1+d)^2-3.5d^2-.2269375]\,dd/4$ and $V_0\langle a\rangle=V_0-\int_1^2s^2(2-s)\,ds/4$ with $5710<u<5711$ gives
+\[
+ 6.47<P<6.49,\qquad 7.39<\bar J=\langle a\rangle+P<7.40,\qquad H<2.28.
+\]
+Enhancement is equivalent to $V>\bar J+(rM-1)H$.
+
+\emph{Fixed chemical potential.} Let $k=c-f=1.5X+3X^2+X^3$, $F=rM=e^{-\phi k}$. By Lemma~\ref{ph:wall}, at fixed $d$, $g$ is maximized at $s=1+d$ where $g=f+L(d)-L(1+d)$; convexity of $L$ on $[1,\infty)$ gives $\kappa=c-g\ge c-2f+L(2)=:K_0$ ($3X^3$ for $X\le1$, $3X^2+X^3-1$ for $X>1$). On $\mu\le0$ (measure $1/2$), reflecting across $z=0$ shows at least half of the core ball outside $A$ lies in $z\le0$ (disjoint from $B\setminus A$), so $\kappa\ge k/2$ and rear poses lose $\ge(1-\sqrt F)/2\ge(1-F)/4$. Since $a$ increases and $E$ decreases, $\langle Ea\rangle/Q\le\langle a\rangle$; with $\mathbb E_b$ tilted by $b_0$,
+\[
+ V\le\langle a\rangle-\tfrac14(1-F)+Pe^{-\phi K_0}\mathbb E_b E/Q.
+\]
+We claim $e^{-\phi K_0}\mathbb E_b E/Q\le1-.32(1-F)$. For $X\ge.92$, $K_0\ge3(.92)^3$, $L(s_-)\le.06$, $Q\ge1$, giving $<.64$. For $0<X\le.92$, all spacings lie in lens range; comparing $s^2b_0$ to a triangle on $[s_-,s_+]$ peaked at $2$ (ratio increasing on each side, $\propto s(s+s_-)$ and $s(s-.715)$) gives $\mathbb E_bs\ge(s_-+2+s_+)/3$, while $\langle s\rangle=(s_+^4-1)/(4V_0)<1.666$, so $\mathbb E_bs-\langle s\rangle>.33$; also $\langle s^3\rangle=(s_+^3+1)/2$ gives $\mathbb E_bs^3-\langle s^3\rangle<4.04$. Expanding $L$ yields $\langle L\rangle-\mathbb E_bL\ge.495X+.99X^2-1.55X^3$, with capture oscillation $\le1.5X(1+2X)(s_+-s_-)<.71X$. By Jensen and the tilted-variance bound, $\log Q\ge\phi\langle L\rangle$ and $\log\mathbb E_bE\le\phi\mathbb E_bL+\phi^2(.71X)^2/8$, hence
+\[
+ \log(e^{-\phi K_0}\mathbb E_bE/Q)\le-.099X-.195X^2-.29X^3\le-.32\phi k.
+\]
+Concavity $F^{.32}\le1-.32(1-F)$ and $.25+.32P>H$ prove suppression.
+
+\emph{Fixed free concentration.} We need $V/M>H+(\bar J-H)/M\le2.28+5.12/M$. Since dangling fraction $>.74$ and $G\ge f+L(1.085)$ in capture, $V/M\ge.74+6.47e^{\phi L(1.085)}/Q$:
+\begin{itemize}
+\item $q\ge1$: $L(1.085)\ge.915^2f$, $Q\le M$, $\phi f\le.5\implies e^{\phi L(1.085)}/Q>.92$ ($M\ge e^{.2}$);
+\item $.5\le q\le1$: $L(1.085)\ge.83^2f$, $\phi f\le.8\implies e^{\phi L(1.085)}/Q>.77$ ($M\ge e^{.5}$);
+\item $.154\le q\le.5$: $e^{\phi L(1.085)}>1.4$, $M<8.6$, chord bound $Q\le1+\frac{q(1+q)^2(M-1)}{V_0}(\frac13+\frac1{24f})<2.12$ ($M\ge e^{.8}$).
+\end{itemize}
+For $q<.154$, let $Y=\int_1^{1+q}e^{\phi L(d)}d\,dd$: $T=0$, $Q\le1+(1+q)Y/V_0<1+.43Y$, $M>8.5$. Retaining $e^{\phi L(d)}-1$ on the allowed dangling square $1\le s,d\le1+q$ (measure $s\,ds\,d\,dd/2$; replace negative term by $0$ if $Y<.167$) gives
+\[
+ V/M\ge.74+\frac{6.47+Y(Y-.167)/5.38}{1+.43Y}>3
+\]
+(positive quadratic, negative discriminant). For the clamp, $S_\phi\ge MJ$ and $J>1$.
+\end{proof}
+
+\begin{calculation}[Six chemical-potential brackets]\label{ph:brackets}
+At the clamp ($\phi=.2$, $u=e^{8.65}$), each row brackets at least one fixed-chemical-potential crossing:
+\[
+\begin{array}{c|cc}
+ p&q_{\rm left}&q_{\rm right}\\\hline
+ .05&6.356&6.887\\
+ .10&3.983&4.067\\
+ .20&2.4987&2.5132\\
+ .30&1.8899&1.8950\\
+ .50&1.3034&1.3045\\
+ .80&.8512&.8516
+\end{array}
+\]
+\end{calculation}
+\begin{proof}
+Evaluate $e^{-\phi c}S_\phi-J+(1-e^{-\phi(c-f)})(1+p(J-1))$ (same sign as $\Gamma-1$) via Calculation~\ref{ph:verify} ($64$ capture, $300$ complement cells; \texttt{chemical\_check.py}): upper bound $<0$ left, lower bound $>0$ right; integrals vary continuously in $q>0$ by local domination.
+\end{proof}
+
+\begin{proposition}[Conditional size tests with analytic tails]\label{ph:curve}
+Let $\phi=.2$, $u=e^{8.65}$, $X=1/q$ (primes $=d/dX$). At fixed chemical potential, set $F=e^{-\phi(c-f)}$, $V=e^{-\phi c}\langle E_\phi S\rangle/\langle E_\phi\rangle$, and at the clamp $H=(J-V)/(1-F)$, $p_*=(H-1)/(J-1)$ (for $0<p<1$, $\Gamma>1\iff p>p_*$). Consider the cover conditions:
+\begin{enumerate}
+\item At the clamp, $V'/F'>H$ on $[.004,6.6]$ and $V'/F'\le1+.00716(J-1)$ on $[0,.004]$.
+\item At fixed free concentration ($p=.2$), $\Gamma'>0$ on $[0,67]$ (clamp) and $[0,1/.015]$ (closure).
+\end{enumerate}
+Condition~1 implies a unique transversal clamp crossing in $q$ for every $.0072\le p<1$ ($\Gamma>1$ above it). Condition~2 implies strict decrease of $\Gamma$ in $q$ and enhancement at every $q>0$ for both clamp and closure.
+\end{proposition}
+\begin{proof}
+Subtract $1$ in Corollary~\ref{ph:titrate} and factor $p(1-F)$ (neutral at $p=0$; at saturation $V/(JF)>1$ since $g>f$ near the forward pole). Now $H'>0\iff V'/F'>H$, and Cauchy's MVT bounds $H$ near $0$ by $V'/F'$. For $X\ge6.6$, $T=0$, $H<J$, and
+\[
+ V'/F'=\int h\bigl(1-L_X/(c-f)'\bigr)e^{\phi L(d)}\,\frac{d\mu}2\ge J
+\]
+since $L_X=\frac32[(1-x)(1-3x)-qx(1-x^2)]$ ($x=X(d-1)\le1$, $0$ else) satisfies $x<1/3$, $\phi L\ge.95$, $L_X\le1.5$, $(c-f)'>167$ where $L_X>0$. Thus $p_*$ strictly increases on $[.004,\infty)$ to $1$.
+
+For closure at $p=.2$ ($w=1/4$), panel integration gives $\bar J>7$; for $X\ge2$, $c-g\ge19$ and branchwise differentiation gives $J(s)\le J(2)<57$, so
+\[
+ (1+w)(1+57we^{-3.8})<1.649<2.75=1+7w,
+\]
+proving suppression at $p=.2$. At $w=4$, the left side exceeds $1+7w$ by $1140e^{-3.8}-24>1.50$, so that comparison gives no sign there. At $X=0$ the chemical-potential limit is $1$.
+
+For the fixed-free tail, set $z=\phi f\ge20.2$, $Y_1=\int_0^1(1+qx)e^{\phi L(1+qx)}q\,dx$. Using $L\ge f(1-2x)$ gives $Y_1/(qe^z)\ge(1-e^{-2z})/(2z)$ (so $Y_1>2\cdot10^5$, minimal at $q=.015$). At fixed $q$, $L(1+qx)=(1-x)^2(f+x/2)$, so differentiating in the layer variable $x$ on $0\le x\le1/2$ gives
+\[
+ -\partial_x[\phi L(1+qx)]=\phi(1-x)(2f-\tfrac12+\tfrac32 x)\ge\phi(f-\tfrac14)=z-.05>z-.1.
+\]
+Hence the tail $x\in[1/2,1]$ is $\le e^{-(z-.1)/2}$ and the layer mean of $x$ is $\le1.015[(z-.1)^{-2}+e^{-(z-.1)/2}]/(Y_1/(qe^z))<.104$. Returning to the fixed-distance partial derivative $L_X$ (with $L_X\ge1.5(1-4x)-.6q$ and $L_X\in[-.51,1.5]$), the layer mean of $L_X$ exceeds $.86$.
+
+In closure, bound weight $\propto he^{\phi(L(s)+L(d))}s\,ds\,d\,dd$ gives $Y_1^2$ from both layers, against $\le(3.2+1.7+.32u)Y_1+310$ elsewhere (outside $d$-layer: $d$-mass $<3.2$; outside $s$-layer: $s$-mass $<1.7+.32u$ on capture; outside both: $2\int_1^{s_+}s^2J(s)\,ds<310$). Thus the bound-weighted mean of $L_X(s)+L_X(d)$ exceeds $(1.72-.0051)/1.01>1.5$. In $(\log\Gamma)'$, the bound fraction multiplies $1.5$ plus this mean minus the bare mean of $L_X(s)$ ($\le1.5$), and exceeds the remote fraction (bound integral $\ge MY_1^2/2$ vs.\ bare $\le3M$). At the clamp the whole layer is captured (weight $uY_1$ vs.\ $\le4$ off it), with bound fraction again exceeding remote. Hence $\Gamma'>0$ on the tails; Theorem~\ref{ph:size}'s fixed-free limits exceed $1$ ($\bar J>1$).
+\end{proof}
+
+To replicate the remaining size covers, work in units of $q$ (radius $(1+X)/2$, sides $X(s,1,d)$, $v'=\pi/6$): $G_X=(3G-\sum zA_{Xz}/v')/(1+X)$ (unscaled $z$; right limit at $X=0$ with offsets scaled by $X$). Split $s^2/2$ at $s_\pm,2$ and $d^2/2$ at the capture edge (joint measure $d(s^2/2)\,d(d^2/2)/2$), bounding over every whole cell and both sides of corners.
+
+\subsection{Comparison with a prescribed geometry}
+
+\begin{proposition}[Strict concavity of the length comparison]\label{ph:rods}
+In the prescribed geometry, place beads at $(m,0,0)$ and $(0,m,2)$ ($m\in\mathbb Z$) and a core at $(0,0,1)$, with release $G_H$ in crowder units relative to the two separate strings and isolated core. For the prescribed coefficient $2.2$, subtracting the zero-loading balance gives
+\[
+ 2.2\log(\ell_\phi/\ell_0)=\phi G_H,\qquad R_H=\ell_\phi/\ell_0=e^{\phi G_H/2.2}.
+\]
+At $q\in\{2,4\}$, $.2\le p\le.5$, $0\le\phi\le.2$, $D=\log(R_B/R_H)$ is strictly concave with at most one positive zero; an interior sign change occurs iff
+\[
+ \frac{\langle e^{.2G}\rangle_{\rm cap}/R_H(.2)^{3/2}-1}{e^{.2f}-1}
+ <p<\frac{\langle G\rangle_{\rm cap}-1.5G_H/2.2}{f}.
+\]
+\end{proposition}
+\begin{proof}
+With $p_\phi=pe^{\phi f}/(1-p+pe^{\phi f})\in[.2,.8]$ and $e^{\phi G}$-tilted capture,
+\[
+ 1.5D'=\langle G\rangle_{\rm tilted}-fp_\phi-1.5G_H/2.2,\qquad
+ 1.5D''=\operatorname{Var}_{\rm tilted}G-f^2p_\phi(1-p_\phi).
+\]
+Since $f+L(1.085)\le G\le2f+L(s_-)$, midrange second-moment bounds give $\operatorname{Var}_{\rm tilted}G\le.121,.215<.16f^2$, so $D''<0$. With $D(0)=0$, an interior root holds iff $D'(0)>0$ and $D(.2)<0$.
+\end{proof}
+
+\begin{calculation}[Endpoint comparison]\label{ph:percent}
+For $q\in\{2,4\}$ and $0\le\phi\le.2$, $D$ increases at $p=.2$ and decreases at $p=.5$, so the largest $|R_B/R_H-1|$ occurs at $\phi=.2$.
+\end{calculation}
+\begin{proof}
+Bounds $4.1<G_H<4.24$ ($q=2$) and $3.29<G_H<3.39$ ($q=4$) suffice: use $G\ge f+L(1.085)$ and $p_\phi\le p_{.2}$ for $D'>0$ at $p=.2$, and $D'(0)<0$ with concavity at $p=.5$ ($G\le3.5$ at $q=2$ by Calculation~\ref{ph:rational}; at $q=4$ the lens lies in radius $2.57$ about the core, giving $G\le2f+(2.57^3-2.5^3)/8<2.92$).
+
+For direct enclosures, take vertical half-widths $\sqrt{[R^2-y^2-\operatorname{dist}(x,\mathbb Z)^2]_+}$ (first string), $\sqrt{[R^2-x^2-y^2]_+}$ (core), and $x\leftrightarrow y$ (second string), defining intervals $I_1,I_c,I_2$ centred at $0,1,2$. Integrate $(|I_1\cap I_2|+|I_c\cap(I_1\cup I_2)|)/v$ over $[-R,R]^2$ (zero outside), bounding each width independently (monotone). \texttt{length\_check.py} uses mesh $1/400$ aligned at half-integers, outward integer roots at $1/(400\cdot10^5)$, and $3.14159<\pi<3.14160$, proving both $G_H$ brackets. Finer capture estimates integrate $d\,dd\,s\,ds/2$ on $1\le d\le1.085$, $3.5d^2+.2269375\le s^2\le(1+d)^2$ in horizontal $d$-strips and fractional $s^2$ (exact cubic strip masses), extending $G$ past $s=1+d$ by $f+L(d)$ to preserve Lemma~\ref{ph:wall}'s monotonicities.
+\end{proof}
+
+\subsection{Numerical supplement}
+At $p=\phi=.2$, $r=1$, $q=2$, Gauss--Legendre quadrature ($64\times128$ nodes per smooth part, split as in Calculation~\ref{ph:face}) on Proposition~\ref{ph:gauss}'s three panels gives $\Gamma_\infty\simeq1.30905579$ (enabled) and $1.00366227$ (disabled), with enabled coefficients $(Q_{e,0},Q_{e,\phi},Q_{H,0},Q_{H,\phi})\simeq(2.68798804,3.21363356,6.12494247,9.58581828)$. Bisecting $P_\phi=P_0$ with the exact open tail estimates a $1\%$ onset near $x_0=124.23251$ on the decreasing branch.
+
+For $100(R_B/R_H-1)$ at $\phi=.2$, $6000\times2000$ capture cells and $48000$ or $24000$ subdivisions per positive axis give estimated ranges (pending full outward endpoint verification):
+\[
+\begin{array}{c|cc}
+ p&q=2&q=4\\\hline
+ .2&[2.530899,2.533865]&[1.847352,1.851315]\\
+ .5&[-4.703020,-4.700263]&[-3.798189,-3.794445]
+\end{array}
+\]
+For the first comparison alone ($q=2,p=.2$), taking $n=24000$ per diameter and rounding slice half-widths upward in units of $1/(1000n)$ at minimum cell distances gives quadrant upper sum $S=60870804008247744$ in units of $1/(1000n^3)$ (\texttt{fine.py}). Four quadrants and $v=4\pi/3$ give
+\[
+ G_H\le\frac{3S}{1000n^3\pi}<4.204813085022,\qquad
+ 100\bigl(1.50267494808e^{-4.204813085022/11}-1\bigr)>2.53059
+\]
+(using Calculation~\ref{ph:rational}'s lower bound and degree-$15$ alternating exponential series), verifying the strict $>2.53\%$ comparison separately.

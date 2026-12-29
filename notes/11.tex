@@ -1,0 +1,102 @@
+\section{Capture scales and numerical comparisons}
+Compute capture and supply comparisons from restricted partition sums. The numerical checks propagate the stated inputs and do not bound pose or model error.
+
+\begin{proposition}[Local adsorption, return and growth]\label{calc:loop}
+Let $K_b$ be one-end first-contact association volume, $c_f$ free number concentration, $B(r)\ge0$ integrable second-contact weight relative to the first, and $p$ a chain displacement density with finite overlap integral. For equivalent distinguishable ends with disjoint assignments, the conditional odds and weight relative to free protein are
+\[
+ O=\int B(r)p(r)\,dr,\qquad W=2c_f K_b O.
+\]
+For mutually exclusive alternatives sharing a dangling reference, bridge probability given adsorption is $\sum O_i/(1+\sum O_i)$.
+\end{proposition}
+\begin{proof}
+Condition on adsorption, then displacement, and sum disjoint weights; thus every $-\log O_i$ may be positive while $\sum O_i/(1+\sum O_i)>1/2$. Patch cutoff $r_c$ and rigid arms $d_1,d_2$ force $|r|\le 2r_c+d_1+d_2$ ($2.17$ for $.685$ and $.4$), whereas harmonic springs admit every finite stretch on a positive-measure set.
+
+For Gaussian ring increments of unconditional mean-square displacement $L_K L$, complementary arcs multiply densities, giving per-coordinate conditional variance $s^2=L_K L(1-L/L_{\rm tot})/3$. With $V=\int B$, $1-e^{-x}\le x$ yields
+\[
+ 0\le Vp(0)-O\le\frac{p(0)}{2s^2}\int|r|^2 B(r)\,dr,
+\]
+and for $s^2,c_fK_bV>0$ the point approximation
+\[
+ -\log W\simeq\tfrac32\log(L/L_K)+\tfrac32\log(1-L/L_{\rm tot})
+ -\log\bigl[2c_fK_bV(3/(2\pi L_K^2))^{3/2}\bigr].
+\]
+In a periodic box of side $H$, Fourier summation replaces $p(0)$ by $H^{-3}\sum_{k\in\mathbb Z^3}\exp(-2\pi^2s^2|k|^2/H^2)\allowbreak\to H^{-3}$ as $s/H\to\infty$ (dominated convergence). Neither a minimum cost nor an amplitude for a self-avoiding ring follows from the exponent alone.
+
+For a restricted ladder with factors $aJ_0$, $aJ^{(1)}_{m_2}$, and independent growth factors $aJ^{(\infty)}_{m_i}$ ($a=c_f z_{\rm site}X$, site volume $z_{\rm site}$, dimensionless insertion ratio $X$),
+\[
+ W_n=a^n J_0(J^{(1)}_{m_2})^{1_{n\ge2}}\prod_{i=3}^n J^{(\infty)}_{m_i}
+\]
+(absent factors omitted). For $n\ge2$, one more step multiplies by $\lambda=a\sum_m J^{(\infty)}_m$, giving local growth threshold $c_f=1/(z_{\rm site}X\sum J^{(\infty)})$ (positive finite sum, stated memory truncation, unrestricted next spacing). Re-applying a crowding credit to already reweighted factors double-counts it: for DNA regions $D_1,D_2$ with core union $C$ on $D_1$, expanding $(D_1\cup C)\cap D_2$ gives extra pairing release $|(C\cap D_2)\setminus D_1|$, so insertion-then-pairing and pairing-then-insertion agree by telescoping union volumes.
+\end{proof}
+
+\begin{lemma}[Stiffness and the observation window]\label{calc:stiff}
+Unit tangents with correlation $e^{-|x-y|/L_p}$ have mean-square end distance $2\int_0^L(L-t)e^{-t/L_p}\,dt=2L_p[L-L_p(1-e^{-L/L_p})]$. On a window with positive densities $p_i$ and finite integrable weights $F_0,F_1>0$, if $p_2/p_1$ increases then $(\int p_i F_1)/(\int p_i F_0)$ increases with $i$ when $F_1/F_0$ increases, and reverses when $F_1/F_0$ decreases.
+\end{lemma}
+\begin{proof}
+Normalizing $p_1F_0$ writes the difference as $\operatorname{Cov}(F_1/F_0,p_2/p_1)/\mathbb E(p_2/p_1)$; twice the covariance is the expected difference product of independent copies, strictly signed when $F_1/F_0$ is strictly monotone and $p_2/p_1$ varies on positive measure. A window straddling an interior extremum (e.g.\ $[1,2.085]$ around $2$) requires separate analysis; $L_p$ alone gives no likelihood-ratio order.
+\end{proof}
+
+\begin{calculation}[A distance-dependent patch]\label{calc:patch}
+\emph{Numerical comparison.}
+In Note~7's units, use the shifted well of Jung, Sadeghi and Ha (2024, Table~1, Eqs.~1--2): for $t\in[.6,.685]$, $z=(.535/t)^6$, $z_c=(.535/.685)^6$,
+\[
+ k(t)=\exp\bigl[-116(z^2-z-z_c^2+z_c)\bigr]
+\]
+(minimum energy at $z=1/2$), and $k=1$ outside capture. From $t^2=1.4d^2+.56-.4s^2$ and $d^2=1+s^2-2s\mu$, $s^2ds\,|d\mu|/2=td\,dt\,dd/.8$ on $1\le d\le t+.4$ (other triangle inequality inactive). At $q=2$, $f=7/4$, $L(d)=(6+d)(3-d)^2/16$, and the core covers the DNA lens (Note~7), so the one-end long-chain correction at loading $j$ is
+\[
+ \frac{w}{1+we^{jf}}\int_{.6}^{.685}\frac{t(k(t)-1)}{.8}
+ \int_1^{t+.4}d\,e^{j(f+L(d))}\,dd\,dt.
+\]
+At $w=1/4$, adding the $j=0,.2$ values to $(2.642155,3.170406)$ and dividing their ratio by $3.213634/2.687988$ gives $\approx1.0465$ vs.\ $1.3091$ for constant $e^{8.65}$ in capture. The correction uses $k-1$ (the pose is already in the one-end integral); the absolute bridge sector uses $k$.
+\end{calculation}
+
+\begin{calculation}[Supply and neighbouring beads]\label{calc:controls}
+\emph{Numerical comparison.}
+In Note~10's contact comparison at $q=2$: admissible fraction ratio $\approx.68317009/.75$; conditional mean releases $2.01703,1.88803$; conditional exponentials at $\phi=.2$ are $1.49895,1.45944$. For unloaded far occupancy $p=w/(1+w)$, $A+Bw=0\iff p=-A/(B-A)$. For derivative and finite change, the supplied allowances yield:
+\[
+ \begin{array}{c|c|c}
+ (A,B)&\text{allowance/coeff.}&p\\\hline
+ (-.050725,.117511)&.000003&(.30149,.30153)\\
+ (-.004953,.035987)&.0000003&(.12097,.12099)
+ \end{array}
+\]
+Both signs are preserved; these empirical allowances cover coefficient variation only.
+
+At the height-$2$ clamp, substituting the rounded inputs below into Note~10's last formula at $w=1/4$, $h=e^{8.65}$ ($\Gamma_{\rm on}$) and $h=1$ ($\Gamma_{\rm off}$) gives residuals $<.00001$:
+\[
+\begin{array}{lrrrrr}
+ &U&V&W&\Gamma_{\rm on}&\Gamma_{\rm off}\\ \hline
+ \text{Isolated}&1.473653471&.017667785&1.419067549&1.61733&1.01333\\
+ \text{Transparent neighbours}&.738797533&.017667785&.709533774&1.67714&1.00997\\
+ \text{Opaque neighbours}&.801601637&.018649134&.770265716&1.74461&1.01048
+\end{array}
+\]
+No quadrature bound follows from the rounding test, and $\Gamma_{\rm off}$ has no secondary capture energy.
+\end{calculation}
+
+\begin{calculation}[Partner screening and register]\label{calc:screen}
+\emph{Numerical comparison.}
+With $P,H,G$ of Note~10 at $D=2.2$, deterministic angular integration gives full slopes $.30159801645$ ($q=1$) and $.01915491473$ ($q=4$), with empirical allowances $2.04\cdot10^{-9}$ and $6.031\cdot10^{-8}$, both exceeding earlier upper estimates $.301461111$ and $.019135305$ (earlier random-integration intervals are unsuitable as bounds). At $q=1$ (half-widths refer to $G$):
+\[
+\begin{array}{rrrr}
+D&P&H&G\\ \hline
+1.85000&.00633636&-.00568994&.00064642\pm.00000505\\
+1.85625&.00580297&-.00625501&-.00045204\pm.00000458
+\end{array}
+\]
+At $D=1.8$, $q=1.1875,1.21875$ give $[.00088933,.00089542]$ and $[-.00005744,-.00005216]$. Confirmed opposite signs imply an interior zero by continuity; these intervals combine scrambled integration variation and empirical resolution changes, so bias is uncertified and neither uniqueness nor an exact crossing follows.
+
+At $q=1.125$, $D=1.810,1.850$: cylinder $(.00176547,\allowbreak-.00437546)$, additive $(.00146461,\allowbreak-.00497068)$, beaded $(.00165674,\allowbreak-.00450520)$ (all signs match). At $q=1.1875$ (units $10^{-6}/\phi$), $D=1.90,2.05$ give $e=H_{\rm cyl}-H_{\rm bead}=123.786,\allowbreak-20.518$, $h=-74.753,\allowbreak-41.051$, $e+h=49.033,\allowbreak-61.569$: $|e|-|e+h|$ changes sign, and the smaller correction is $\approx.55$ of the larger, failing a fourfold separation criterion.
+\end{calculation}
+
+\begin{calculation}[Finite density and alternative anchors]\label{calc:models}
+\emph{Numerical comparison.}
+In Note~9's four-sum insertion model, a positive $\phi^2$ coefficient implies enhancement over ideal for small $\phi>0$ (dividing by $\phi^2$). Supplied indicative intervals for clamp and long-chain closure are
+\[
+ [2.0703,3.3394],\ [.1690,2.3873]\quad(q=2),\qquad
+ [1.0118,1.6962],\ [.0362,1.2873]\quad(q=4);
+\]
+representative $2.72$ gives $.1088$ at $\phi=.2$ before unknown remainder, vs.\ White Bear~I $.13783\pm.00494$ and pressure substitution $.65677$ (distinct approximations).
+
+Moving $B$ to height $12$ in Note~9's triangles (keeping $C$ fixed) factors the far sum into $B$ and $AC$. At $\alpha=1$, adding competing edges shifts the normalized interaction from $1.51233$ to $1.064202$ ($60^\circ$) and $1.49897$ to $1.048485$ ($90^\circ$), log ratios $\approx-.35143,-.35743$; since enabled masks change with the edges, this does not isolate a bare excluded-volume change.
+\end{calculation}

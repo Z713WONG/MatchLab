@@ -1,0 +1,174 @@
+\section{Partner redistribution on finite networks}
+Compare edge loss with the maximum and mean total-variation change of labelled partner laws.
+
+Use the matching law, budget, and paired experiment of Note~1; a single treatment uses one gain vector. Set $\epsilon=-\log q$. At vertex $i$, let $\pi_i$ be the law on incident edges plus vacancy, and set
+\[
+ D_i=\tfrac12\|\pi_i'-\pi_i\|_1,\qquad M=\max_i D_i,\qquad
+ D=|V|^{-1}\sum_i D_i.
+\]
+At degree $2$, the three coordinate changes sum to $0$, so one sign occurs at most once and $D_i=\|\pi_i'-\pi_i\|_\infty$.
+
+\begin{example}[Six vertices without a common rotation]\label{net:six}
+On edges $(03,04,05,12,13)$, start at $1$ and set
+\[
+ X=(L,H,L,L,H),\quad Y=(H,L,L,H,L),\quad L=1+t,\quad H=1+3t+t^2,\quad t>0,
+\]
+with $B\ge H+L$ and $q=1/H$. Vertex $0$ has unique degree $3$ and $3$ is its unique degree-$2$ neighbour, fixing edge $03$. Matchings have size $\le2$; choosing at both centres except the forbidden pair through $3$ gives common coefficients
+\[
+ 1,\qquad 2H+3L,\qquad (H+2L)(H+L)-HL.
+\]
+At edge $12$, the numerators are $L(1+H+2L)$ and $H(1+H+2L)$. With common total $Z$, multiplying $4/11-p_X$, $p_Y-4/11$, and $m_X-15/11$ by $11Z/t$ yields
+\[
+ 9+26t+21t^2+4t^3,\qquad 79+128t+56t^2+7t^3,\qquad 90+139t+56t^2+7t^3.
+\]
+The gap $t(t+2)(t+1)(t+4)/Z\to1$ as $t\to\infty$. At $t=1$, it is $3/7$ with size law $(1,16,53)/70$.
+\end{example}
+
+\begin{lemma}[Directional control]\label{net:control}
+For $h\ge0\ge l$, define $T=T(h,l)\ge1$ by
+\[
+ (T-1)(1-e^{-h}/T)=B(1-e^{-(h-l)/2})^2,
+\]
+and set $P=T(\epsilon,0)$, $N=T(0,-\epsilon)$, $S=T(\epsilon,-\epsilon)$. For log-odds change $R$,
+\[
+\begin{array}{c|cc}
+ &R&D_i\\ \hline
+ 0\to X&[-2\log N,\epsilon+2\log P]&\le\tanh((\epsilon+\log(PN))/4)\\
+ X\to Y&|R|\le\epsilon+2\log S&\le\tanh((\epsilon+\log S)/2).
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+For residual vacancy probabilities $x,y$ (reciprocals of Note~1's ratios) under log gains in $[l,h]$, we show $y/x\le T$ at calls missing an incident edge. The left side of the defining equation increases strictly for $T>1$; ignore $h=l=0$. Set $U=Te^h$, $d=1-1/U$, $v=e^{-(h-l)/2}$. Induct on residual size: by induction on grandchildren, a child reciprocal $a_i$ becomes at most $1+U(a_i-1)$, hence
+\[
+ \frac{1}{x}-\frac{T}{y}\le 1-T+\sum_i w_i\left(\frac{1}{a_i}-\frac{v^2}{a_i-d}\right)
+ \le 1-T+\frac{B(1-v)^2}{d}=0,
+\]
+since $((1-v)a_i-d)^2\ge0$ (including leaf children). Reverse for lower bounds. By Note~1, edge odds equal $w_e$ times two residual vacancies; site masses are $1$ and $w_{ij}x(j,G-i)$. Mass multipliers in $[A,C]$ shift any event's odds by at most $C/A$ via conditional averaging, and log-odds shift $r$ moves probability by at most $\tanh(|r|/4)$ (logistic difference maximizes at opposite logits). Applying this to the event of increasing categories proves the table.
+
+Under uniform log gain $h$, $D_i\le\tanh(h/4)$ independently of $B$: in Note~2's event-odds cross products, swapping the alternating component through site $i$ (guaranteed to exist for distinct categories) is an involution exchanging membership, with weight ratio bounded in log magnitude by $h$. Two contiguous constant-gain blocks on a cycle likewise give $3\epsilon$, as a path meets at most three runs.
+\end{proof}
+
+\begin{theorem}[Nonlinear limits]\label{net:limit}
+Take suprema over finite instances first. As $B\to\infty$, $\epsilon\to0$, $c=\epsilon\sqrt B$, the suprema of $D,M$, and designated loss (single) or gap (paired) differ by $o(1)$ from
+\[
+ F_j(c)=\frac{c}{\sqrt{j^2+c^2}},\qquad j=4\ \text{(single)},\quad j=2\ \text{(paired)},
+\]
+asymptotic to $c/j$ as $c\to0$ and $1-j^2/(2c^2)$ as $c\to\infty$. The absolute edge log-odds envelope is $4\operatorname{arsinh}(c/j)+o(1)$, relatively accurate also near $0$.
+\end{theorem}
+\begin{proof}
+For right side $A$ in Lemma~\ref{net:control}, comparing $T$ and $Te^h$ against the $h=0$ equation at fixed $A$ brackets $\log T\in[2\operatorname{arsinh}(\sqrt A/2)-h,\,2\operatorname{arsinh}(\sqrt A/2)]$. Replacing $1-e^{-x}$ by $x$ costs at most $2x$ by log-differentiation, so
+\[
+ \log P,\log N=2\operatorname{arsinh}(c/4)+O(\epsilon),\qquad
+ \log S=2\operatorname{arsinh}(c/2)+O(\epsilon).
+\]
+Apply Lemma~\ref{net:control}; an $O(\epsilon)$ shift inside $\tanh$ incurs relative $o(1)$ deficit error since $(\log(1-\tanh))'$ is bounded.
+
+On an alternating ring of $m$ cells, set $z=\sqrt{ab}$, $\delta=\tfrac12\log(a/b)$, $\cosh\theta=\cosh\delta+1/(2z)$. Note~1's eigenvalues are $ze^{\pm\theta}$; log-differentiating $2z^m\cosh(m\theta)$ in $\log z,\delta$ yields vacancy $f$ and contrast $H=p_a-p_b$:
+\[
+ f=\frac{\tanh(m\theta)}{2z\sinh\theta},\qquad
+ H=\frac{\sinh\delta}{\sinh\theta}\tanh(m\theta),\qquad 2p_a=1-f+H.
+\]
+Put $d=\epsilon^2/(1+\epsilon)$, $s=e^d$, $r=e^{(\epsilon-d)/2}$. For single treatment take $(B/(sr),B/(sr^2))\to(B/r,B)$: legal gains amounting to rotation plus common scaling $sr>1$, giving both aggregate increases by Note~2 (and uniform gain $sr$ gives the identical final histogram). For paired treatments use Note~1's four-run rings with $W=Bq$ and levels $(B/r^2,B)$. At each fixed parameter pair, long-run limits replace $\tanh(m\theta)$ by $1$; strict mean gain follows from $f<f_0$ and straddling from the estimates below. Choosing length per parameter makes all errors arbitrarily small relative to the target scales, without using rotated rings as pairs.
+
+In both cases $|\delta|=(\epsilon-d)/j$ and $z/B\to1$. From
+\[
+ \sinh^2\theta=\sinh^2\delta+\frac{\cosh\delta}{z}+\frac{1}{4z^2},
+\]
+the long-ring contrast magnitude is $y/\sqrt{1+y^2}$ with $y=\sqrt z|\sinh\delta|/\sqrt{\cosh\delta+1/(4z)}\sim c/j$. Using $2zf\sinh\theta=1$, vacancy change is $O((\epsilon+c^2)/\sqrt B)=o(c)$ at small $c$, while $f=O(1/(c\sqrt B))=o(c^{-2})$ at large $c$. Opposite contrasts thus match all occupancy, TV, and tail limits. Logits of $(1-f\pm|H|)/2$ give the log-odds envelope (derivative $4$ near $1/2$, vacancy bound at saturation). For a finite single ring with $m/\sqrt B\to\rho$ and $c\to c_0>0$, the same identity multiplies $F_4(c_0)$ by $\tanh(\rho\sqrt{1+(c_0/4)^2})$.
+\end{proof}
+
+Given only baseline, graph, target, budget, and final histogram, the worst conditional absolute minimax risk for $p_e$ is $F_2(c)/2+o(1)$ (midpoint of feasible range, paired upper bound, and Note~1's triangle inequality). Adding common log perturbations of size $\le a$ to both assignments shifts each matching log weight by $\le\nu a$ ($\nu$ maximum matching size), bounding both the count-law TV and the change in paired site TV by $2\tanh(\nu a/2)$.
+
+\subsection{A site, a mean and a separating example}
+\begin{theorem}[The interface alternative]\label{net:site}
+Among paired uniform-start two-level even rings, the supremum of $M$ is unattained and equals
+\[
+ \max(J_B(q),V_B),\qquad V_B=\frac{2B(1-q)}{1+2B(1+q)}.
+\]
+The first term wins or ties iff $q\ge(4B+3)/(16B^2-4B)$.
+\end{theorem}
+\begin{proof}
+Let Note~1's positive period matrix have trace $Z$ and determinant $H$ (activity product). Positive discriminant gives
+\[
+ \eta=\sqrt{1-4H/Z^2}\in(0,1),\qquad \lambda_\pm=\frac{Z(1\pm\eta)}{2}.
+\]
+Differentiating $m^{-1}\log(\lambda_+^m+\lambda_-^m)$ in $\log w_i$ as $m\to\infty$ gives the infinite marginal $\widehat p_i=\partial_{\log w_i}\log\lambda_+$; since $\lambda_+\lambda_-=H$, $\partial_{\log w_i}\log\lambda_-=1-\widehat p_i$, hence
+\[
+ p_i=\frac{1-\eta}{2}+\eta\widehat p_i.
+\]
+Equal counts and gain multisets make $\eta$ common, scaling vacancy and all differences by $\eta$.
+
+For levels $a=bq,b\le B$, set $\Delta=b-a$, $R=\sqrt{1+2(a+b)+\Delta^2}$, and $l,h=(R-1\mp\Delta)/2$. Directional masses $x=w/(1+x')$ preserve $[l,h]$ since $l(1+h)=a,h(1+l)=b$. Since $\log(1+x)$ contracts in $\log(1+x')$ by at most $b/(1+b)$ and $x\in[0,b]$ after one step, boundary effects vanish and site masses are $(1,x,y)$ from two rays. Edge probabilities span $[l/R,h/R]$ and vacancies span $[1/(1+2h),1/(1+2l)]$. Dividing by $b$ shows both widths increase with $b$, giving $\max(J_B(q),V_B)$ at $b=B$, strictly reduced by $\eta$. Squaring the comparison yields $16ab-4(a+b)-3\ge0$ at $b=B$.
+
+Note~1's rings approach $J_B(q)$ in bulk. At site $0$, both rays start low in $X$ and high in $Y$, alternating for $\ge2n$ steps, so limiting masses are $(l,l)$ and $(h,h)$ (recomputed at actual levels). The vacancy gap approaches $V_B$ within $4\log(1+B)(B/(1+B))^{2n-1}$ by contraction and unit log-derivative bound on vacancy. Choosing levels then $n$ as in Note~1 approaches either width (and mean $J_B(q)$, as seam sites vanish). At $B=1,q=1/2$, the squared widths are $1/17$ and $1/16$.
+\end{proof}
+
+\begin{theorem}[A graph beating every two-level even ring]\label{net:triangle}
+At $B=4,q=1/100$, there is an admissible $9004$-vertex graph with $D>0.8101$, whereas paired two-level even rings satisfy $D<0.8100$.
+\end{theorem}
+\begin{proof}
+Take a path $K$ on $1,\ldots,4$ with weights $(2k,k,k)$, $k=10^{-7}$, and attach identical rooted pieces by weight-$d$ edges ($d=k/3$) at $1$ and $3$, swapping treatments between pieces. With piece polynomials $A_i$ and root-deleted polynomials $C_i$, the total polynomial is
+\[
+ P_K A_1A_2+zd(1+2kz)(C_1A_2+C_2A_1)+(zd)^2 P_{K-1-3}C_1C_2,
+\]
+symmetric in $(1,2)$ since $P_{K-1}=P_{K-3}=1+2kz$, proving $P_X=P_Y$.
+
+Each piece is a chain of $1500$ triangles $(r,c,l)$ linking consecutive roots $r$ by weight $d$, with the first root attached to $K$; path and link weights start at half. On $(rc,cl,rl)$ set $H=4(1-10^{-6})$, $h=H/(1+q)$, $s=1+10^{-7}$, and
+\[
+ w_0=q(h,H,h),\qquad X=(h,H,qsh),\qquad Y=(qsh,qsH,h).
+\]
+Gains are legal with equal global multisets; budgets hold at roots ($h(1+qs)+2d<4$) and other triangle vertices (omitting one edge). Path weights distinguish attachments $1,3$, and the two pieces differ in high-edge count, excluding any weighted isomorphism.
+
+On an isolated triangle, $v(w)=w/(1+\sum w)$ gives
+\[
+ v_{rl}(X)<.005<.035<v_{rl}(0)<.036<.78<v_{rl}(Y),\quad
+ \sum v(0)<.11,\quad \min_{X,Y}\sum v>.8,
+\]
+and for $u=v(Y)-v(X)$, $\sum_{i<j}(|u_i|+|u_j|+|u_i+u_j|)/6>.81049$. Conditional on neither external root link being occupied (failure probability $\le2d$), the local law is isolated. Thus the first $rl$ straddles, $m$ rises even with all baseline links and path edges (total expectation $\le3000d+4k$), $Z$ grows termwise, and $D\ge9000(.81049-4d)/9004>.8101$.
+
+For paired rings, Theorem~\ref{net:site}'s factor $\eta<1$ reduces to infinite repetitions. If high level $b\le2.1$, common vacancy is $\ge1/(1+2b)$, giving TV $<.808$. The remaining rectangle $2.1\le b\le4$, $.01\le a/b\le1$ is certified by \texttt{ring\_bound.py}: enumerate $2m$-letter windows over $\{0,1\}^2$ (one bit per bath), initialize $1+x\in[1,1+b_{\max}]$ at both ends, propagate inward $m$ steps via $1+w/(1+x)$ with outward interval rounding, and bound $(1,x,y)$ monotonically to get $t_i$, the maximum upper minus opposite lower over both directions and three coordinates. For any potential $\phi_i$, telescoping bounds every periodic average by
+\[
+ \max_i\Bigl(t_i+\max_{j:\ i\to j}\phi_j-\phi_i\Bigr),
+\]
+where $i\to j$ shifts one letter. Starting at $\phi\equiv0$, iteratively average $\phi_i$ with $t_i+\max_j\phi_j$ (rounding down and subtracting the max) for up to $64$ steps and $m\le4$ before bisecting a rectangle. Outward rounding on a $10^{-8}$ grid keeps products $\le9\cdot10^{16}$ and potential oscillation $\le64\cdot10^8$ (within signed $64$-bit range). All $28$ accepted rectangles have bound $\le80999763/10^8$, without assuming potential convergence.
+\end{proof}
+
+\subsection{Forcing disagreement after relabelling}
+\begin{theorem}[Two bounds under a mismatch floor]\label{net:mismatch}
+Fix $c\to c_0\in(0,\infty)$ in Theorem~\ref{net:limit} and write $J(x)=F_2(x)$. On strict paired two-level even rings, require minimum unequal edge fraction $\ge\delta$ over rotations and reflections. Let $D_*$ be the supremum of limiting means along such sequences, and $D_{\rm sim}$ the same with designated gap $\to J(c_0)$. For $0<\delta\le1/4$,
+\[
+ J((1-2\delta)c_0)\le D_{\rm sim}\le D_*\le J((1-\delta)c_0),
+\]
+with the upper bound valid for every feasible $\delta\in[0,1]$.
+\end{theorem}
+\begin{proof}
+Bound infinite repetitions along a maximizing subsequence. If $\epsilon\sqrt W\to0$ (common baseline $W$), apply Lemma~\ref{net:control} at budget $\max(1,We^\epsilon)$. Otherwise pass to $L=\sqrt W\to\infty$, $\epsilon L\to c'\in(0,c_0]$. For log gains $h_i$, write
+\[
+ f_{i+1}=1+We^{h_i}/f_i,\qquad f_i=L\exp((-1)^i\phi_i).
+\]
+By Theorem~\ref{net:site}, periodic messages are $\Theta(L)$, so at even $i$ two steps give uniformly
+\[
+ \phi_{i+2}=\phi_i+h_{i+1}-h_i-\frac{2\sinh\phi_i}{L}+O(L^{-2}).
+\]
+Similarly $g_i=1+w_i/g_{i+1}=L\exp(-(-1)^i\psi_i)$ satisfies the reversed two-step recurrence from $i+2$ to $i$ (shifting by $1$ alters staggered variables by $O(1/L)$). Since $p_i/(1-p_i)=w_i/(f_ig_{i+1})$, the contrast is $\tanh((\phi+\psi)/2)+O(1/L)$ and vacancies are $O(1/L)$.
+
+On coordinate $i/L$ with piecewise forcing $a=L(h_{i+1}-h_i)/2$ per two-edge interval, the unique periodic solution of $\phi'=a-\sinh\phi$ (flow preserves a bounded interval and contracts by $e^{-t}$) approximates $\phi_i$ uniformly to $O(1/L)$ by geometric summation of $O(L^{-2})$ step errors, independently of period; $\psi$ solves the reversed ODE. Replace $a$ by averages on even blocks of length $O(\sqrt L)\to\infty$ (repeating the period to avoid remainders): the error has a periodic primitive of size $O(1/\sqrt L)$ vanishing at block ends, and subtracting it from the solution difference yields uniform $O(1/\sqrt L)$ error.
+
+Set $S[a]=\tanh((\phi[a]+\psi[a])/2)$. Comparison preserves order; for pointwise max/min forcings, $w=\phi_{\max}-\phi_{\min}\ge0$ satisfies $w'\le|a_X-a_Y|-2\sinh(w/2)$, hence $w/2\le\phi[|a_X-a_Y|/2]$ (and likewise for $\psi$). Since centering maximizes $\tanh$ differences, site TV is $\le S[|a_X-a_Y|/2]+o(1)$. For $a\ge0$, $\phi,\psi\ge0$, averaging gives $\sinh\overline\phi\le\overline a$ by convexity (likewise $\overline\psi$), and Jensen for $\tanh$ gives $\overline{S[a]}\le\overline a/\sqrt{1+\overline a^2}$.
+
+In each block of length $\ell$, let $\sigma$ be the mean of $(-1)^{i+1}$ times the $\pm1$-coded gain bit, so $a=L(h_{\rm high}-h_{\rm low})\sigma/2$. Shifting the second staggered sequence by $1$ alters its block mean by $\le2/\ell$, and staggered bits disagree precisely where original bits agree under that shift. Hence the average of $|\sigma_X-\sigma_Y|/2$ is $\le1-\delta+o(1)$, giving $D_*\le J((1-\delta)c_0)$.
+
+For the lower bound, take rational $\nu\downarrow\delta$ and a periodic list of block lengths $\lfloor1/\nu\rfloor,\lceil1/\nu\rceil$ averaging $1/\nu$. Use $K$ blocks ($n$ cells total) plus one inserted run of $o(n)$ cells of length $\gg L\log L$, keeping $K/n\ge\delta$. In each ordinary block place one reversed cell uniformly at random except at the last position, independently. Ordinary cells are (low, high) in $X$ and reversed in $Y$, with the paired levels of Theorem~\ref{net:limit}. Fix $\nu$, then diagonalize with $n$ large relative to $L$ and the insertion.
+
+Let $A$ be the set of reversed cells (none adjacent). Odd rotations compare identical background phases: each two-edge defect overlaps at most one shifted defect in at most one edge, so $\ge2K$ edges differ. A cell-preserving reflection costs $4(K-|A\cap rA|)$ edges. By block independence, $\le2$ fixed points, and Cauchy--Schwarz, $E|A\cap rA|\le2+\sum_{\rm blocks}(\text{length}-1)^{-1}\le2+0.4K$ for $\nu$ near $\delta$ (including $\delta=1/4$ by mixing lengths $3,4$). Changing one choice alters $|A\cap rA|$ by $\le4$, so bounded differences gives $\Pr(|A\cap rA|>K/2)\le\exp[-2(0.1K-2)^2/(16K)]$; a union bound over $n$ reflections yields an admissible choice. Opposite-phase maps differ on fraction $\ge1-2K/n$.
+
+Away from the insertion, block averages tend to $\pm(1-2\nu)$. Contraction yields the constant-field solution outside $O(L\log L)$ buffers and full contrast at the insertion midpoint. The finite correction $\eta\to1$ since $\lambda_-/\lambda_+=\prod_i(1-1/f_i)\le e^{-\Omega(n/L)}$ (derivative of the fractional linear period map at its positive eigenline). At bulk sites, incident masses divided by $L$ tend to $e^{\pm\phi}$ with $\sinh\phi=\pm(1-2\nu)c_0/2$, so scaled vacancy tends to $1/(2\cosh\phi)<1/2$ (baseline $1/2$) and stays uniformly bounded on buffers, giving strict mean growth. The insertion gives straddling at its central low edge with limiting gap $J(c_0)$; count equality follows from Note~1 and $Z$ growth from strict gains.
+\end{proof}
+
+\begin{corollary}[Trivial automorphisms]\label{net:rigid}
+On general graphs, even normalized mean absolute log-gain disagreement minimized over automorphisms can tend to $1$ while both responses tend to $J(c_0)$.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{net:triangle}'s swap construction, replace each chain by an alternating even ring rooted at $0$ with single leaves at $1,3$. Use Theorem~\ref{net:limit}'s paired levels, halving baseline and final ring weights incident at $0,1,3$; give all added edges gain $e^{\epsilon/2}$ and final weight $1$, except central path weights $(2,1,1)$. Budgets hold for large $B$. Attachment vertices have distinct degrees; cycles are intrinsic with fixed roots, and reflection through $0$ fails to preserve $\{1,3\}$ for even lengths $\ge8$, fixing every vertex. Count equality follows from the swap identity. Taking long rings at each parameter, conditioning outside unmodified segments and using site contraction preserves all limiting densities and deep target probabilities. Diagonalization preserves strict signs, with $Z$ growth termwise. All but boundedly many edges have log-gain difference $\epsilon-d$, yielding $1$ after dividing by $\epsilon$. Allowing maps with vanishing adjacency-error fraction would change this test.
+\end{proof}

@@ -1,0 +1,114 @@
+\section{Three sites and the limits of product weights}
+Compare total bridge formation with occupancy of a specified pair. The quadratic sign test assumes the stated enclosures of the pose integrals.
+
+\subsection{Counting poses}
+In bead-diameter units, set $A=0$, $B=(0,0,2)$, and $C=(\sqrt3,0,1)$ ($60^\circ$) or $(2,0,0)$ ($90^\circ$). A molecule anchored at $i$ along unit $n$ has unit core at $i+n$ and inner/outer patches at $.6n,1.4n$ (inner-patch anchor). Capture of $k$ at separation $d=|k-i|$ requires the outer patch within $.685$ of $k$:
+\[
+ n\cdot(k-i)/d\ge(d^2+1.4^2-.685^2)/(2.8d).
+\]
+All pairwise distances are $\ge2$ (no DNA--core penetration); distinct cores require centre distance $\ge1$. Capture occurs on all three sides at $60^\circ$ and only on $AB,AC$ at $90^\circ$. At $d=2$ the two caps at an anchor are disjoint ($5.490775/5.6>\cos(\pi/6)$).
+
+Use product solid angle $d\mu=d(\cos\theta)\,d\varphi/(4\pi)$ per molecule, weights $w=1/4$ per molecule, $u=e^{8.65}$ per bridge, $\alpha>0$ per occupied $C$, and weight $1/2$ per directed bridge chart (both anchors equally weighted). Exclude singleton poses capturing an enabled vacant neighbour; a blocked neighbour gives no bonus. At loading $j\in\{0,1/5\}$ and crowder diameter $2$ ($R=3/2$), the fixed-free ideal factor (including isolated-core credit) for three DNA beads and $m$ cores is
+\[
+ F=e^{jG},\qquad
+ G=\frac{(3+m)4\pi R^3/3-|\bigcup B_R|}{4\pi/3}.
+\]
+In the Voronoi cell of centre $c_i$, the ball radius along $n$ is
+\[
+ \rho_i(n)=\min\Bigl(R,\min_{(c_k-c_i)\cdot n>0}
+ \frac{|c_k-c_i|^2}{2(c_k-c_i)\cdot n}\Bigr)
+\]
+(empty inner minimum $=\infty$), so $|\bigcup B_R|=\sum_i(4\pi/3)\int\rho_i^3\,d\mu$. Bisectors, capture circles, and collision boundaries are null by slicing.
+
+\begin{proposition}[Spectator polynomial]\label{pose:poly}
+Let $I_i,J_{is},T_3$ be integrals of $F$ for $1,2,3$ anchored cores with hard exclusions (before singleton capture masks), $X_{ik}$ ($Y_{ik;s}$) the restriction of $I_i$ ($J_{is}$) to capture of $k$, and $E=F$ with no cores. Set
+\[
+ x=\tfrac12 wu(X_{AB}+X_{BA}),\qquad
+ y=\tfrac12 w^2u(Y_{AB;C}+Y_{BA;C}).
+\]
+For $k=2$ ($60^\circ$) and $k=1$ ($90^\circ$) competing bridges, the $AB$-bridge, other-bridge, and unbridged masses are
+\[
+ P=x+\alpha y,\qquad Q=k\alpha(x+y),\qquad L=l+\alpha v.
+\]
+\end{proposition}
+\begin{proof}
+A matching has at most one edge, with the third site empty or singly occupied. Symmetry ($S_3$ at $60^\circ$, $B\leftrightarrow C$ at $90^\circ$) preserves measure and weights; competitors occupy $C$, yielding $P,Q$. For the eight unbridged states, let $S_i$ be $wI_i$ minus enabled vacant-cap integrals, and $D_{is}$ be $w^2J_{is}$ minus both caps to the remaining site when enabled, restoring their intersection once. Then
+\[
+ l=E+S_A+S_B+D_{AB},\qquad v=S_C+D_{AC}+D_{BC}+w^3T_3.
+\]
+At $60^\circ$ each double term is $w^2(J-2Y+\Delta)$ with $0\le\Delta\le f^2\sup F$ ($f$ the single-cap fraction); at $90^\circ$ only $BC$ needs the add-back. On an enabled side at $j=0$, conditional on the first core's distance $r\in[1,3]$ (density $r/4$) to the second anchor, the allowed fraction is $\min(1,1/2+r/4)$, giving $J_{AB}=1-\int_1^2(1/2-r/4)(r/4)\,dr=23/24$. A remote independent third site multiplies near and far sums equally (cancelling in their ratio); disabling its binding while keeping its bead retains its excluded volume.
+\end{proof}
+
+\begin{theorem}[Conditional response intervals]\label{pose:boxes}
+Assume the following closed enclosures of $(x,y,l,v)$ in units of $10^{-6}$, padding each nonzero entry outward by $10^{-6}$ (unloaded row, then loaded; omitted endpoint equals its partner):
+\[
+\begin{array}{c|rrrr}
+ & x&y&l&v\\ \hline
+60&13921669&3249732:3249749&1549005:1549011&373620:377886\\
+ &33978927:33979021&12139849:12149318&2491919:2492543&911209:951840\\
+90&13921669&3480417&1551972&380049:383416\\
+ &31258507:31258590&11836011:11841662&2317017:2317450&843627:874496
+\end{array}
+\]
+With $Z=P+Q+L$, $p=P/Z$, $t=(P+Q)/Z$: $\Delta t>0$ on $(0,\infty)$; at $60^\circ$, $\Delta p<0$ strictly between two simple roots in $(.22125,.22605)$ and $(.6667,.68325)$; at $90^\circ$, $\Delta p>0$ on $(0,\infty)$. At $\alpha=2/5$, $10^6\Delta p$, $10^6\Delta t$, and the critical $u$-multiplier $\eta_*$ satisfy
+\[
+\begin{array}{c|ccc}
+ &10^6\Delta p&10^6\Delta t&\eta_*\\ \hline
+60&[-2492,-2292]&[18843,19116]&(.7873,.8033)\\
+90&[5235,5455]&[23343,23624]&(1.5211,1.5446).
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Write $(X,Y,L',V)$ for loaded and $(x,y,l,v)$ for unloaded entries, and set
+\[
+ a=Xl-xL',\quad b=Xv+Yl-xV-yL',\quad c=Yv-yV,\quad d=k(Xy-xY).
+\]
+Scaling $u\mapsto\eta u$ ($\eta>0$) gives cross numerator of $\Delta p$, divided by $\eta$, as $a+b\alpha+c\alpha^2+\eta d\alpha(1-\alpha)$. For $\Delta t$, omit $d$ and replace $(Y,y)$ by $(Y+k(X+Y),y+k(x+y))$ in $b,c$. The share change has sign $d(1-\alpha)$, vanishing at $\alpha=1$ (share $1/(1+k)$); as $\alpha\downarrow0$, $\Delta p$ and $\Delta t$ share the same positive limit.
+
+At $\eta=1$, let $P_*(\alpha)=a+(b+d)\alpha+(c-d)\alpha^2$. The exact tests in \texttt{pose\_boxes.py} verify at all $2^8$ corners of each box:
+\begin{itemize}
+\item all three $\Delta t$-coefficients are $>0$ and $d<0$;
+\item at $60^\circ$, $c-d>0$ and the signs at the four bracket points are $+,-,-,+$ in order;
+\item at $90^\circ$, $a,c-d>0$ and either $b+d\ge0$ or $(b+d)^2<4a(c-d)$, so $P_*(\alpha)>0$ for $\alpha>0$.
+\end{itemize}
+In normalized box coordinates $s_i\in[0,1]$, multiaffinity gives
+\[
+ P_*(\alpha)=\sum_{\nu\in\{0,1\}^8}P_{*,\nu}(\alpha)
+ \prod_{\nu_i=1}s_i\prod_{\nu_i=0}(1-s_i),
+\]
+and likewise for each coefficient, propagating corner signs to the whole box; two sign changes exhaust a quadratic. At $\alpha=2/5$, $\Delta p<0$ iff $\eta>\eta_*=(25a+10b+4c)/(-6d)$. Each of $\eta_*$, $\Delta p$, $\Delta t$ is linear-fractional $(A+Bs)/(C+Ds)$ ($C+Ds>0$) in every coordinate $s$, hence monotone in each coordinate and extremized at corners. Membership of the physical integrals in the boxes is a separate hypothesis.
+
+For full-weight charts ($\eta=2$), the same four signs hold at $(.087,.090,.855,.867)$ and $(.205,.211,.681,.695)$. With at most one molecule ($y=D_{is}=T_3=0$), $p=t/(1+k\alpha)$ and the target test is linear. Removing $BC$ at $60^\circ$ sets $k=1$ and reopens its singleton masks. The extra boxes \texttt{cap60}, \texttt{cap90}, \texttt{deleted} in \texttt{pose\_boxes.py} yield positive formation coefficients and positive target numerator (nonnegative coefficients with $a>0$, or negative discriminant with $a>0$), so neither intervention reverses under its boxes.
+\end{proof}
+The boxes are assumptions on integrated masses. Enclosing the integrals directly uses cosine--azimuth cells with interval-tested masks (zero lower weight on undecided cells, full upper weight) and clipped Voronoi radii ($R$ whenever competing bisectors clear the ball); continuity off null boundaries and boundedness give convergence, without certifying any finite mesh.
+
+\begin{theorem}[Factorization and protection]\label{pose:factor}
+Suppose conditional on shared variables $s$, compatible bridge poses integrate independently with single weights $\zeta_e(s)$ relative to a positive empty state. A product matching law holds iff
+\[
+ E_\varnothing\prod_{e\in M}\zeta_e=\prod_{e\in M}E_\varnothing\zeta_e
+\]
+for every matching $M$ with $|M|\ge2$. If relative masses have form $e^{\theta_j(M)}\prod_{e\in M}z_{je}$ ($z_{je}>0$, $|\theta_1-\theta_0|\le\eta$), tilting the true initial law by $\prod(z_{1e}/z_{0e})$ predicts edge log-odds multipliers within $2\eta$.
+\end{theorem}
+\begin{proof}
+Integrating against $E_\varnothing$ fixes activities from singletons, after which the displayed identities suffice. Pairwise checks fail for three compatible edges with factors $1+aU,1+aV,1+aUV$ ($U,V$ independent fair signs, $0<a<1$), whose triple mean is $1+a^3$. For protection, the odds multiplier is the ratio of conditional mean tilts given presence vs.\ absence, each shifted by at most $e^{\pm\eta}$; replacing the true baseline by a product law when $\theta_0\ne0$ loses this bound.
+\end{proof}
+
+\begin{example}[Collision control]\label{pose:collision}
+In an ideal bath with fixed background $B$, if all bridges coexist in every pose without other interactions, adding core $C$ excludes at most $|C\setminus B|$ new volume (other cores only shrink this set), so its conditional insertion weight is at least the isolated value; averaging over configurations without it bounds the odds below by the isolated value (equality at $j=0$). Clashes break this: let the target have weight $1$ and a competitor have two poses of weights $10,1$, the first clashing with the target. Multiplying the target and second pose by $r=e^{1/5}$ and the first by $e$ lowers odds from $2/12$ to $r(1+r)/(1+10e+r)<1/6$ ($r<5/4$, $e>2$).
+\end{example}
+
+\clearpage
+\begin{proposition}[Second-order insertion]\label{pose:density}
+In crowder diameters, set $v=\pi/6$ and
+\[
+ I(A,B)=v^{-2}\int_{A\times B}1_{\{|x-y|<1\}}\,dx\,dy.
+\]
+For a homogeneous hard-sphere gas at density $\phi/v$ with pair density $(\phi/v)^2(1_{\{|x-y|\ge1\}}+O(\phi))$ and third factorial moment $O(\phi^3)$ on the bounded regions used, the excess over ideal log association at fixed poses has quadratic coefficient
+\[
+ e(C,D)=\tfrac12 I(P,P)-I(C\setminus D,D\setminus C),\qquad P=C\cap D.
+\]
+\end{proposition}
+\begin{proof}
+Two-point inclusion--exclusion bounds void probability up to the third factorial moment divided by $6$; expanding $-\log$ cancels the ideal $\phi^2$ term and leaves $\phi|A|/v+\tfrac12\phi^2 I(A,A)+O(\phi^3)$. Summing separate costs minus union cost and using bilinearity gives $e(C,D)$. Under uniform remainders, integrating then taking logs yields the unloaded sector mean of $e$, and the corresponding signed sum for four partition sums. Since the two terms compete, a positive quadratic coefficient alone does not fix the sign at $\phi=1/5$.
+\end{proof}

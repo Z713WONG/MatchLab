@@ -1,0 +1,161 @@
+\section{Perfect matchings and oscillatory wall losses}
+
+We identify the dominant class at zero monomer activity and test interval widths when the leading wall correction oscillates.
+
+\subsection{Curvature at zero monomer activity}
+
+On $\mathbb Z$, assign positive bond weights $k_j$ to finitely many positive distances $j\in S$ with $\gcd S=1$, $r=\max S$, and monomer activity $m$. A cut state $x\in\{0,1\}^r$ records reserved vertices among the next $r$ sites. The transfer $T(m)$ sums valid choices at the current site (skip if $x_0=1$; else leave a monomer or start a bond to an available site), so products enumerate matchings and traces count rings of length $>2r$. Set $f(m)=\log\operatorname{spr}T(m)$.
+
+\begin{theorem}[The central communicating class]\label{ex:central}
+At $m=0$, the positive spectral radius of $T(0)$ is simple, its negative is the only other eigenvalue of equal modulus, and both Perron vectors are positive at the empty state. Hence $f(m)$ continues analytically through $m=0$ with $f'(0)>0$.
+\end{theorem}
+\begin{proof}
+The longest bond or forced shift always applies $gx=(x_1,\dots,x_{r-1},1-x_0)$, with $g^r$ bit complementation. A shorter bond $j$ flips $00\mapsto 11$ at $(0,j)$ before $g$; undoing $g$ via $2r-1$ steps and conjugating by $g^r$ gives the reverse. Thus even walks implement the complemented exchange $(00\leftrightarrow 11,\ 01,10\text{ fixed})$ at $(0,j)$, and $g$-conjugation rotates it around $\mathbb Z/r\mathbb Z$ (turning into a plain exchange when one endpoint wraps).
+
+Since $\gcd S=1$, the index graph mod $r$ is connected. Complementing selected coordinates makes a spanning tree of exchanges plain, generating all permutations; any remaining complemented exchange then produces a two-bit flip, giving transitivity at fixed parity and one class overall since $g$ flips parity. All exchanges can be made plain iff lifted index signs flip under every shift in $S$ (including $r$ for wrapping), which forces sign change $-1$ per unit shift—precisely the all-odd case. Complementing odd coordinates then turns exchanges into permutations and $g$ into cyclic shift plus complementation; even-walk classes are indexed by the count $q$ of new ones, with a step swapping $q\leftrightarrow r-q$ and the empty class being $q=(r\pm 1)/2$. In both cases the empty class has period $2$, since every step flips original parity and $j$-bond tilings give returns of length $2j$ for all $j\in S$.
+
+In the all-odd case, set $d=q-(r-1)/2=\sum_i(-1)^i x_i$. Take two walks of even length $b>2r$ with boundary charges $(d,1-d)$, $d\notin\{0,1\}$, and superimpose their matchings in two colors. Discrepancies in boundary reservations pair via alternating paths. On each boundary, assign index $i$ sign $(-1)^i$ if reserved only by walk 1, and $-(-1)^i$ if only by walk 2; each boundary has sign sum $2d-1$. Because bonds flip parity, colors alternate, and left (right) reservations omit (contribute) their color, same-side paths join opposite signs and through paths join equal signs. Switching colors on $-d$ negative through paths (if $d<0$) or $d-1$ positive ones (if $d>1$) yields two central walks of unchanged weight product, with multiplicity $\le 2^{2r}$ from the boundary paths.
+
+The union still contains $\ge 3$ disjoint through paths, so no interior even cut can have walk 1 empty and walk 2 empty one step later (at most one edge could cross the first cut into the next site). In independent central walks, that consecutive-empty event has uniformly positive conditional probability in each fixed long even block given its endpoints (by period $2$ and finiteness of states), so avoiding it costs $O(e^{-cb})$ ($c>0$). Total central-pair weight is $O(\rho_0^{2b})$ (central radius $\rho_0$), while closed walks at fixed states of charge $d$ weigh $\ge c'\rho_d^{2b}$ by irreducibility; bounded multiplicity forces $\rho_d<\rho_0$. Since walks are reversible, no interclass terms exist.
+
+Simplicity and Perron theory yield the analytic branch agreeing with $f(m)$ for $m>0$. A monomer maps empty to empty with derivative $1$, so positive Perron pairing at empty gives $f'(0)>0$.
+\end{proof}
+
+\begin{theorem}[Generic ordinary curvature]\label{ex:curv}
+If $|S|\ge 2$, then $f''(0)\ne 0$ for almost every positive weight vector. For $r=2$, $f''(0)<0$ always. For $r\ge 3$ with $k_r=1$ and $k_j=\delta a_j$ ($a_j>0$, $j<r$), we have $f''(0)\ge c/\delta$ for small $\delta>0$ along all directions in the all-odd case and generic directions in the mixed case. For $|S|=1$, $f''(0)=0$.
+\end{theorem}
+\begin{proof}
+Set $B=T^{2r}$. At $m=0$,
+\[
+ B=I+\delta K+O(\delta^2),\qquad B_m=V+O(\delta),
+\]
+where inserting one short bond or monomer among $2r$ longest steps makes $K$ the symmetric matrix of the $a_j$-weighted exchanges from Theorem~\ref{ex:central} (irreducible on each even-walk class, singletons separate) and $V$ the sum of single-bit flips; both commute with $g$.
+
+At $m=0$, let $\beta=e^{2rf(0)}$, $\Pi$ its rank-$2$ projection in $B$, and $S_0=(\beta I-B)^{-1}(I-\Pi)$ on the complement (zero on $\operatorname{ran}\Pi$). On both central blocks, $\beta=1+\delta\kappa+O(\delta^2)$ where $\kappa>0$ is the top eigenvalue of $K$ there. Normalize left/right Perron vectors $u,v$ of $T$ by $uv=\|v\|_2=1$; their $\delta\to 0$ limits are transposes, positive on the central blocks and zero elsewhere (as $K$ is symmetric and $g$ swaps the two blocks isometrically). Differentiating along the simple branch of $T$ (with $(I-\Pi)v'=S_0B_mv$ and $uB_m\Pi=\beta'u$) gives
+\[
+ \beta'=uB_mv,\qquad \beta''=uB_{mm}v+2uB_mS_0B_mv.
+\]
+
+On central blocks, $\delta S_0$ converges to the positive semidefinite pseudoinverse of $\kappa I-K$. For all-odd $S$ with $r\ge 3$, $V$ links a central state to an outer count, where $S_0\ge 0$ entrywise with diagonal $\ge(\beta-1)^{-1}$ (since $B\ge I$), giving $\liminf\delta\beta''>0$. For mixed $S$ with $r\ge 3$, only central blocks exist. By $\gcd S=1$, some $j\in S\setminus\{r,r/2\}$ contributes to row sums a constant plus $\pm(-1)^{x_i+x_{i+j\bmod r}}/2$ over distinct unordered pairs; character orthogonality under uniform bits makes $K$'s row sums nonconstant outside a proper linear subspace of directions. If $Vv_0$ lay in the top eigenspace of $K$, $g$-invariance would make $Vv_0\propto v_0$, contradicting that $V$ is irreducible with uniform Perron vector. Thus $\liminf\delta\beta''>0$ again; since $\beta'$ is bounded, $f''(0)\ge c/\delta$.
+
+For $S=\{1,2\}$ with weights $(A,B_0)$ and state order $00,01,10,11$,
+\[
+ T=\begin{pmatrix}m&B_0&A&0\\0&0&m&B_0\\1&0&0&0\\0&0&1&0\end{pmatrix},\qquad
+ \lambda^4-A\lambda^2-B_0^2=m\lambda(\lambda^2+B_0).
+\]
+Setting $y=\log(\lambda/\sqrt{B_0})$ gives $m=2\sqrt{B_0}\sinh y-A/(2\sqrt{B_0}\cosh y)$; at $m=0$, $y>0$, $m_y>0$, and $m_{yy}=4\sqrt{B_0}\sinh y/\cosh^2y>0$, so $f''(0)<0$. For $S=\{1\}$, $\log((m+\sqrt{m^2+4k_1})/2)$ has zero second derivative at $m=0$. Analyticity (Theorem~\ref{ex:central}) makes the zero set of a nonidentity null via regular derivative charts.
+\end{proof}
+
+\begin{proposition}[Alternating monomers near opposite limits]\label{ex:corner}
+Take finitely many positive even and odd bond lengths (at least one of each parity) and alternating monomers $M,N$. Let $\varphi$ be the log partition per two sites, and define $f$ as above from the even lengths divided by $2g$ (where $g$ is the gcd of the halved even lengths), keeping their weights. Then
+\[
+ \varphi_{NN}\longrightarrow f''(0),\qquad \varphi_{MM}\longrightarrow 0\qquad (M\to\infty,\ N\downarrow 0).
+\]
+\end{proposition}
+\begin{proof}
+Set $p=1/M$, $c=2\sum_{j\text{ odd}}k_j$, and $u=N+cp$. Divide out $M$ per high site. On a large ring, take the full coefficient in commuting square-zero variables $x_i$ on low sites, with factors $1+Nx_i$, $1+k_{ij}x_ix_j$ on low sites/bonds, and sum over high-high matchings weighted by $p^2k_{hj}$. Each unused high vertex contributes $1+p\sum_i k_{hi}x_i$. Extracting $\prod_i(1+pk_{hi}x_i)$ at every high vertex and multiplying its residual by $\prod_i(1-pk_{hi}x_i)$ shifts the low monomer to $u$, while every nontrivial residual choice carries $p^2$ (linear terms cancel at unused sites). Scheduling each residual monomial at its earliest site yields a finite signed period transfer $A(0,u)+p^2C(p,u)$ with polynomial entries whose large traces—hence nonzero eigenvalues with multiplicities—match the physical normalized ones.
+
+At $p=0$, the $g$th power is $T(u)^{\otimes g}$ (one step per low residue) with a draining triangular nilpotent extension for unused slots. Set $\lambda(u)=e^{f(u)}$. By bit-parity conjugation, the two extreme eigenvalues of $T(u)$ are $\lambda(u)$ and $-\lambda(-u)$ with analytic projections, and $\lambda(-u)/\lambda(u)=1-2f'(0)u+O(u^2)$, separating $\lambda(u)^g$ by $\ge c_0|u|$ from all others for small complex $u\ne 0$. Tensor projections are bounded (including the nilpotent extension), so on a circle of radius $\propto |u|$ the resolvent is $O(1/|u|)$. Perturbing by $O(p^2)$ yields the selected root
+\[
+ \lambda(u)^g+p^2b(p,u)+O(|p|^4/|u|),
+\]
+where the contour remainder integrates two powers of $|u|$ against three inverse powers. For real $u\ge cp>0$, the same estimate around other product clusters preserves strict leading modulus. Thus $\varphi-\log M=f(u)+p^2\tilde b(p,u)+O(p^4/u)$. Cauchy estimates on discs of radii $\propto p,u$ bound two $N$-derivatives of the remainder by $O(p^4/u^3)=O(p)$, and two applications of $\partial_M=-p^2(\partial_p+c\partial_u)$ also vanish, giving both limits.
+\end{proof}
+
+\subsection{Testing wins without choosing their competitors}
+
+Consider a connected periodic matching strip of finite width and range, positive ordinary activities, and one driven edge per cell of activity $as$ or $aqs$ ($a>0$, $0<q<1$, $0\le s\le 1$). Two jointly stationary inputs share scale $s$ and are scored by summed partner TV (unordered partner pairs with parallels merged, plus half vacancy differences). Let $H$ be the global optimum over laws and scale, and for complementary inputs let $J$ be the alternating score, $J^*=\max_s J$, $A$ the total excess over alternation at one repeated bit, $C_n$ the score at uniform spacing $n$ of repeated bits, and $G_n=A-n(C_n-J)$.
+
+Storing future reservations gives a block transfer (length $>2\times\text{range}$) obeying $w_j\le T_{ij}\le Cw_j$ on compact parameter boxes, where $w_j$ sums terminal crossing sets yielding $j$. For future likelihoods $h_j$, conditional rows dominate $C^{-1}$ times the law $\propto w_jh_j$. Iteration and reversal give geometric forgetting; normalized rows have exponentially small diameter and bounded pre-normalization sum ratios, so a long product contracts on a small complex tube around the simplex. Cauchy estimates yield analytic signed probabilities and exponential variation with fixed derivatives.
+
+\begin{lemma}[Localization at a true win]\label{ex:win}
+If $C_n=H$ at some scale and $n\ge 2$, then at that scale
+\[
+ G_n-G_{n+1}\le H-J\le G_{n-1}-G_n,\qquad H-J=O(\theta^n),\quad A=O(n\theta^n),\quad \theta<1.
+\]
+Near a threshold $Q$ where a selected alternating maximizing branch has $A$ crossing zero with nonzero derivative, every win on the positive side has $|q-Q|=O(n\theta^n)$ and scale exponentially close to the set of alternating maximizers at $Q$. Both sides have exponential localization when the alternating maximum at $Q$ is a unique smooth interior point with strictly negative scale curvature and all alternating ties identically tied nearby.
+\end{lemma}
+\begin{proof}
+Subtracting $n(H-J)=A-G_n$ from $(n\pm 1)(H-J)\ge A-G_{n\pm 1}$ gives $G_n-G_{n+1}\le H-J\le G_{n-1}-G_n$. Splitting at midpoints between walls and summing exponential tails yields $|G_n|\le C\theta^n$ (enlarging $\theta<1$ to absorb length). Since $J\le J^*\le H$, any maximizing alternating scale obeys $A\le n(H-J^*)+G_n$, giving the positive-side bound. At $Q$, $J^*>0$ by linear response at small scale (or strict convexity of staggered log partition in combined drive levels: on rings the second derivative is staggered count variance, positive by conditioning on non-drive edges for a positive density of cleared copies, and zero at equal levels by translation). Each attaining analytic row vanishes at $s=0$ and is nonconstant, giving finitely many maxima with finite-order power gaps; Lipschitz dependence in $q$ yields scale localization. In the smooth case, $J^*-J=O(\theta^n)$ gives distance $O(\theta^{n/2})$ to the analytic optimizer; fixed signs/identities and summable derivatives make $A$ Lipschitz, so the transverse zero gives exponential localization on both sides.
+\end{proof}
+
+\begin{theorem}[Oscillating isolated responses]\label{ex:osc}
+Suppose every sufficiently large $n$ wins at parameters exponentially close to a single positive-scale point, with all alternating ties identical nearby. Normalize the two-treatment alternating step (followed by treatment swap) by its leading root, let $R\in(0,1)$ be its transverse spectral radius, and let $m+1$ be the largest Jordan size at modulus $R$. Orient marks by alternating phase with score weights included. At the limit point, write the two isolated inward profiles of each tied label $j$ at distance $z$ as
+\[
+ z^m u_j(z)+o(z^mR^z),\quad z^m v_j(z)+o(z^mR^z),\qquad
+ (u_j(z),v_j(z))=R^z\sum_\nu (a_{j\nu},b_{j\nu})\zeta_\nu^z
+\]
+with $|\zeta_\nu|=1$ and real sums. Index gap distances by $z,n-z$, extend the leading functions to $\mathbb Z$, and set
+\[
+ \ell(a,b)=|a|+|b|-|a+b|,\quad
+ B_n=\sum_j\sum_{z\in\mathbb Z}\ell(u_j(z),v_j(n-z)),\quad
+ b_n=R^{-n/2}B_n,
+\]
+summing over the finite tied list. If any $B_n>0$, then
+\[
+ \inf_n b_n>0,\qquad \inf_n(b_n-\sqrt R\,b_{n+1})>0,\qquad B_{n-1}-2B_n+B_{n+1}\ge 0.
+\]
+\end{theorem}
+\begin{proof}
+The squared normalized step consists of the two alternating products, each with simple positive leading root; thus step powers are $\Pi+T^k$ ($k\ge 1$), $\Pi$ rank one. A repeat cancels the boundary swap, so a full gap has transfer $(\Pi+T^n)$ followed by a swap, with positive limiting pairing and leading root/projection analytic in $T^n$ near $0$. Contracting a local mark between powers at distances $z,n-z$ (up to fixed offsets) is bilinear in $T^z,T^{n-z}$: the constant term is alternation, terms linear in one power give the isolated responses, Jordan powers produce the displayed profiles (absorbing parity into $\zeta_\nu$), and mixed remainders plus end marks cost $O(\operatorname{poly}(n)R^n)$ in total.
+
+At a win and fixed offset $i$, telescoping the exponentially small matrix perturbation preserves $\|T^k\|\le C(1+k)^mR^k$ for $k\le n+O(1)$ with $o(\cdot)$ change. Untied middle marks keep fixed signs, omitted tails beyond the gap are exponentially smaller (base in $(R,\sqrt R)$), and since $\ell(a,b)$ is Lipschitz and $\le 2\min(|a|,|b|)$, sites outside a central band of radius $L$ cost $O(n^mR^{n/2}R^L)$. Replacing $z^m,(n-z)^m$ by $(n/2)^m$ inside the band and letting $L\to\infty$ gives
+\[
+ G_{n+i}=(n/2)^m B_{n+i}+o(n^mR^{n/2}).
+\]
+
+For $n=2k+p$, set $z=k+l$; the normalized bilateral series converges uniformly in $(\zeta_\nu^k)$ by geometric decay in $|l|$. The orbit closure of $(\zeta_\nu^k)$ is a compact group in which every forward tail is dense (differences of close powers give all inverse powers as forward limits). Hence any limit of translates of $b$ is a sequence $c_i$ on the same rotation, with strictly positive entries arbitrarily far right if any $B_n>0$, visiting both parities and recovering original translates as late limits. Applying Lemma~\ref{ex:win} at the winning indices yields convexity of $R^{i/2}c_i$ at every shift; since $R^{i/2}c_i\to 0$ as $i\to\infty$, it is strictly decreasing and positive. Compactness of the phase closure yields both uniform lower bounds.
+\end{proof}
+
+\begin{corollary}[A conjugate pair obstruction]\label{ex:irr}
+Assume $u_j(z)=R^z\Re(a_{j,z\bmod 2}e^{\mathrm iz\alpha})$ and $v_j(z)=R^z\Re(b_{j,z\bmod 2}e^{\mathrm iz\alpha})$ with $\alpha/\pi\notin\mathbb Q$, and one label nonzero on both rays. If for some parity $p$ all nonzero products $a_{j,r}b_{j,p-r}$ share a common argument (including the empty list), then the wins in Theorem~\ref{ex:osc} are impossible. In particular, a single reflected label ($b=-a$) with no other leading labels suffices.
+\end{corollary}
+\begin{proof}
+By density, choose distances independently with opposite strict signs so some $B_n>0$. Along $n=2k+p$ with fixed parity of $k$, pick a limit of $k\alpha$ making every product times $e^{\mathrm in\alpha}$ positive real (an infinite closed subgroup of the circle contains arbitrarily small positive angles). At every fixed central offset the two real parts then share a weak sign or one vanishes, so uniform tails force $b_n\to 0$ along the subsequence, contradicting Theorem~\ref{ex:osc}. For one reflected label take $p=1$.
+\end{proof}
+
+\begin{corollary}[Reflected real tails]\label{ex:real}
+For $m=0$ and $u_j(z)=-v_j(z)=R^z d_{j,z\bmod 2}$ with $d_{j,0},d_{j,1}\ne 0$ for each retained label, wins require $d_{j,0}d_{j,1}>0$ and $|d_{j,p}|\ge R|d_{j,1-p}|$.
+\end{corollary}
+\begin{proof}
+With $S_z=\sum_j|u_j(z)|$, equal parity gives $B_{2k}=2S_k+4\sum_{z>k}S_z$, while $B_{2k+1}\le 4\sum_{z>k}S_z$ (using twice the farther magnitude). These odd upper bounds give zero centered second difference at $2k$; convexity forces termwise equality, so the middle pair shares a sign before reflection and the nearer magnitude dominates.
+\end{proof}
+
+\subsection{Two finite tests}
+
+\begin{proposition}[Structural ties]\label{ex:ties}
+For distinct drive endpoint types or an even-displacement drive, no alternating vacancy contrast vanishes identically in all activities. Identically tied partners are confined to odd self-translates and, for distinct drive types, partners on those same types whose displacement differs from the drive's by an odd integer in matching orientation.
+\end{proposition}
+\begin{proof}
+The merged drive is biased by the staggered variance argument. For another partner, divide its occupancy by its weight to get joint endpoint availability and evaluate at zero weight. Retain only a shortest type path (possibly length $0$) from the drive endpoints to the tested types; at zero drive, copies of this path are independent (all zero evaluations valid by locality). Differentiating in staggered drive activity, where two tests meet along a path the response up to positive free factors is $c-pb$ (endpoint vacancies $p,b$ and joint vacancy $c$). This is nonzero because conditioning the last vertex free omits the final map in the composition $t\mapsto 1/(1+k_jt)$ starting from $1$ (for length $0$, $p=b=1,c=0$ by direct exclusion).
+
+Each path start is tested by one drive (distinct drive types) or two in the same phase (even self-displacement); other responses vanish by independence. For an even self-translate partner, both copies are tested in the same phase so terms add; if one drive tests both copies, the combined contribution is
+\[
+ c^2-p^2b^2+2pb(c-pb)=(c-pb)(c+3pb)\ne 0.
+\]
+Finally, if both distinct endpoints have the same types as the drive ends, isolated vertices suffice at the base and the two incident drive exclusions add for equal parity of offsets.
+\end{proof}
+
+\begin{lemma}[Two equations with a free multiplier]\label{ex:signed}
+On two copies of $\{0,\dots,D-1\}$ ($D=\max S$), give pair $(i,j)$ activity $w_{i+j+1}$ for $i+j+1\in S$ and $0$ otherwise, with unit monomers. Let $B$ be the partition polynomial, $v_i=B_{\setminus i}/B$ left deletions, and $s_i=\sum_j w_{i+j+1}$ (missing entries $0$). For almost every $k\in\mathbb R^{|S|}$, there is no $t>0$ with $w=tk$ satisfying
+\[
+ \sum_{w_j<0}\sqrt{-w_j}<1,\qquad F=\sum_i(1-v_i)=0,\qquad L=\sum_i s_i v_i=0.
+\]
+\end{lemma}
+\begin{proof}
+Replace each negative edge $w_{ij}=-a^2$ by a private intermediate vertex with two edges of weight $a=\sqrt{-w_j}$, subtracting $a$ from each endpoint's monomer (leaving $m_i>0$). In square-zero endpoint variables, $1+ax_i+ax_j=(1+ax_i)(1+ax_j)(1-a^2x_ix_j)$; adjusting subtracted strengths preserves positivity on every induced subgraph.
+
+Let $X_i,Y_h$ indicate old and new monomers, so $v_i=EX_i/m_i$. Scaling all positive edges by $\lambda$ and using $2N_+=2D-\sum_i X_i-\sum_h(1-Y_h)$ for occupied direct edges yields
+\[
+ \partial_{\log\lambda}F=\tfrac14\sum_i m_i^{-1}\operatorname{Cov}\!\Bigl(X_i,\sum_j X_j-\sum_h Y_h\Bigr)>0
+\]
+whenever any positive edge exists: in two independent matchings, swapping colors cancels separate alternating paths, while on the path starting at $i$ its own squared difference dominates the lone other endpoint, and a single-edge direct path contributes strictly with positive probability.
+
+Pure sign orthants give $F\ne 0$ by deletion. In a mixed orthant, start at a zero of $F$ and scale negative weights by $u\in(0,1]$. As $\lambda\to\infty$, the largest positive distance $r$ forces the unique maximal direct matching (summing $i+j+1\le r$ over a permutation of $\{0,\dots,r-1\}$ forces equality), so $F$ tends to $r$ plus total signed occupancy on the remaining negative tails. On negative graphs, $v_i=(1-u\sum_j|w_{ij}|v_j^{\setminus i})^{-1}$ is nondecreasing in $u$ by induction, so this limit stays positive for all $u\in(0,1]$, whereas $F<0$ at $\lambda=0$. Thus the unique analytic zero $\lambda(u)$ tends to $0$ with $u$.
+
+Deleting $i$ then examining $j$ gives
+\[
+ B(L-F)=\sum_{i,j}\sum_{a\ne i}w_{ij}w_{aj}B_{\setminus i,j,a}.
+\]
+Its quadratic part $2\sum_{r<s}rw_rw_s$ is nonzero on the tangent hyperplane $\sum rw_r=0$ of $F=0$ at the origin (already for two distances). Since every component of the regular hypersurface $F=0$ reaches the analytic germ at $0$, $L$ cannot vanish identically on any component. Hence $\{F=L=0\}$ is null in $\{F=0\}$ by regular derivative charts; crossing with $t>0$ and mapping to $k=w/t$ preserves nullity via locally Lipschitz charts, and coordinate hyperplanes are null.
+\end{proof}

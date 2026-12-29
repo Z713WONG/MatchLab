@@ -1,0 +1,866 @@
+\section{Pair data, observed labels and cancellation}
+
+Does a parity split in optimal widths characterize failure of pair statistics? Neither implication holds, and the observed labels matter.
+
+We use Note~4's realization, rigidity, local potential, and gap estimates. A \emph{wall} joins equal neighboring bits; spacing is counted in original edges, $\langle\cdot\rangle$ denotes stationary mean, and \emph{width} means the length of the widest component near threshold where complementary uniform spacing maximizes over aligned inputs in physical control.
+
+\subsection{What is lost on taking pair averages}
+
+\begin{theorem}[Two strict experiments with identical pair tables]\label{ho:finite}
+At $B=1,q=.195$ two admissible pairs on $1152$ edges agree in all one-site frequencies and two-site tables of the inputs, including all cross-treatment lags. The first finite mean TV exceeds the second by an amount in $[.000027684702413,.000027684702414]$.
+\end{theorem}
+\begin{proof}
+Identify $0,1$ with $-1,+1$ and start from seeds $000111011011$ and $000010110011$. Direct aperiodic dot products coincide:
+\[
+ (12,1,-2,1,0,-1,0,1,0,-1,-2,-1).
+\]
+Form $A$ by repeating each bit $L=4$ times, staggering position $i\ge 0$ by $(-1)^i$, and repeating $k=2$ times; encode $001011$ via $0\mapsto A(-A)$, $1\mapsto (-A)A$ to get $X$ of length $n=144Lk=1152$, and set $Y=-X$. On a seed polynomial $f(z)$, these operations act by
+\[
+ f(z)\;\mapsto\; f(z^L)\sum_{i=0}^{L-1}z^i\;\mapsto\; f((-z)^L)\sum_{i=0}^{L-1}(-z)^i,
+\]
+followed by multiplying by common signed copy polynomials.
+Hence equality of $f(z)f(z^{-1})$ persists between the two experiments, including modulo $z^n-1$. With $c_h=\sum_{i\bmod n} X_i X_{i+h}$, balance gives, for all signs $\sigma,\tau\in\{\pm1\}$ and symbols $a,b\in\{\pm1\}$,
+\[
+ \#\{i:\sigma X_i=a,\ \tau X_{i+h}=b\}=\tfrac14(n+ab\sigma\tau c_h),
+\]
+so all one- and two-site tables (including cross-treatment lags) agree \emph{between} the two experiments. \emph{Within} each experiment, the two cell matrices share determinant and trace, so Note~4's cyclic interchange gives identical count polynomials; no equality of count laws \emph{across} experiments is needed.
+
+Set weights $.196,1$ against baseline $.195$ (multipliers in $(1,1/q]$, so nonempty products increase). The exact integer check (\texttt{homometry.py}) verifies the remaining strict conditions: neither the complement nor its reverse occurs in $XX$, ruling out rotations and reflections. For integer numerators $w_i$ over $h=1000$, multiply rows $(h,w_i),(h,0)$; from product entries $(a,b,c,d)$ in row order, record the occupied trace $u_i=a-c$ and rotate the first factor to the end by conjugation:
+\[
+ (a,b,c,d)\leftarrow\bigl(c+d,\; cw_i/h,\; (a-c+b-d)h/w_i,\; a-c\bigr).
+\]
+Dividing $u_i$ by the constant trace gives exact marginals. At edge $2$, the first, baseline, and second marginals lie in $(.0526,.0527)$, $(.1252,.1253)$, $(.4455,.4456)$ in both experiments, and each mean gain per vertex exceeds $.1137$. With $\delta_i$ the treated marginal difference, averaging $\max(|\delta_i|,|\delta_{i-1}|,|\delta_i+\delta_{i-1}|)$ in exact rationals yields the stated TV interval.
+\end{proof}
+
+\begin{calculation}[A twelve-letter bulk comparison]\label{ho:twelve}
+Use high supports $\{0,1,4,6\}$ and $\{0,1,3,7\}$ in period twelve, each against its complement at levels $q,1$. Their cyclic intersections with translates count four at zero, two at six and one elsewhere, by subtraction of the support indices. Yet the difference of their periodic scores lies between $-.006612$ and $-.006565$ throughout $[.195,.196]$. These inputs lack equal multiplicities within each pair.
+\end{calculation}
+\begin{proof}
+Enumerate cyclic nonadjacent masks (\texttt{twelve.py}), grouping by occupied low edges to obtain nonnegative polynomials in $q$ for the trace $Z$ and occupied masses $A_i$. On each of $1000$ closed subintervals of width $10^{-6}$, apply endpoint bounds, outward integer square roots at scale $10^{34}$, and signed interval division to enclose
+\[
+ y_i=2\widehat p_i-1=\frac{2A_i-Z}{\sqrt{Z^2-4q^{\#\mathrm{low}}}},
+ \qquad
+ D=\frac1{48}\sum_{i=0}^{11}
+ \bigl(|\Delta y_i|+|\Delta y_{i-1}|+|\Delta y_i+\Delta y_{i-1}|\bigr),
+\]
+where $\Delta$ subtracts the complement and sums are formed before taking vacancy magnitudes, including cells crossing zero.
+\end{proof}
+
+\subsection{Tagged measurements on one chain}
+
+Set $E_1=\langle|\delta_i|\rangle$, $H=\langle|\delta_i-\delta_{i+2}|\rangle/2$, and
+\[
+ D_\theta=(1-\theta)D+\theta(E_1+H/2),\qquad 0\le\theta\le1.
+\]
+For $H$, a hidden fair coin queries occupancy of edge $i$ or vacancy of edge $i+2$; tagging the detector yields TV $D_\theta/(1+\theta/2)$. On complementary words, $H_{\rm alt}=0$ and $H\le C\Pr(\text{wall at }0)$ by geometric decay from walls; unequal first-edge deficits make an isolated wall positive, so large fixed spacing scores positively and local uniformity rules out diverging optimal spacings for $H$ alone at an interior threshold.
+
+Introduce the bare-chain alternating parameters (ordered $h,l$, with $K$ diagonal):
+\[
+ \begin{aligned}
+  h(1+l)&=B,\quad l(1+h)=Bq,\quad R=1+h+l,\quad j=(h-l)/R,\\
+  c_h&=h/(1+l),\quad c_l=l/(1+h),\quad t=c_hc_l,\quad \alpha=\sqrt t,\quad r=\sqrt\alpha,\\
+  M&=\begin{pmatrix}0&c_l\\c_h&0\end{pmatrix},\quad
+  P=(h,l)/R,\quad w_k=(h-l)/(1+2k),\quad K_{kk}=R^2/(1+2k)^2,\\
+  C&=\operatorname{diag}(c_k),\quad J_d=(CM^{d-1}w)^{\mathsf T},\quad
+  Y_d=KJ_d^{\mathsf T},\quad S_d=J_dw,\quad L_i=PM^iw,\\
+  F_{2k+1}&=2L_k,\quad F_{2k+2}=L_k+L_{k+1},\quad A=j-2\sum_{i\ge0}L_i .
+ \end{aligned}
+\]
+Write $\Delta^2 G_d=G_{d-1}-2G_d+G_{d+1}$.
+
+\begin{theorem}[Detector and layer rule]\label{ho:layer}
+At the same critical $Q(B)$ as for $D$, all sufficiently large spacings win successively just below threshold. Put $r=t(B,Q(B))^{1/4}$. For odd $d$ the widths have order $dr^d$ if $\theta<1$, otherwise $d^2 r^{2d}$. For even $d$ the first order occurs if $\theta>0$, the second otherwise.
+
+More generally sum finitely many such scores with positive fixed coefficients, aligned inputs and levels $\rho B_a q_a(x),\rho B_a$, $B_a\ge1$, $0\le\rho\le1$. Assume smooth $q_a$ with $q_a(x_*)=Q(B_a)$ and $q_a'(x_*)>0$. The odd and even limits of the $d$th root of the width in $x$ are
+\[
+ \max\bigl(\max_a r_a^2,\max_{\theta_a<1}r_a\bigr),\qquad
+ \max\bigl(\max_a r_a^2,\max_{\theta_a>0}r_a\bigr),
+\]
+respectively, omitting empty sets.
+\end{theorem}
+\begin{proof}
+With $u_i=\delta_i+\delta_{i+1}$,
+\[
+ 4(D-D_1)=\langle |u_i|+|u_{i+1}|-|u_i-u_{i+1}|\rangle\ge 0.
+\]
+This loss vanishes on alternation and on an isolated wall because magnitudes rise strictly away from a wall and adjacent $u_i$ alternate signs. Subtracting $\theta/4$ times this loss from Note~4's corrected score preserves the zero configurations (and positive sums retain this), so Note~4's finite-edit and splicing argument forces complementarity and arbitrarily large minimum gaps near $x_*$; scale saturation follows from the same differentiated contraction estimate since $H$ has vanishing bulk value and slope. At ties, stationary mixtures are allowed.
+
+In one layer set $G_d=A-d(C_d^\theta-j)$, where $C_d^\theta$ is the uniform score. We claim
+\[
+ G_d=(1-\theta)F_d+\theta(F_{d-1}+F_{d+1})/2+djS_d+O(\alpha^d).
+\]
+By Note~4's gap expansion with incoming seeds $x,y$ and $p_k=PM^k$, edge magnitudes are $j-p_ix-p_{d-1-i}y+O(\alpha^d)$ (also in first derivatives). Since $L_i-L_{i+a}$ ($a=1,2$) decreases with consecutive ratios uniformly below $1$, magnitudes rise then fall both across the gap and on each parity separately, with margins comparable to $\alpha$ to the smaller distance, dominating seed perturbations from $w$ at large minimum gap. Thus $D$ adds the gap maximum to the edge sum, while $H$'s two-step variation adds the two parity maxima (using the wall sum for endpoints). Writing the variable midpoint part as $-g_d(x+y)+|b_d(x-y)|/2+O(\alpha^d)$ (signed error inside $|\cdot|$ vanishing at $x=y$) yields
+\[
+ \begin{array}{c|c|c|c}
+ &d&g_d&b_d\\ \hline
+ \max&2k+1&p_k&0\\
+ &2k+2&(p_k+p_{k+1})/2&p_k-p_{k+1}\\
+ H&2k+1&p_k+(p_{k-1}+p_{k+1})/2&p_{k-1}-p_{k+1}\\
+ &2k+2&p_k+p_{k+1}&0
+ \end{array}
+\]
+Evaluating at $(w,w)$ gives the first two terms of $G_d$; replacing $w$ by uniform seeds changes them by $O(\alpha^d)$.
+
+On an arbitrary long-gap list, put $u_d=\alpha^d$ and let $I$ index unequal joins with shorter length $s$. Left seed deviations $\xi_i=x_i-x^*(d_i)$ satisfy $\xi_i=x^*(d_{i-1})-x^*(d_i)+O(u_{d_{i-1}}\|\xi_{i-1}\|)$. Multiplying by $u_{d_i}$ and summing cyclically absorbs the error into $\sum u_{d_i}\|\xi_i\|=O(\sum_I u_s^2)$, so $\xi_i=Y_{d_i}-Y_{d_{i-1}}$ up to errors summing in norm to $O(\sum_I u_s^2)$ (and similarly on the right), with the same bound on squared deviations. Substituting into Note~4's edge-sum expansion costs $O(\sum_I u_s^2)$ (using $du_d=O(1)$, $du_d^2=O(u_d)$ for the bilinear remainder), and the constant row cancels. At $d<e$, $Z=Y_d-Y_e>0$ entrywise and $g_d-b_d/2\ge g_e+b_e/2$ from the table, so midpoint terms contribute at most $(g_e-g_d+(b_d+b_e)/2)Z\le 0$. The remaining extensive term is
+\[
+ -j(dJ_d-eJ_e)K(J_d-J_e)^{\mathsf T}\le -cd\alpha^{2d},
+\]
+as $(I-M)w>0$ gives geometric decay with ratio uniformly below $1$. Increasing the cutoff yields
+\[
+ N D_\theta\le \sum_i d_i C_{d_i}^\theta - c\sum_I s\alpha^{2s},
+\]
+which extends to invariant laws by padded closure.
+
+For curvatures, $\Delta^2 F_{2k}=0$, $\Delta^2 F_{2k+1}=L_{k-1}-2L_k+L_{k+1}\asymp r^{2k+1}$, and with $U=c_hw_h^2+c_lw_l^2$, $V=w_hw_l$,
+\[
+ \Delta^2 S_{2k+2}=t^k\bigl[(1+t)U-4tV\bigr]>0,\qquad
+ \Delta^2 S_{2k+1}=2t^k\bigl[(1+t)V-U\bigr]>0,
+\]
+since $U/V$ is the sum of two numbers in $(0,1)$ with product $t$. Writing $G,A$ also for weighted layer totals, $G_d$ is eventually strictly convex and tends to $0$. Successive crossings satisfy $A=(d+1)G_d-dG_{d+1}$, whose right-hand derivative tends uniformly to $0$ (polynomial cost in $d$), while consecutive right sides differ by $d\Delta^2 G_d>0$. By the mean value theorem, widths are asymptotic to $d\Delta^2 G_d(x_*)/|A'(x_*)|$, and the interface bound excludes positive join frequency. Extracting the dominant base gives the stated formulas. In the single-layer strict finite class, the common factor $\eta$ scales every contrast, so Note~4's realization and strict nonattainment carry over.
+\end{proof}
+
+\begin{proposition}[Sparse homometry]\label{ho:sparse}
+For every fixed $\theta$, the value on complementary inputs fails to be a function even of the combined spin correlations, unsigned wall correlations and directed adjacent-gap counts. The minimum gap may be arbitrarily large.
+\end{proposition}
+\begin{proof}
+Add $n$ to each digit of $000111101002$ and $000111002011$ as alternating constant-sign run lengths, stagger by $(-1)^i$ (antiperiodic of length $N=12n+7$), and double for zero mean. Sorted sums of $k$ consecutive cyclic digits agree for $1\le k\le 6$ (\texttt{homometry.py}), hence for all $k$ by complementation and full turns, equating unsigned wall correlations. The unstaggered derivative has masses $\pm2$ at alternating walls, so its correlations equal $4(-1)^k$ times these counts and also $2C(s)-C(s-1)-C(s+1)$ for spin correlations $C$, which therefore agree (fixing lag $0$); staggering preserves equality.
+
+Directed adjacent pairs agree, while surplus triples are $\{111,101,010,200\}$ versus $\{011,110,100,201\}$. In Theorem~\ref{ho:layer}'s seed expansion through error $O(\alpha^{2n})$, smooth terms depend only on one or two adjacent gaps; the cusp for triple $abc$ contributes $\tfrac12|b_{n+b}(Y_{n+a}-Y_{n+c})|$. For center $0$ the sums cancel by monotonicity; for center $1$ the second list gains $b_{n+1}(Y_n-Y_{n+1})\asymp \alpha^{3n/2}>0$ (before detector weighting) when $n$ is odd for $\max$ or even for $H$. Choosing a parity with positive weight settles the claim, including for $0<\theta<1$.
+
+For strict finite witnesses with growing minimum gap, apply Theorem~\ref{ho:finite}'s seeds with large even $L$. Pre-stretch cyclic run lists are $(3,3,1,2,1,2)$ and $(4,1,1,2,2,2)$. Inside repeated payloads the two shortest runs cancel exactly; the second word's extra $2L$-gap makes $12L$ times the first-minus-second score positive of order $\alpha^L$, while boundary interactions after constant-row cancellation cost $O(\alpha^{3L/2}+L\alpha^{2L})$. Every encoded gap is $\ge L$. Orientation changes create merged unstaggered runs of length $5L$ or $6L$ starting $2L$ earlier, forcing rotations onto the $A$ grid; equal adjacent orientations force doublet shifts, excluding complement rotation by the six-bit code, and reflection for large $k$ would match $(3,3,1,2,1,2)$ with its reversal, impossible. An even edge near $L/2$ has Note~4's strict pad signs and $W<2$ gives the mean signs; fixing large $L$ and taking $k$ large preserves the strict difference.
+\end{proof}
+
+\begin{proposition}[A pair-exact detector with two rates]\label{ho:leaf}
+A connected matching model with a fixed exponentially tailed observation distance has an exact pair formula on complementary inputs and can have log-rate ratio two or three, or skip every sufficiently large even spacing.
+\end{proposition}
+\begin{proof}
+On a homogeneous path of activity $b$, attach to each vertex two leaf pairs of weights $a\pm u\tau_i$ and $a\pm uh\tau_i$ ($\tau_i=\pm1$, $a,b>0$, $h$ in a bounded positive interval, $u>0$ small). Unused sites give factor $1+4a$, leaving effective path activity $b/(1+4a)^2$ and conditional leaf probability proportional to its weight. Tag a nearest query (weight $1$) or distance $s\ge2$ (weight $J_s\ge0$, normalized): a hidden fair coin queries the $+$ leaf at $i$ or $-$ leaf at $i+1$ (second pair) for nearest, and the $+$ leaf at $i$ or sign $-(-1)^s$ at $i+s$ (first pair) for distance $s$, reporting only tag and occupation. Up to a positive constant, TV is
+\[
+ \Bigl\langle \tfrac{h}{2}|z_i+z_{i+1}|+\sum_{s\ge2}\tfrac{J_s}{2}|z_i-z_{i+s}|\Bigr\rangle,
+ \qquad z_i=(-1)^i(X_i-Y_i)/2.
+\]
+Independent fair completion of zeros weakly increases TV by convexity. On complementary inputs ($z_i=\pm1$), subtracting $h$ gives $-h\Pr(z_i\ne z_{i+1})+\sum_{s\ge2}J_s\Pr(z_i\ne z_{i+s})$ with $\Pr(z_i\ne z_{i+s})=(1-(-1)^s\langle X_iX_{i+s}\rangle)/2$.
+
+Set $a_0=\sum sJ_s-h$, $P(k)=2\sum_{s>k}(s-k)J_s$, and $G_d=\sum_{m\ge1}(-1)^{m-1}P(md)$. Since an interval with $k$ walls has parity $k-2\sum_{m=1}^{k-1}(-1)^{m-1}(k-m)$ and walls at separation $l$ share $(s-l)_+$ starts, the centered cyclic total is
+\[
+ \sum_i\Bigl[a_0-\sum_{m\ge1}(-1)^{m-1}P(d_i+\cdots+d_{i+m-1})\Bigr].
+\]
+For the infinite-support weights below, this is nonpositive at $a_0=0$ (strictly negative when a wall has a successor) with summable variation and zero configurations having $\le 1$ wall; Note~4's finite-edit argument forces large minimum gaps near threshold, while $a_0>0$ admits a profitable uniform gap.
+
+Take $J_s=r^s$ ($0<r<1$) for odd $s$, and either $\lambda s r^{2s}$ ($\lambda>0$) or $cr^{2s}$ ($c\ge0$) for even $s$. Then $P(k)\asymp r^k$ and $\Delta^2 P(k)=2J_k$. Relative to uniform losses, $m=2$ gives $[P(2d)+P(2e)]/2-P(d+e)\ge J_{2d+1}$ at $d<e$ by convexity (minimized at $e=d+1$). For $m\ge3$, subtracting the average of the $m$ uniform terms on each window costs $O(r^{ms})$ on any nonconstant window of minimum $s$, chargeable to an unequal adjacency of shorter length $s$ (at most $m-1$ windows per adjacency), so the $O(r^{3s})$ total error is absorbed. Thus uniform scores (and tied mixtures) select globally; any positive-probability zero completion would yield two optimal periodic words differing at one site, impossible, so maximizers are complementary.
+
+With $c_*=r^{-1}+r$, $\Delta^2 G_d\sim 2r^d$ for odd $d$, while for even $d$ the stride-$m$ difference $\sum_{|j|<m}(m-|j|)2J_{md+j}$ gives
+\[
+ \Delta^2 G_d=2J_d-2c_*r^{2d}+4c_*r^{3d}+O(dr^{4d}).
+\]
+Positive curvatures yield widths $d\Delta^2 G_d$: hence $\lambda s r^{2s}$ gives log-rate ratio $2$, $c=c_*$ gives $3$, and $c<c_*$ places even points above the odd chord (skipped), with odd stride-two curvature $\sim 4r^d$ so every late odd spacing wins.
+
+On noncomplementary inputs, spin pairs do not determine the score: $X=+++---$ against period-$3$ shifts $Y_a=++-++-$ and $Y_b=+-++-+$ has all cross-correlations zero by antiperiodicity of $X$, yet nearest difference $-1/6$ and distance differences $(0,-1,1,0,1,-1)/6\pmod 6$ separate the scores near $h=\sum sJ_s$.
+
+Finally, adding weight $\epsilon>0$ of the $c=0$ centered detector to the fixed-ceiling chain with $h=\sum sJ_s+q-Q$ and $r>t(B,Q)^{1/4}$ preserves zero configurations, support cutoff, and additive interface bounds; the even curvature $-2\epsilon c_*r^{2d}(1+o(1))$ and odd stride-two curvature $\sim 4\epsilon r^d$ leave only odd spacings while keeping the sparse homometric contrast unchanged.
+\end{proof}
+
+\subsection{Physical terminal reductions}
+
+Counting two endpoints per edge and one per vacancy gives
+\[
+ \sum_i D_i=\sum_e|\Delta p_e|+\tfrac12\sum_i|\Delta f_i|,
+\]
+normalized by vertex count for spatial means; below, scores are per cell unless stated otherwise.
+
+\begin{lemma}[Activity derivatives and mark reconstruction]\label{ho:marks}
+For a hard chain at high activity $a>0$, low $aq$, the derivatives at fixed ratio and fixed high level respectively are
+\[
+ (h_a,l_a)=\frac{(h(1+h),l(1+l))}{aR},\qquad
+ (h_q,l_q)=\frac aR(-h,1+l),\qquad (hl)_q=\frac{ah}R .
+\]
+For a column with distinct ports $A,B$, write $Z_{ij}$ for its internal matching sum after blocking the left port for $i=1$, the right for $j=1$. A bridge of activity $W_k$ runs from $B$ to $A$ in the next column. Then occupations $n_k$ have weights proportional to
+\[
+ \prod_k z_k^{n_k}\tau^{n_{k-1}n_k},\qquad
+ z_k=W_k Z_{10}Z_{01}/Z_{00}^2,\qquad \tau=Z_{00}Z_{11}/(Z_{10}Z_{01}).
+\]
+\end{lemma}
+\begin{proof}
+The inverse Jacobian of $(h(1+l),l(1+h))$ has rows $(1+h,-h)/R$ and $(-l,1+l)/R$; applying it to $(1,q)$ and $(0,a)$ yields the first display. Factoring $Z_{n_{k-1},n_k}=Z_{00}(Z_{10}/Z_{00})^{n_{k-1}}(Z_{01}/Z_{00})^{n_k}\tau^{n_{k-1}n_k}$ gives the second. Every physical mark is its conditional mean given $(n_{k-1},n_k)$, averaged against joint weights proportional to $(1,x,y,\tau xy)$ for incoming rays obeying $T_z(x)=z(1+\tau x)/(1+x)$.
+\end{proof}
+
+\begin{calculation}[Six vertices with a tied vacancy]\label{ho:ports}
+Let $s=20$, $\epsilon=1/(30s)$, $X=\epsilon(1+s)$, $Y=\epsilon(1+s^2)$. On $A,B,C,D,E,T$ give $AC,BC,AD,DE,AT,BT$ weights $3s,s^2,4,1,3X,Y$. Choose the outgoing bridge by Lemma~\ref{ho:marks} to give $z=1$ or $1/5$. Use complementary periodic words $101,10100101,10101,10110101,10$ and denote their scores by $C_3,C_4,C_5,M_4,J$ in that order. In units of $10^{-20}$ the following are the floors of the exact values:
+\[
+ \begin{array}{r|r}
+ 8C_4-3C_3-5C_5&2654424220293352340\\
+ 8M_4-3C_3-5C_5&-56079700049011538\\
+ 8(C_4-M_4)&2710503920342363877\\
+ J-C_4&6542641496309584193
+ \end{array}
+\]
+The alternating competitor therefore beats four even though four beats both the neighboring chord and its alternating-gap realization.
+\end{calculation}
+\begin{proof}
+Enumerating the $2^6$ internal subsets per blocked-port state gives $(Z_{00},Z_{01},Z_{10},Z_{11})=(6Z_0,6Z_2,2Z_1,2)$, where
+\[
+ Z_0=1+s+s^2+X+Y+sY+s^2X,\quad Z_1=(1+s^2)(1+\epsilon),\quad Z_2=(1+s)(1+\epsilon).
+\]
+Omitting edges incident to $T$ drops $1+\epsilon$ from both $Z_1,Z_2$, tying $T$'s conditional vacancy on $01,10$. The pendant $(AD,DE,A,D,E)$ contributes $3|\Delta F_A|/2$ via $p_{AD}=2F_A/3$, $p_{DE}=(1-p_{AD})/2$, where $F_A$ is the pre-pendant vacancy; all edges carry full weight.
+
+For each period, multiply matrices with rows $(1,z),(1,\tau z)$ to get trace $T_0$ and determinant $H_0$; Perron differentiation with log-entry derivative denoted by a dot gives joint probability
+\[
+ c/2+(\dot T_0-cT_0/2)/\sqrt{T_0^2-4H_0},\qquad c=\dot H_0/H_0 .
+\]
+Integer square roots on a $10^{-60}$ grid enclose the radical and conditional marks. Independently, \texttt{ports.py} fixes each exterior bridge pair after $168$ flanking columns per side, enclosing every marginal by convexity without square roots; both give identical floors, and direct enumeration on either $3$-column ring gives $7315$ matchings with all $39$ marginal checks matching.
+\end{proof}
+
+\subsection{Changing the graph while keeping the observation fixed}
+
+\begin{theorem}[Four patterns of physical widths]\label{ho:strip}
+Take a direct bond of raw weight $w_i=\rho$ or $\rho q$, $0\le\rho\le1$. In parallel put a path $P,C,H$ with $PC=2$, $CH=1$, and attachments from $C$ to the left end of weight $4e$, from $H,P$ to the right of weights $2e,ue$. Add a reflected copy with fresh vertices. Consecutive bonds share either a single vertex or the split column $A,B,C_0,D_0,E_0$ with $AC_0,BC_0,AD_0,D_0E_0$ of weights $3s,s^2,4,1$. In a split column incoming bonds end at $A$, outgoing start at $B$. Multiply every incident raw bond weight by $3/a$ at $A$ and $1/b$ at $B$, including both factors for a direct bond, where
+\[
+ a=\frac{1+s^2}{1+s+s^2},\quad b=\frac{1+s}{1+s+s^2},\quad
+ \tau=\frac{1+s+s^2}{(1+s)(1+s^2)} .
+\]
+Use $\tau=0$ without splitting. Take sufficiently small fixed $e>0$, then sufficiently large finite $s$ if applicable, then $u=1$ or sufficiently close but unequal. Near the resulting isolated-wall zero $Q_*$, all late spacings win successively below it, at scale one. Above it locally only alternation wins. With $\mathcal B=dr^d$, $\mathcal N=d^2r^{2d}$ and $r$ defined below, the odd and even width orders are
+\[
+ \begin{array}{c|cc}
+ &u=1&u\ne1\\ \hline
+ \text{single}&(\mathcal B,\mathcal B)&(\mathcal B,\mathcal N)\\
+ \text{split}&(\mathcal N,\mathcal B)&(\mathcal N,\mathcal N)
+ \end{array}
+\]
+These are claims about actual labels on all seven or eleven vertices per cell.
+\end{theorem}
+\begin{proof}
+\emph{Elimination.}
+Label the five path edges $G,Z,X,Y,R$ in order, with unused sum $D=1+G+Z$. Conditioning on spokes yields singles $X/D$ and $[Y(1+G)+R(1+Z)]/D$, and connected double
+\[
+ \frac{X(Y+R)}{D}-\frac{X[Y(1+G)+R(1+Z)]}{D^2}=\frac{X(YZ+RG)}{D^2}.
+\]
+Parallel composition adds singles and connected doubles; including the direct bond gives normalized table $(1,U,U,U^2+w_i+v)$ with $U=e(5+u)/2$, $v=e^2(1+u)$. On a split column the pendant weights available versus blocked $A$ by $3:1$, leaving star coefficients $(1,1,1,\tau)$ after port scaling. Summing optional independent singles folds into column table $(L,c,c,\tau)$ with
+\[
+ L=1+2U+\tau U^2,\quad c=1+\tau U,\quad z_i=(w_i+v)c^2/L^2,\quad \eta=\tau L/c^2.
+\]
+Apply Lemma~\ref{ho:marks} with interaction $\eta$ and residual joint probabilities $(j_i,k_i,l_i,m_i)$ for $(00,10,01,11)$. Setting
+\[
+ H_i=(l_i+m_i)/(w_i+v),\qquad f=cj_i/L+\tau k_i/c,\qquad g=cj_{i+1}/L+\tau l_{i+1}/c,
+\]
+the direct probability is $w_i H_i$, while each path edge probability is its log-weight derivative of $\log D$ plus those of the two single and connected coefficients times $f,g,H_i$ (swapping $f,g$ on the reflection), by differentiating before specializing. Vacancies follow by subtraction. True column incidences are
+\[
+ P_0=j_i/L,\quad K=UP_0+k_i/c,\quad W=UP_0+l_i/c,\quad N=1-P_0-K-W.
+\]
+A single vertex has vacancy $P_0$; on a split column, $F_A=a(P_0+\tau W)$, $F_B=b(P_0+\tau K)$, and the four internal probabilities in order are $1-K-N-F_A$, $1-W-N-F_B$, $2F_A/3$, and $(1-2F_A/3)/2$.
+
+\emph{Propagation and ties.}
+Let $h,l$ be the alternating residual odds, $t=z_Hz_L(1-\eta)^2/[(1+h)^2(1+l)^2]$, $\alpha=\sqrt t$, $r=t^{1/4}$ (evaluated at $Q_*$ for width bases). The signed ray coordinate $\sigma_k(x-k')/(x+B_k)$ ($\sigma_h=1,\sigma_l=-1$, $k'$ opposite, $B_k=(z_k+B_{k'})/(\eta z_k+B_{k'})$, with $B_k=1+k$ at $\eta=0$ and Jacobian $1-t>0$) maps the two fixed directions to $0,\infty$, so the alternating map is $M$ with $c_k=|T'_{z_k}(k')|(k'+B_k)/(k+B_{k'})$ and wall seed $w_k^0=\sigma_k(k-k')/(k+B_k)$. The reset derivative is negative diagonal $-D_1$, giving $Y_d=D_1M^{d-1}w^0$, so Theorem~\ref{ho:layer}'s seed estimates apply.
+
+Orient alternation with the high bond first; set $j_p=\Delta(l_i+m_i)>0$ and $j_H=\Delta H_i>0$. Then $\Delta f=\Delta g=-\tau j_p/c$, so a path probability $p_0+e(a_1f+a_2g)+e^2a_3H_i$ has contrast $-e(a_1+a_2)\tau j_p/c+e^2a_3j_H$, with $(a_1,a_2,a_3)$ given by:
+\[
+ \begin{array}{c|ccc}
+ G&-1/2&(1-u)/4&-1/2\\
+ Z&-1/4&(u-3)/8&(1-u)/4\\
+ X&1&0&(1+u)/2\\
+ Y&0&3/2&1/2\\
+ R&0&u/2&u/2
+ \end{array}
+\]
+At $u=1$, the two $P$ vacancies jointly give $e|\Delta(f-g)|/2$ ($=e|\delta_{i-1}-\delta_{i+1}|/(2L)$ at $\tau=0$); detuning ($u\ne1$) breaks this tie. At $\tau=0,u=1$, $Z$ also ties via a sum of adjacent vacancies with same-sign inward tails (by $\Delta^2 L_i>0$), reinforced at small $\tau>0$. All other path contrasts are strict in the stated parameter order. A single vertex ties, while on a split column $\Delta F_A=a\tau j_p/c$, $\Delta F_B=-b\tau j_p/c$, $\Delta f_{C_0}=(a-b)\tau j_p/c$, and the two large spokes stay strict.
+
+\emph{Loss and uniformity.}
+Write $J$ for the alternating score and $A$ for the single-wall excess. Log-ray contraction $\le z/(1+z)<1$ gives exponential tails and derivatives; the apparent singularity of $H_i$ at $\rho=0$ cancels via the outgoing update. As $e,1/s\to0$, the score tends to $\lambda\in\{1,3\}$ copies of the bare chain, so $Q_*\to Q(1)$. Each nonzero alternating bias factors into a parameter scale times a bounded-away-from-zero smooth function, bounding reversed biases and derivatives by geometric tails; surviving fixed-position isolated signs are strict. Truncation gives convergence of $A$ and its a.e.\ slopes to the decreasing reference near its unique root $Q_*$. Reference finite-edit and differentiated contraction arguments force complementary maximizers with minimum gap $\ge d_0$ and scale saturation near $Q_*$.
+
+For the site tie ($n=d$) and bond tie ($n=d-1$), interior linear terms at position $k$ are $a_k x-a_{n-k}y$. At $\tau=0$, up to prefactors $1/(2L)$ and $e/(2L)$, the rows are $P(I-M)M^{k-1}$ and $P(I-M^2)M^{k-1}$ (the latter continuing smoothly via $L(f-g)$). Both are positive and strictly decreasing since $P(I-M)^2>0$ ($c_h,c_l<1$), so the nearer tail decides signs outside fixed end regions, while reflection gives $0$ at equal distances and equal seeds. Subtracting isolated magnitudes loses twice the smaller tail, giving central adjustment $-g_n(x+y)+|b_n(x-y)|$ with
+\[
+ g_{2k}=a_k+2\sum_{i>k}a_i,\quad b_{2k}=a_k,\qquad
+ g_{2k+1}=2\sum_{i>k}a_i,\quad b_{2k+1}=0.
+\]
+Here $g_n-b_n\ge g_{n'}+b_{n'}$ for $n<n'$, and $2g_nw^0$ has zero even curvature and odd curvature $2(a_k-a_{k+1})w^0$.
+
+By Taylor expansion in $X=M^ix, Y=M^{d-1-i}y$ (error $O(\alpha^d(\alpha^i+\alpha^{d-1-i}))$ also in seed derivatives), the remaining uniform loss is
+\[
+ d\mathcal J(w^0)^{\mathsf T}CM^{d-1}w^0+O_*(\alpha^d),\qquad \mathcal J=\lambda j+O(e+1/s)>0
+\]
+($\lambda=1,3$, omitting $1/s$ for single vertices), since diagonal mixed products $c_kX_kY_k$ exchange at each step, central channels cancel up to bounded ends, and path/column derivatives cost $O(e+1/s)$; at equal-distance cusps, reflection bounds the signed error by $O_*(\alpha^d)\|x-y\|$. Theorem~\ref{ho:layer}'s all-length argument applies with $K=D_1C^{-1}$.
+
+To certify fixed-graph end signs, substitute $.19558<Q(1)<.19559$ into $L_0,L_1,t$: consecutive reference vacancy ratios lie in $(.15,.16)$ or $(.28,.29)$ (wall magnitude $2(j-L_0)$), disjoint from cancellation-capable path ratios $\{1,1/5,5\}$. The normalized $C_0$ vacancy divided by $1/s$ tends to $(y+xy)/(1+x+y)$, where the right-edge contrast exceeds $.23>q<.20$. Hence exceptional zeros recede along a ray: on each parity the contrast is $\text{bias}+Dt^k$ with $|D|$ bounded below after normalization, and at remote zeros $k(t'/t)Dt^k$ dominates ($t'>0$), so zeros are simple.
+
+For reaching large gaps with isolated seeds ($d\ge d_0$), nested estimates dominate any multiple of $\alpha^d$:
+\begin{itemize}
+ \item Single column ($\tau=0$): the site tie supplies $\gtrsim r^d$, dominating $O(er^d)$ path terms.
+ \item Split balanced ($u=1$): the bond tie supplies $\gtrsim er^d$, while $|b+x+y|+|b|\le|b+x|+|b+y|$ ($xy\le0$) prevents gain from $F_A$, $Z$ reinforces, small column terms cost $O(r^d/s)$, and mixed errors are $O_e(d\alpha^d)$ (finite lengths by continuity from $1/s=0$).
+ \item Split detuned ($u\ne1$): the same convexity bound controls the two $P$ vacancies, leaving extensive loss $\gtrsim d\alpha^d$ against $O(ed\alpha^d)$ error (finite lengths by continuity).
+\end{itemize}
+For $A>0$, take cutoff $\alpha^n\asymp A^{3/2}$ in the first three cases and $\alpha^n\asymp A/\sqrt{\log(1/A)}$ in the fourth; losses below $n$ dominate $A$ and replacement costs $O(\alpha^d+\alpha^n)$, while above $n$ seed deviations are $o(A)$ and preserve simple end signs. For $A\le0$ the same reserve excludes walls directly. Persistent positive extensive curvatures plus the indicated midpoint curvatures and adjacent-root differentiation yield all four width orders (stationary mixtures only at ties).
+\end{proof}
+
+\subsection{Finite observations and two rails}
+
+\begin{corollary}[A restricted converse on a single chain]\label{ho:fixed}
+Consider a fixed positive sum of absolute contrasts of fixed-window event probabilities or their linear combinations on the bare chain at a fixed ceiling. Suppose each channel is strict on alternation or has a reflection center with opposite signed tails as in the proof of Theorem~\ref{ho:strip}. For the latter assume, after orientation, strictly positive leading rows decreasing geometrically with one-step ratios bounded below one, with center index $d+s$ for a fixed integer $s$. Suppose the isolated end signs are strict, or identically zero as functions of the incoming seed. Any such tie rules out exact dependence on spin pairs. Without ties, a simple decreasing wall zero with alternation optimal there, positive extensive loss coefficient and consecutive late winners has equal parity exponents.
+\end{corollary}
+\begin{proof}
+Dividing each marked finite transfer product by its unmarked sum gives the smooth two-ray expansion. On Proposition~\ref{ho:sparse}'s two lists through error $O(n\alpha^{2n})$, only exact midpoint moduli involve three gaps: with midpoint row $a$, center $0$ gives $|a(Y_n-Y_{n+1})|+|a(Y_{n+1}-Y_{n+2})|-|a(Y_n-Y_{n+2})|=0$, center $2$ is unchanged, and center $1$ yields $2|a(Y_n-Y_{n+1})|$, which dominates the error after parity alignment. Without ties, subtracting isolated sums leaves $d\mathcal J S_d+O(\alpha^d)$ (shifting rays absorbs fixed window offsets); Theorem~\ref{ho:layer}'s strict curvatures and crossing formula then give both widths of order $d^2\alpha^d$.
+\end{proof}
+
+\begin{theorem}[Two rails with a weak rung]\label{ho:ladder}
+Take two parallel chains driven identically at levels $\rho q,\rho$, joined by a rung of activity $g$ at each column. At opposite alternation both vacancies and the rung tie for all $g>0$. For all sufficiently small positive $g$ there is a threshold tending to $Q(1)$ with widths of order $dr^d$ for odd $d$, $d^2r^{2d}$ for even $d$. Here $r$ is the fourth root of the leading subdominant ratio of the alternating two-step matrix in the rail-symmetric subspace at threshold.
+\end{theorem}
+\begin{proof}
+Column reflection fixes the three labels and swaps treatments. For occupied rail subsets $U,V$, the transfer at outgoing weight $w$ and size fugacity $z$ is
+\[
+ \mathbf{1}_{U\cap V=\varnothing}(zw)^{|V|}\bigl(1+zg\mathbf{1}_{U=V=\varnothing}\bigr),
+\]
+whose two-step product is strictly positive at positive drive. At $z=1$, updates from empty boundaries stay in the $3$-dimensional rail-symmetric subspace; at $g=0$ the two-step matrix is the symmetric square of the chain transfer with normalized eigenvalues $1,t,t^2$. For small $g>0$, their positive square roots remain distinct: $1,\alpha,\beta$ with $\beta/\alpha<1$ uniformly and $r=\sqrt\alpha$. Dual Perron normalization gives two exact mode coordinates on each side, with the leading mode continuing the chain-ray linearization (update $M$ smoothly perturbed) and the secondary mode costing $O(\beta^k)$. Grouping positive blocks yields uniform exponential forgetting (and derivatives) by row-ratio contraction; as $\rho\to0$, rail occupations are $O(\rho)$ and the conditional rung law is constant, excluding $\rho\to0$ at maximizers.
+
+The reference ($g=0$) is twice the bare chain; rung probability divided by $g$ tends to the squared single-rail vacancy, matching its difference sign. Thus the tied channels have strict finite isolated signs and strictly decreasing tail magnitudes uniformly after division, while rails are strict on alternation and isolated walls. Hence Theorem~\ref{ho:strip}'s single-column finite-edit, saturation, wall-zero, and preliminary cutoff arguments apply (site loss $\ge cr^d$, summable differentiated errors).
+
+For the sharp comparison with the extra mode, let $a_i(x)$ be the \emph{exact} one-sided signed increment for each site channel as a function of the two-mode seed $x$. At the reference seed, $a_i>0$ on interior distances after orientation, with derivatives $O(\alpha^i)$ and nonlinear/secondary remainder $O(\beta^i+\alpha^{2i})$; reflection kills the signed two-sided error at equal distances for $x=y$, and the nearer side decides outside fixed ends. Thus Theorem~\ref{ho:strip}'s midpoint formulas hold with exact rows and derivatives (preserving zero even curvature), while secondary-mode mixed terms sum to $O(\alpha^d)$ (with derivatives) and the extensive coefficient continues from $2j$.
+
+In the two-mode reset, the leading-to-leading block continues the negative diagonal and the leading-to-secondary block is smooth, so for $d<e$ the uniform seed difference is $O(\alpha^d)$ with leading projection $-Z+o(\alpha^d)$ ($Z=Y_d-Y_e$), fixing the sign of every midpoint derivative. Splitting each gap modulus by the triangle inequality into its two incident changes cancels adjacent bounds identically via $g_d-b_d=g_{d+1}+b_{d+1}$, while larger jumps omit intermediate rows that are positive by leading dominance. Remaining errors sum to $O(\sum_I\alpha^{2s})$, absorbed by the strict extensive comparison, yielding exclusion of joins and both curvature orders.
+\end{proof}
+
+\begin{proposition}[Finite realization with private labels]\label{ho:rings}
+For both families in Theorem~\ref{ho:strip} on even rings, vary only the direct activities $w_i$ with the finite restrictions of the cycle problem at ceiling one. Use dihedral inequivalence of the driven inputs, count all edges, and prescribe a driven edge. The strict finite supremum equals the stationary optimum near $Q_*$. The same trace argument can fail on the ladder.
+\end{proposition}
+\begin{proof}
+Cutting at one terminal, the ring partition is the trace of alternating bond and column tables. The bond determinant is a fixed positive multiple of $w_i+v$ (connected double times squared divisor), and the column determinant is a fixed negative multiple of $\tau-1$; hence trace and determinant match in both treatments. With $\xi=\sqrt{1-4\det/Z^2}$ and log-weight derivative $D_e$, summing the two eigenvalue derivatives gives
+\[
+ p_e^{\rm ring}=\xi p_e^{\rm line}+(1-\xi)\tfrac12 D_e\log\det,
+\]
+and independent endpoint replacement in long repeats bounds line TV by the stationary optimum via multiaffinity.
+
+For $\rho$ bounded away from $0$, column derivatives cancel, direct derivatives are $w_i/(w_i+v)$, and private derivatives vary only via $(Dv)/(w_i+v)=O(e^2)$, so determinant-derivative contrasts are $O(e^2)$ (vacancies by summing), strictly below alternation. For small $\rho$, $\eta\le1$ implies residual occupation $\le z_i$ on rings too, so $H_i$ is bounded, residual probabilities deviate by $O(\rho+e^2)$, and ring TV is $O(\rho+e)$, again below alternation. Choosing the scale cutoff first yields the upper bound.
+
+For the lower bound, apply Note~4's two-word encoding and pads with a uniform maximizing payload or alternation. Two cell states still suffice with distinct driven/undriven fugacities, so trace interchange gives identical count polynomials, dihedral inequivalence and strict pad signs persist, and nonempty probability increases. If $\Delta\bar p>0$ is the limiting driven-edge gain at the hard reference, single-graph extra changes vanish, while on the split graph the four internal probabilities sum to $\tfrac52-(K+W+2N)-\tfrac23 F_A-F_B$, whose subtracted terms change by $2\Delta\bar p,-\tfrac43\Delta\bar p,0$, leaving net gain $\Delta\bar p/3>0$. Letting the low level decrease to $q$ and payload fraction tend to $1$ proves the lower bound.
+
+On the ladder, take $g=1$, levels $1,3$, $U=000$, $V=001$, $P=UV$, $T=VU$. Starting from $A_{ij,0}=\mathbf{1}_{i=j}$ ($0$ for $k\ne0$) and updating simultaneously for $0\le k\le 21$ (negative indices $0$) by
+\[
+ A_{ij,k}\leftarrow w^{|j|}\sum_{l\cap j=\varnothing}\bigl(A_{il,k-|j|}+\mathbf{1}_{l=j=\varnothing}A_{il,k-1}\bigr),
+\]
+the $z^{21}$ coefficient in $\operatorname{tr}(PPTPTT)-\operatorname{tr}(TTPTPP)$ is $-1152$. This failure concerns the trace construction only.
+\end{proof}
+
+\subsection{A physical double zero}
+
+\begin{theorem}[Tangency with fifteen vertices]\label{ho:tangent}
+There are fixed positive strips with the same driven levels and partner observation for which the wall excess has a quadratic minimum zero at a physical ratio $Q$. The alternating score has strictly negative derivative there. On either side all late spacings win, with widths
+\[
+ W_{\rm even}\asymp\sqrt d\, t^{d/8},\qquad
+ W_{\rm odd}\asymp d^{3/2} t^{3d/8}.
+\]
+Here $t$ is the alternating two-step ratio at the zero.
+\end{theorem}
+\begin{proof}
+Set $1/s=e^2$ in Theorem~\ref{ho:strip}'s split balanced graph and add a parallel path of raw weights $2x,1,2y$ on two fresh vertices plus its reflection, keeping port factors. Middle weight $b'=1$ gives singles $x,y$ and connected double $xy$, so $U=3e+x+y$, $v=2e^2+2xy$, and new edge probabilities $xf+xyH_i$, $(1-xf-yg)/2$, $yg+xyH_i$. Write $q_0=Q(1)$ (subscript $0$ for evaluation at the hard unit reference) and define
+\[
+ \begin{aligned}
+  j&=\frac{h-l}{1+h+l+\eta hl},&
+  F&=\frac{h(1+\eta l)/(1+v)-l(1+\eta h)/(q+v)}{h-l},\\
+  F_{\rm ref}&=\frac{1}{(1+h)(1+l)},&
+  \mathcal A&=\frac{A}{j},\qquad \mathcal A_{\rm ref}=3E,
+ \end{aligned}
+\]
+where $F=\Delta H_i/j$ on alternation, and in the reference
+\[
+ E=\frac{1-\sigma-(8+3\sigma)t-t^2}{(1+\sigma+t)(1-t)},\quad
+ \sigma=\frac{h}{1+h}+\frac{l}{1+l},\quad
+ h=\frac{\sqrt{q^2+4}-q}{2},\quad l=h-1+q.
+\]
+Put $F_0=F_{\rm ref}(q_0)$ and $K_0=3E'_0F_0^2/(4F'_{\rm ref}(q_0))$. For large integers $m$, let $N$ be the nearest integer to $K_0t_0^{-4m}$ and solve for $(Q,K,Y)$ near $(q_0,K_0,1/F_0)$ via
+\[
+ e=(K/N)^{1/4},\quad y=\tau Y,\quad x=y/2,\qquad
+ YF-1/c=t^N/\tau,\quad \mathcal A=0,\quad \partial_q\mathcal A=0,
+\]
+with $\partial_q\mathcal A$ taken at fixed graph before imposing the first equation. On $|q-q_0|\le t_0^{m/2}$, $|K-K_0|\le\delta$, the first equation has a unique smooth solution $Y(q,K)$ (limiting derivative $F_0>0$), with right side and derivatives smaller than every power of $1/N$; uniformly $t^m/t_0^m\to1$ and $e/t_0^m=(K/K_0)^{1/4}+o(1)$.
+
+Each oriented mark divided by $j$ splits into four progressions at bonds $2k,2k+1,-1-2k,-2-2k$ ($k\ge0$) of exact form $b+Dt^k$ (one alternating exterior projects the denominator onto the Perron direction). If the first $n$ terms oppose $b$, the total absolute excess is $\operatorname{sgn}(b)[D(2t^n-1)/(1-t)-2nb]$ (or $|D|/(1-t)$ if $b=0$). Let $(d_0,d_1,d_2)=(2(j-L_0),L_0-L_1,L_1-tL_0)/j$ at the reference; limiting $(f,g)$ increments are $(-d_i,d_{i+1})$ ($i=0,1$) or swapped. After removing the listed scale, the increment coefficients $(a_1,a_2)$ and limiting absolute bias divided by $e^p$ at $K=K_0$ are ($Y_b$ is the $2e$ path edge; last three rows are the new middle edge and two new vacancies):
+\[
+ \begin{array}{c|c|cc|c|c}
+ &\text{scale}&a_1&a_2&p&\text{bias}\\\hline
+ Z&e&-1/4&-1/4&2&1/2\\
+ G&e&-1/2&0&1&F_0/2\\
+ X&e&1&0&1&F_0\\
+ Y_b&e&0&3/2&1&F_0/2\\
+ R&e&0&1/2&1&F_0/2\\
+ C\text{ vacant}&e&-1/4&1/4&1&F_0/2\\
+ H\text{ vacant}&e&1/4&-5/4&1&F_0/2\\
+ F_A,F_B&a,b&1&0&2&1\\
+ \text{new right}&y&0&1&2&1/2\\
+ \text{middle}&y&-1/4&-1/2&2&3/4\\
+ \text{first vacant}&y&-1/4&1/2&2&3/4\\
+ \text{second vacant}&y&1/4&-1/2&2&1/4
+ \end{array}
+\]
+Rational interval arithmetic at resolution $10^{-22}$ (\texttt{tangent.py}) brackets $q_0\in(.19558470003657,\allowbreak .19558470003658)$, giving $.044<t_0<.045$ and all $48$ ratios $|\text{increment}|/\text{bias}\in(.050,.93)\cup(1.10,8)$, which fixes all reversal counts locally (including $k=pm\pm1,pm$). The new left edge divided by $x$ has exact bias $t^N$; testing $(1,0)$ at $N$ gives $N+1$ and $N$ reversals on the negative ray ($d_0>1>d_1$), totaling $4N+2$ across both copies. The balanced tie has strict one-sided signs, and direct/column signs follow from $j-L_0>.23$ as in Theorem~\ref{ho:strip}.
+
+The large-count term in $\mathcal A$ is $-(8N+4)x(yF-\tau/c)$, while all other terms sum to $3E+O((1+m)^3e)$ through two fixed-graph derivatives (other counts are $O(m)$ times $O(e)$ biases; omitted tails cost $O((1+n)^2t^n)$), with one extra polynomial factor along the surface ($e_K=e/(4K)$). On the surface the large-count term is negligible, while its fixed-graph $q$-partials use $-(8N+4)xyF_q$ and $-(8N+4)xyF_{qq}$. Thus the remaining two equations reduce to
+\[
+ 3E+O((1+m)^3e)=0,\qquad 3E'-4KF'_{\rm ref}/F_{\rm ref}^2+o(1)=0.
+\]
+The first yields $Q(K)$ with $Q'(K)=o(1)$; the second has positive limiting slope and root $K_0$, giving a locally unique graph. Degree-$2$ Taylor convolution in \texttt{tangent.py} (reciprocal coefficients $(1/a,-b/a^2,(b^2-ac)/a^3)$) gives $E'_0\in(-1.54,-1.52)$, $F'_{\rm ref}(q_0)\in(-.125,-.123)$, $2<K_0<2.2$, and
+\[
+ \lim\partial_{qq}\mathcal A=3\bigl(E''-E'F''_{\rm ref}/F'_{\rm ref}\bigr)(q_0)\in(4.5,4.9),
+\]
+proving the quadratic minimum zero; the alternating slope tends to $3j'_{\rm ref}<0$.
+
+Reference compactness and saturation persist since new local derivatives are $O(e^2)$. Put $R_d=r^d$. Above a large fixed cutoff, isolated-seed losses are $\ge cR_d$ for $R_d\ge e^{3/2}$ (central $F_A$ loss against $O(eR_d)$ small channels) and $\ge ceR_d$ for $R_d<e^{3/2}$ (balanced tie; $Z$ reinforces; other old biases $\ge ce^2$ require $\alpha^i\gtrsim e$ so the opposite $O(e\alpha^{d-i})$ tail costs $O(R_d^2)$; new/column channels cost $O(e^2R_d)$; $dR_d/e=O(\sqrt e\,|\log e|)$). These margins cover Theorem~\ref{ho:strip}'s replacement with $\alpha^n\asymp A^{3/2}$, preserving certified signs and the bond-tie interface bound. Thresholds in $A$ have order $dr^d$ with separations $dr^d$ (even) and $d^2r^{2d}$ (odd), while right-hand derivatives are $O(\operatorname{poly}(d)r^d)=o(|A'|)$ against $|A'|\asymp\sqrt{dr^d}$; dividing yields the stated widths.
+\end{proof}
+
+\subsection{Networks sharing a single vertex}
+
+Call a threshold \emph{rigid} if every aligned pair admitting no profitable finite edit at the specified scale is opposite alternating or has a single complementary wall; for optimized scale require also that alternation is the unique-scale global maximum there. A \emph{strict ceiling} means $J_\rho>0$ at $\rho=1$. Orient $x=\pm(q-Q)$ so $A_*=\kappa x+o(x)$ with $\kappa>0$ (assuming a finite two-sided derivative in physical $q$). A star denotes evaluation on the alternating maximizing scale branch, a hat separate optimization of a uniform score (both omitted at fixed scale). Set $R_d=r(Q)^d$, $u_d=R_d^2$, and call orders $dR_d$ and $d^2u_d$ \emph{broad} and \emph{narrow} respectively.
+
+\begin{lemma}[Margins for arbitrary changes of length]\label{ho:margins}
+Suppose the two incoming seeds on long gaps propagate separately with Lipschitz constant $O(\alpha^d)$ to the next gap, each uniform seed differing from its isolated value by $O(\alpha^d)$. Suppose each gap total is uniformly Lipschitz in its two seeds. At current parameters the total $\mathcal S$ of a cyclic list obeys
+\[
+ \Bigl|\mathcal S-\sum_i e_i C_{e_i}\Bigr|
+ \le K\sum_{e_i\ne e_{i+1}}(\alpha^{e_i}+\alpha^{e_{i+1}}).
+\]
+At a fixed or saturated scale near a simple zero $Q$, suppose locally uniformly that
+\[
+ G_e\asymp r^e,\qquad G_e-G_{e+1}\asymp r^e,\qquad \alpha=r^2 .
+\]
+Assume $0<r<1$ and $\log r$ locally Lipschitz at $Q$. Suppose locally uniformly
+$G_e=F_e+o(r^e)$ with continuous $F_e/r^e$ periodic modulo four, and at the zero $\Delta^2F_e\ge0$ with strict inequality on odd lengths. A target $d$ wins globally in the large-minimum-gap class whenever both adjacent margins
+\[
+ A-B_d,\ B_{d-1}-A\ \ge d m_d,\qquad B_e=(e+1)G_e-eG_{e+1}
+\]
+satisfy $m_d/u_d\to\infty$ for even targets and $m_d\gtrsim R_d$ for odd ones.
+\end{lemma}
+\begin{proof}
+Let $D_i$ be the forward distance of the incoming seed from its uniform value at $e_i$. With uniform $\lambda<1$ on long gaps,
+\[
+ D_i\le\lambda D_{i-1}+C\mathbf{1}_{e_{i-1}\ne e_i}(\alpha^{e_{i-1}}+\alpha^{e_i}).
+\]
+Summing cyclically, dividing by $1-\lambda$, repeating in reverse, and applying the gap Lipschitz bound yields the first inequality.
+
+Write the length-$e$ deficit as
+\[
+ D(e):=e(C_d-C_e)=G_e-G_d+(e-d)(A-G_d)/d,
+\]
+so $dD(d+1)=A-B_d$ and $dD(d-1)=B_{d-1}-A$. Nonnegative adjacent margins give $B_d\le A\le B_{d-1}$. Since $B_e=G_e+e(G_e-G_{e+1})$, choose $\sup r<\beta<1$ locally; because $A=\kappa x+o(x)$ and $r$ is bounded away from $0$,
+\[
+ x\asymp A\asymp d r(q)^d=O(d\beta^d),\qquad
+ d|\log r(q)-\log r(Q)|=O(d^2\beta^d)=o(1).
+\]
+Exponentiating once and twice controls both powers separately: $r(q)^d\sim R_d$, $\alpha(q)^d\sim u_d$, and $(A-G_d)/d\asymp R_d>0$.
+
+For $s=\pm1$ and fixed $k\ge2$,
+\[
+ D(d+sk)=kD(d+s)+\sum_{j=1}^{k-1}(k-j)\Delta^2 G_{d+sj}.
+\]
+Uniformity of the remainder and $r(q)^{d+j}/R_d\to r(Q)^j$ permit termwise differencing: the four continuous residue coefficients bound negative curvatures by $o(R_d)$ and odd curvatures below by $cR_d$, so the first term (odd $d$) or $j=1$ term (even $d$) absorbs all errors, giving $D(d+sk)\gtrsim R_d$; at $k=1$, $D(d+s)\ge m_d$.
+
+For large $K_0$, $e\ge d+K_0$ gives $D(e)\gtrsim(e-d)R_d$ (linear term dominates $G_d$), and $N\le e\le d-K_0$ gives $D(e)\gtrsim r^e$ ($r^e/R_d\gtrsim\beta^{-(d-e)}$ dominates $1+d-e$). Taking $N$ large and then $d$ large yields $D(e)>2K(\alpha^e+\alpha^d)$ for all $e\ne d$. At an unequal join, charge both powers to the non-target end if the other end is $d$, else charge each end its own power; each gap pays at most twice, and alternation loses since $A>G_d$. Closing long blocks with bounded phase-matched alternating pads at fixed $N$ makes summable boundary errors vanish per site, extending the upper bound to invariant laws.
+\end{proof}
+
+\begin{theorem}[A hard terminal with arbitrary parallel additions]\label{ho:hard}
+Between shared consecutive vertices take a driven edge of activity $a\rho$ or $a\rho q$ and a fixed finite positive network on these terminals and private vertices. Use no duplicate direct edge. Normalize its four usage sums by the unused sum $D_0$, obtaining $1,U,V,UV+v$. Set $L=1+U+V$, $b=v/L^2$, $z_i=(w_i+v)/L^2$, where $w_i$ is the driven weight. Assume positive reduced levels at a rigid transverse zero at fixed scale or a strict ceiling. Under the tail condition below, all late lengths win. Odd lengths are broad. Even lengths are broad or narrow according to the leading curvature on their residue modulo four.
+
+For the weak-attachment assertion assume at least one positive edge joins a terminal to a private vertex. Multiply every such weight by $\epsilon$. Then $U+V=\epsilon L_1$ with $L_1>0$, since that edge alone gives a positive single-use term. For small fixed $\epsilon>0$ take $a=L^2-v$, or $a=1$ with one of the tests below. There is a unique wall zero near $q_0=Q(1)$, with $Q-q_0\asymp\epsilon$, and the scale saturates nearby. At a two-sided differentiable zero the following rule requires no tail condition. Negative leading curvature excludes its residue. If all curvatures are nonnegative, positive residues are broad and zero residues narrow. If all late lengths win and both full parity rates exist, their ratio is one or two.
+\end{theorem}
+\begin{proof}
+Expanding the double into independent singles plus $v$ yields $(D_0L)^N$ times the hard partition with activities $z_i$ (as a polynomial identity even for $v<0$). With reduced edge probability $p_i$, set $f_i=1-p_{i-1}-p_i$ and $H_i=p_i/z_i$. Letting a dot denote log-weight differentiation of one label in one module (with monomer weight $1$ for vacancies),
+\[
+ \text{private: }\dot{\log D_0}+\frac{\dot U f_i+\dot V f_{i+1}}{L}+\frac{\dot v H_i}{L^2},\qquad
+ \text{driven: }p_i-bH_i,\qquad
+ \text{shared vacancy: }\frac{f_i}{L}.
+\]
+In Theorem~\ref{ho:layer}'s reduced-level notation, alternating contrasts of $p,H$ are $j,jF$ ($F=1/[(1+h)(1+l)]$), so private ties are precisely $\dot v=0$, while the driven contrast is positive ($b<z_L$).
+
+Define $D_i=P(I-M)M^{i-1}w$ (extended to all integers), so $D_{i+2}=tD_i$ and
+\[
+ z=D_2/D_1=2hl/(h+l+2hl),\qquad 2t/(1+t)<z<\sqrt t.
+\]
+For each tie let $(a_1,a_2)$ be its free coefficients including TV weight (with $(1/(2L),0)$ for the shared vacancy), and set
+\[
+ U_i=a_1D_i-a_2D_{i+1},\qquad V_i=a_2D_i-a_1D_{i+1}.
+\]
+The \emph{tail condition} allows inert labels or requires $(U_i,V_i)$ to share one strict sign, or have opposite constant strict signs with strictly decreasing magnitudes. Because increments are $-U_i,-V_{j'}$ and extending past the gap costs $O(\alpha^d)$, the leading loss is
+\[
+ F_d=\sum_{\rm ties}2\sum_{i+j'=d-1}\min(|U_i|,|V_{j'}|)\mathbf{1}_{U_iV_{j'}<0},
+\]
+so $F_{d+4}=tF_d$ with continuous normalized coefficients. Writing $\min$ as an integral of level-indicator products and differencing each factor once yields, in the opposing decreasing case,
+\[
+ \Delta^2 F_d=2\sum_{i+j'=d-2}\bigl|[|U_{i+1}|,|U_i|]\cap[|V_{j'+1}|,|V_{j'}|]\bigr|,
+\]
+while the shared term (index sum shifted by $1$) has strictly positive odd and zero even curvature; splitting geometric sums at bounded middle offsets makes normalized coefficients locally Lipschitz under the tail condition.
+
+At isolated seeds ($X=M^iw$, $Y=M^{d-1-i}w$, $\sigma_h=1,\sigma_l=-1$),
+\[
+ p_{i,k}=\frac{k}{R}\frac{(1-\sigma_k X_k)(1-\sigma_k Y_k)}{1+c_k X_kY_k},
+\]
+and uniform seeds cost $O(\alpha^d)$ by reset contraction. As in Theorem~\ref{ho:strip}, mixed errors are $O(d\alpha^d)$, so $G_d=F_d+O(d\alpha^d)$. Under the tail condition, free terms telescope on constant-sign segments (bounded end/middle exceptions cost $O(\alpha^d)$); the mixed coefficient of $c_kX_kY_k$ is $1-2k/R$, exchanging with invariant sum $S_d$, whose oriented averages give $-jS_d$ for $p$ and $-(jF+D_z/2)S_d$ for $H$ ($D_z=1/z_L-1/z_H$). Hence, with $T=\sum_{\rm private}\omega_e|\dot v_e|/L^2$,
+\[
+ G_d=F_d+d\mathcal J S_d+O(\alpha^d),\qquad \mathcal J=j+(T-b)(jF+D_z/2)\ge j,
+\]
+since separate degree-$1$ homogeneity of $v$ in left and right attachments gives $T\ge 2|b|$.
+
+Rigidity yields the large-gap support by finite edits and compactness; for scale optimization (even outside positive reduced levels), the two-step physical usage transfer is positive at $\rho>0$ and resets or forgets at $\rho=0$, so the mean derivative is $J_\rho+O(1/N)$ on minimum gap $N$, forcing saturation. At a differentiable zero, summable tails and nonnegative kink jumps give convergence of a.e.\ slopes, and summing nonnegative curvatures (including odd ones) gives $G_e-G_{e+1}\asymp r^e$. Computing $B^\circ$ from $F_d+d\mathcal J S_d$ (Lipschitz $O(d^2R_d)$, error $O(du_d)$) gives unique approximate roots separated by $\asymp dR_d$ (positive leading curvature) or $\asymp d^2u_d$ (zero leading curvature, where moving curvature $O(xR_d)$ is dominated by the $du_d$ extensive lift from Theorem~\ref{ho:layer}); middle thirds win by Lemma~\ref{ho:margins}.
+
+For the weak-attachment claim, observe first the detached countercase: a detached private edge of weight $w>0$ gives $D_0=1+w$, $U=V=v=0$, $L=a=1$, and $Q=q_0$ for either ceiling (zero shift). With a genuine positive terminal-to-private edge, single usage picks one terminal edge and double usage picks two, so $U+V=\epsilon L_1$ ($L_1>0$) and $v=\epsilon^2v_2$ (with the same powers for derivatives). Private signed derivatives are $O(\epsilon)$, so reference rigidity gives any fixed support cutoff and saturation (slightly negative reduced levels near $\rho=0$ stay regular via $H_i=1/[(1+x')(1+y')+z_i]$ with $\log(1+x')$ contraction on $[-\delta,2]$). Wall slopes converge a.e.\ uniformly to reference slopes (biases are multiples of $jF$, differentiated increments $O(\epsilon(k+1)\gamma^k)$, $\gamma<1$), yielding a unique zero at distance $O(\epsilon)$.
+
+At $q_0$, the reduced bare excess is $O(\epsilon^2)$ for $a=L^2-v$, and positive of order $\epsilon$ for $a=1$ (high level drops by $2L_1\epsilon+O(\epsilon^2)$, ratio shifts by $O(\epsilon^2)$, and $\sigma,t$ increase with high level by Lemma~\ref{ho:marks}, so $E$ decreases at its zero). The driven change is $O(\epsilon^2)$, the shared vacancy loses $(U+V)j/L$, and left/right attachments (single-sided free coefficients summing to $U/L,V/L$) gain at least $2(U+V)j/L-O(\epsilon^2(1+|\log\epsilon|))$ by telescoping free magnitudes (discarding $H$ parts through $K|\log\epsilon|$ sites), while other private labels lose at most this error. Net gain is $\ge\epsilon L_1j/L-O(\epsilon^2(1+|\log\epsilon|))$, and bounded negative wall slope gives $Q-q_0\asymp\epsilon$. Positive reduced levels make $\log r$ analytic near $Q$, verifying Lemma~\ref{ho:margins}.
+
+After dividing by $\epsilon/L$, a nontrivial tied amplitude vanishes only where a fixed coefficient ratio equals $z, t/z$, or their reciprocals. With $p=hl$ and $s=z_H+z_L$, $z=2p/s$ and $t/z=s/[2(1+s-p)]$; at reference $s'=1$, $p'=h/R$, $sp'-p=(2-1/h)/R>0$, so both speeds are strictly positive. For $a=L^2-v$, $z_L=q+b(1-q)$, separating every limiting zero by order $\epsilon$ at $Q$. For $a=1$, assume one of:
+\begin{enumerate}
+ \item No limiting nontrivial zero occurs.
+ \item At each such amplitude's nearby analytic root $q_c(\epsilon)$, $|A(q_c)|/\epsilon^2\to\infty$.
+ \item Some attachment has $\dot v_e\ne0$ (in particular if $v\ne0$).
+\end{enumerate}
+Test~(3) implies~(2): on $q_c(\epsilon)$, each reversed progression of increment $O(\epsilon)$ has $|\log\epsilon|/|\log t_0|+O(1)$ reversals, contributing $-c_2\epsilon^2|\log\epsilon|$ ($c_2>0$) via Theorem~\ref{ho:tangent}'s geometric sum (at least one exists for the indicated attachment; all share the same sign), giving $A(q_c)=c_1\epsilon-c_2\epsilon^2|\log\epsilon|+O(\epsilon^2)$.
+
+In all cases, normalized non-inert amplitudes have a local lower bound $\delta_\epsilon$ with $\epsilon/\sqrt{\delta_\epsilon}\to0$. Estimating $\min(a't^k,b't^{-k})$ ($\delta_\epsilon\lesssim a',b'\lesssim1$) gives power sums $O(\sqrt{b'/a'})$ and derivative cost $O(\sqrt{a'b'}(1+|\log(a'/b')|))$, so normalized private curvatures have size $O(\epsilon)$ and Lipschitz constant $o(1)$ as $\epsilon\downarrow0$. Uniformly before any cutoff, $G_d=F_d^{\rm shared}+O(\epsilon r^d+d\alpha^d)$ suffices for first decreases and far deficits in Lemma~\ref{ho:margins}. At fixed graph without the tail condition, the refined formula has error $O_*(\alpha^d)+O(\epsilon d\alpha^d)$; at zero leading curvature the moving correction $o_\epsilon(1)xR_d$ and error are absorbed by the extensive lift (small $\epsilon$ first, then large $d$), while negative leading curvature contradicts adjacent inequalities. This proves the decision rule.
+\end{proof}
+
+\begin{example}[Loss of a single residue]\label{ho:four}
+With four vertices per cell one can lose exactly residue zero modulo four, or keep all lengths while only residue zero is narrow. The same topology realizes both full ratios.
+\end{example}
+\begin{proof}
+Use one private path from Theorem~\ref{ho:strip} with $PC=CH=2$, attachments $x\epsilon,4\epsilon,\epsilon$ ($C$-left, $H$-right, $P$-right), $x=10/s$, and unit ceiling. In order $(PC,CH,X,Y,R)$, $\dot v$ in units $x\epsilon^2/25$ is $(-6,0,10,8,2)$ with no vanishing incident sum; only $CH$ ties privately, with free coefficients proportional to $(1,s)$. In Theorem~\ref{ho:hard}'s notation set
+\[
+ (t-sz)/(1-sz)=t^2b_*,\qquad z'=(z-st)/(1-sz).
+\]
+Take $b_*=1$ at reference (fixed $s$) to lose residue $0\bmod4$; impose $b_*=2(z'-t)/(1-t)$ at $Q$ for unique narrow residue $0$; take $b_*=.18$ for all broad; and take $s=1$ for narrow even and broad odd (reinforcing private tails).
+
+Near reference, $.043<t<.046$ and $.15<z<.16$; on $.18\le b_*\le.30$, $s=(t-t^2b_*)/[z(1-t^2b_*)]$ satisfies $z<s<t/z$, $.135<z'<.168$, and $.18<2(z'-t)/(1-t)<.30$ with derivative magnitude $<.1$. Solving analytically at independent levels and then by the implicit function theorem at actual levels gives a unique Lipschitz root (extra wall slope $O(\epsilon)$, reversed bias derivatives $O(\epsilon|\log\epsilon|)$).
+
+Free derivative pairs in units $\epsilon/25$ are $(-2x,10)$, $(-2x,-20)$, $(5x,0)$, $(0,60)$, $(0,15)$: every biased pair and private incident sum has one nonzero entry or opposite signs, and for $CH$, $z<s<t/z$ or $s=1$ gives strict fixed positions (including at the wall via $D_1/[2(j-L_0)]=t/z$). A far reversal forces $\log\epsilon-k\log t=\log C$ ($\epsilon\le K\beta^k$, $\beta<1$), where $1/\epsilon$ dominates Lipschitz constants $O(k+1)$, so excluding at most one $\epsilon$ per progression and index gives differentiability.
+
+For $z<s<t/z$, only even right indices oppose: with $u=D_1(1-sz)$ removed, left magnitudes are $ut^k,uz't^k$ at $1+2k,2+2k$ and opposing right magnitudes $ub_*t^{l+2}$ at $2+2l$. Aligning $k=l+2$ at $d\equiv0\pmod4$, the losses at $d-1,\dots,d+3$ divided by $2ut^k/(1-t)$ are
+\[
+ b_*+z',\quad b_*+t,\quad z'+tb_*,\quad t(1+b_*),\quad t(b_*+z'),
+\]
+giving even second differences $2z'-2t-(1-t)b_*$ and $(1+t)z'-2t>0$. At $b_*=1$ the first is strictly negative and persists, while surviving residues keep winning (negative fixed-offset curvatures cost $O(\epsilon R_d)$; odd targets have uniform adjacent margins and residue $2$ gains a uniform odd curvature first). The other three cases follow directly from Theorem~\ref{ho:hard}.
+\end{proof}
+
+\subsection{Two distinct terminals and a single bridge}
+
+\begin{theorem}[A conditional bound for repulsive columns]\label{ho:bound}
+Use any fixed connected column strip of Lemma~\ref{ho:marks} with no other intercolumn edge, $0<\tau=Z_{00}Z_{11}/(Z_{10}Z_{01})<1$, effective high $w=a\rho Z_{10}Z_{01}/Z_{00}^2$ and low $wq$. Assume a rigid transverse zero, all late lengths winning on the positive side, and positive finite full parity rates. Use fixed scale, a strict ceiling, or a smooth interior maximizing branch with $J_{\rho\rho}<0$. For the first two cases assume $w\le1$, or the same weak derivative sign test below, or at most one type of increasing step opening to first order. Then the odd and even width bases (limits of $W_d^{1/d}$) are $(r,r^2)$ with any active tie, otherwise $(r^2,r^2)$.
+\end{theorem}
+\begin{proof}
+\emph{Responses.}
+Let $h=T_w(l)$, $l=T_{wq}(h)$ with $T_z(y)=z(1+\tau y)/(1+y)$; then $f(l)=qf(h)$ for strictly increasing $f(y)=y(1+\tau y)/(1+y)$, so $h>l$. Set
+\[
+ \begin{aligned}
+ j_0&=\frac{h-l}{1+h+l+\tau hl},&
+ g(y)&=\frac{(1-\tau)y}{(1+y)(1+\tau y)},&
+ R(y)&=\frac{\tau y}{1+\tau y},\\
+ a_1&=g(h),&
+ a_2&=g(l),&
+ t&=a_1a_2,
+ \end{aligned}
+\]
+$\alpha=\sqrt t$, $r=\sqrt\alpha$. Each conditional probability is $c+Bi+Dj+Cij$ in the bridge bits $(i,j)$, with alternating contrast $(B-D)j_0$ (so $J$ is a positive multiple of $j_0$) and tie condition $B=D$. Turning on a bridge at fixed opposite exterior $y$ changes it by $f_y=B(1-g(y))+CR(y)$. First wall deficits are $H=j_0a_1/(1+a_1)$ and $L=j_0a_2/(1+a_2)$, propagating by $-g(y)$, so left and right contributions have opposite orientations and common sequence
+\[
+ m_1=Hf_l+Lf_h,\qquad m_2=La_1f_l+Ha_2f_h,\qquad m_{i+2}=tm_i.
+\]
+Call a tie \emph{active} if $(m_i)\not\equiv0$. As in Theorem~\ref{ho:hard},
+\[
+ G_d=F_d+O(d\alpha^d),\qquad
+ F_d=\sum_{\rm ties}2\omega\sum_{i+j=d}\min(|m_i|,|m_j|)\mathbf{1}_{m_im_j>0},
+\]
+with $F_d/r^d$ continuous, periodic mod $4$, and locally Lipschitz where both entries are nonzero.
+
+Every even curvature is nonpositive (zero for opposite signs or a zero entry; for equal signs, the level-overlap identity with index sum $d-1$ gives strict negative overlap on both even residues if one parity increases, else $0$). Since winning forces nonnegative curvature at the common winning scale, compactness and uniform convergence of pure scores to $J$ force $|m_1|\ge|m_2|\ge t|m_1|$ with common sign at $Q$ for every active tie. Writing $M_i=\sum 2\omega|m_i|$,
+\[
+ F_{2k}=M_k+2\sum_{i>k}M_i,\qquad F_{2k+1}=2\sum_{i>k}M_i,\qquad \delta_{2k}=M_k,\quad \delta_{2k+1}=M_{k+1}
+\]
+($\delta_d=F_d-F_{d+1}$), so at least one odd residue has positive curvature in the active case.
+
+\emph{Extensive correction.}
+Normalize alternating transfers $T_H,T_L$ by the square root of the two-step Perron eigenvalue, and choose cyclic eigenbases $R_k$ (positive Perron columns, equal determinant signs) with $R_k^{-1}T_kR_{\bar k}=\operatorname{diag}(1,\mu_k)$, $\mu_k<0$. Setting
+\[
+ R_L^{-1}R_H=\begin{pmatrix}a&b\\c&e\end{pmatrix},\quad
+ X=-\mu_He/a,\quad Y=-\mu_La/e,\quad
+ P_e=-\frac{2bc}{ae},\quad P_o=P_e\frac{X+Y}{2\alpha},
+\]
+positive traces $a(1-X)$ and $e(1-Y)/(ae-bc)$ give $0<X,Y<1$, $XY=t$, and taking Perron rows $(1,l),(1,h)$ and columns $(1,k(h))^{\mathsf T},(1,k(l))^{\mathsf T}$ ($k(y)=(1+\tau y)/(1+y)$ decreasing) gives $ae/(ae-bc)<1$, hence $P_e>0$. Summing both treatments yields first scalar-partition correction $P_p\alpha^d$ on parity $p$. Tilting any conditional mark (or bridge) by $\exp(\pm s)$ on high/low cells gives opposite determinant log derivatives summing to $0$, so $\partial_s\log t$ equals minus twice the alternating contrast. The mixed derivative of the log scalar in two transverse endpoint variables at $0$ is the transfer determinant divided by its squared Perron pairing (up to fixed endpoint determinants), whose tilt derivative gives the exact alternating sum on a fixed-sign stretch; thus the mixed signed coefficient per site is minus the oriented contrast times the transverse product (ties contribute no extensive term). Summing Taylor remainders yields
+\[
+ G_d=F_d+dJP_p\alpha^d+O(\alpha^d),\qquad K_p=J\bigl[(\alpha+\alpha^{-1})P_{\bar p}-2P_p\bigr]>0
+\]
+since $2\alpha\le X+Y<1+t$.
+
+\emph{Moving equalities.}
+The jumps $m_1-m_2$ and $m_2-tm_1$ equal $j_0(1-t)/[(1+a_1)(1+a_2)]$ times $a_1f_l+a_2f_h$ and $t(f_l+f_h)$, having the signs of $BT_i+C$ where
+\[
+ T_1=1+\frac{1/l+1/h+2\tau}{\tau(2+h+l)},\qquad
+ T_2=1+\frac{1/(1+l)+1/(1+h)}{R(l)+R(h)}.
+\]
+Thus $T_1=T_2$ iff $\tau hl=1$ (where both equal $2$), and $\operatorname{sgn}(T_i-2)=\operatorname{sgn}(1-\tau hl)$. A silent nonconstant tie requires $\tau hl=1$ and $C=-2B$; particle-hole exchange $w_i\mapsto 1/(\tau^2w_i)$ swaps treatments on every complementary list ($w^2q=\tau^{-2}$), making the mark invariant with zero contrast. Nearby, its signed mixed error after subtracting isolated increments has derivative $O(d^2\beta_1^d)$ ($\alpha(Q)<\beta_1<r(Q)$), hence $o(u_d)$ on $x=O(dR_d)$ even after $|\cdot|$, and leading loss $O(|x|r^d)$.
+
+At distinct levels, departures into $|m_2|>|m_1|$ (type~$1$) and $t|m_1|>|m_2|$ (type~$2$) cannot both open to first order when $T_1',T_2'$ share a weak sign in $q$ at fixed $w$; for $w\le1$, $dh/dl=-ha_2/l\in(-1,0)$ and $R'(l)>R'(h)$ make both $T_i$ decrease. For even $d$, $N_d=-\partial_x^+\Delta^2F_d(0)$ satisfies
+\[
+ N_{4k}=n_1+n_2,\qquad N_{4k+2}=tn_1+n_2,\qquad n_i\ge0,\quad n_i/t^{k-1}\text{ independent of }k,
+\]
+giving even curvature $-xN_d+o(du_d)$ on $x\asymp dR_d$.
+
+\emph{Choice of scale.}
+Two-step trace differentiation gives
+\[
+ j_0=\frac{w-wq}{\sqrt{(1+w+wq+\tau^2w^2q)^2-4(1-\tau)^2w^2q}},
+\]
+whose interior optimum has $w^2q=\tau^{-2}$, where $\partial_\rho\log r=0$. A trial length $m\asymp|\log|y||$ gives $A(Q,\rho)\le C(my^2+\beta^m)=o(|y|)$ ($\beta<1$); summable nonnegative kink jumps force $A_\rho=0$ and zero scale derivative at every isolated zero (ruling out silent nonconstant marks since $T_i-2$ has simple scale zeros, both odds increasing strictly with logarithmic speeds $(1-a_2)/(1-t)$ and $(1-a_1)/(1-t)$). Hence
+\[
+ A_*=\kappa x+O(x^2),\qquad |A-A_*|\le C(|xy|+y^2),\qquad y=\rho-\rho_*(q),
+\]
+with a.e.\ slopes tending to $\kappa$. Putting $\widehat G_d=A_*-d(\widehat C_d-J_*)$, adjacent tests $\widehat B_d\le A_*\le\widehat B_{d-1}$ and completing the square give $|\widehat G_d|\le C(\beta^d+x^2/d)$ ($\beta>r(Q)$), hence $|x|=O(d\beta^d)$, pure shifts $y^2=O(x^2/d^2+\beta^d/d)$, and frozen powers through $2d$. Taking $\beta^2<r(Q)$ yields $\widehat G_m=F_m(Q)+o(R_d)$ ($m=d+O(1)$), forcing $x\asymp dR_d$ with active ties.
+
+On this band, scale stationarity of $r$ bounds pure shifts by $O(R_d)$, giving
+\[
+ \widehat G_m=F_m(q,\rho_*)+mJP_p\alpha^m-H_m+O(u_d),\qquad
+ H_m=\max_{|y|\le\delta}\bigl\{m(J-J_*)+A-A_*\bigr\},
+\]
+with $H_m=O(du_d)$ and $H_{m+1}-H_m=O(u_d)$ by swapping optimizers. Without active ties, adjacent tests give $x=O(d^2u_d)$ and leading loss $mJP_pu_m+O(u_d)$ with strictly positive curvature $\asymp du_d$ on both parities.
+
+\emph{Global widths.}
+At zero leading curvature in the active case, $x=x_0+O(d^3u_d)$ with $x_0=(F_d(Q)+d\delta_d)/\kappa$. Freezing leading losses at $x_0$ and extensive terms at $0$ gives threshold error $O(du_d)+o(d^2u_d)$ and even curvature
+\[
+ d\bigl[K_eu_d-\delta_dN_d/\kappa\bigr]+o(du_d).
+\]
+A negative coefficient excludes the residue; a positive one gives adjacent margins $\gtrsim d^2u_d$ on the middle third and outer widths $O(d^2u_d)$. Positive leading curvature uses $F(Q)$ directly (broad widths, margins $\gtrsim dR_d$). Bounded offsets use Lemma~\ref{ho:margins} (successive zero-curvature indices share $x_0$ and win by assumption, so their frozen curvatures are $\ge -o(du_d)$ up to the first positive leading curvature; strict odd curvatures and positive even coefficients need no assumed wins). For larger offsets ($L_e=R_e$ active, $eu_e$ inactive), $\widehat G_e\ge cL_e-Cx^2/e$ on $N\le e\le d$ (in the silent fixed case, $O(|x|e^2\beta_1^e)=o(eu_e)$ through $d$) and $\widehat G_e\ge -Cx^2/e-o(L_d)$ on $d\le e\le 2d$; beyond $2d$ use $-C(\beta^e+x^2/e)$ in the active case (or the positive extensive term plus the silent error otherwise), giving the same far deficits as Lemma~\ref{ho:margins}. At a competing scale, comparing to $J_*$ gives $y^2=O(|x|)$, freezing powers through $2d$ so endpoint charges apply at the common scale.
+
+Finally, simultaneous vanishing of both even coefficients requires $(tM_1/M_2)(tn_1+n_2)/(n_1+n_2)=t$: type~$1$ alone forces $M_2=tM_1$ (contradicting $M_1=M_2$), type~$2$ alone forces $M_2=M_1$ (contradicting $M_2=tM_1$), and neither type gives two positive coefficients. Thus at least one even residue is narrow and one odd broad in the active case; taking full limits proves the theorem.
+\end{proof}
+
+\begin{example}[Sharpness with six vertices]\label{ho:six}
+In Calculation~\ref{ho:ports} take $\epsilon=\delta/s$ with $\delta>0$ sufficiently small, then $u=1/s>0$ sufficiently small outside a countable set. Use raw high $3\rho Z_0^2/(Z_1 Z_2)$ and low $q$ times high. At the local transverse zero near $Q(1)$ all late odd lengths are broad and all late even ones narrow, with or without scale optimization.
+\end{example}
+\begin{proof}
+Effective high is $\rho$ and $\tau=Z_0/(Z_1Z_2)\sim(1+2\delta)u$. Conditional numerators over $(Z_0,Z_1,Z_2,1)$ for states $(00,10,01,11)$ are:
+\[
+ \begin{array}{c|cccc}
+ AC&s(1+Y)&0&s&0\\
+ BC&s^2(1+X)&s^2&0&0\\
+ AT&X(1+s^2)&0&X&0\\
+ BT&Y(1+s)&Y&0&0\\
+ F_A&1+s^2+Y&0&1&0\\
+ B\text{ vacant}&1+s+X&1&0&0\\
+ C\text{ vacant}&1+X+Y&1+Y&1+X&1\\
+ T\text{ vacant}&1+s+s^2&1+s^2&1+s&1
+ \end{array}
+\]
+Only $T$ vacant ties, with $B\to 2\delta/(1+2\delta)$ and $B+C\to0$, so both jumps are strict. As $u,\delta\to0$, the score tends to three copies of the bare chain (clearing $u$ with joint $11$ mass $O(u)$), giving reference compactness, saturation, negative wall slopes, and a unique root near $Q(1)$.
+
+At $u=0$, $F_A,AT,BT$ become $(1,\delta,\delta)/(1+2\delta)$ times the free probability, $B$ vacant divided by $u$ has the same limit (all four have $O(u)$ biases), and $C$ vacant divided by $u$ has strict signs via $.23>q_0$ (Theorem~\ref{ho:strip}), as do the main spokes and bridge. Far zeros satisfy $ub(q,u)+c(q,u)t^k=0$ ($O(1+|\log u|)$ reversals), giving $|Q'(u)|\le C_\delta(1+|\log u|)$ a.e.\ with local absolute continuity; on $u\le C_\delta\beta^k$, $1/u$ dominates $(k+1)C_\delta(1+|\log u|)$, leaving at most one excluded $u$ per index for a two-sided derivative.
+
+At fixed $\delta$, the tied $T$ vacancy gives loss $\ge c\delta r^d-O(d\alpha^d)$, opposite increments of $F_A,AT,BT$ prevent convexity gains across bias reversals, and small vacancies cost $O(ur^d)$, dominating $4K\alpha^d$ (Lemma~\ref{ho:margins}) for large $d$ and across the finite remainder by continuity at $u=0$. Theorem~\ref{ho:bound}'s strict-jump comparisons therefore apply without assuming rigidity or prior wins.
+\end{proof}
+
+\subsection{Several transmitted modes}
+
+Here bases count original bonds and the leading non-Perron base itself is denoted $r$, with $u=r^d$. Keep the scale and rigidity hypotheses of Theorem~\ref{ho:bound} without its column or activity restrictions, on finite positive matching strips with one driven edge per cell, finite width, and finite range. Require every observed label (or consistent finite list of absolute differences of local expectations) to have strict alternating and isolated signs, except labels with identically zero contrast on nearby complementary inputs. On long complementary gaps, strict signs in bounded wall neighborhoods and background signs elsewhere determine the exact observation by uniform forgetting.
+
+\begin{lemma}[Two stability requirements]\label{ho:obstruct}
+At an interior optimum with a wall zero and no winning improvement at threshold, differentiability in scale forces $A_\rho=0$. Also a tied alternating bias cannot open linearly along a smooth control through a differentiable isolated excess if its isolated signed increment is nonzero at infinitely many sites, assuming a finite list of smooth marks with summably differentiable increments.
+\end{lemma}
+\begin{proof}
+The first claim follows from Theorem~\ref{ho:bound}'s logarithmic trial-length argument (superposition error is exponentially small). For the second, take symmetric second differences in the control with step $h>0$: holding the increment $a$ fixed at its central value, $|b+a|-|b|$ has nonpositive second difference, equal to $-2|b'|h+o(h)$ wherever $a\ne0$. Restoring all increments and strict stabilized backgrounds costs $O(h)$ by summability; taking arbitrarily many fixed sites with $a\ne0$ contradicts differentiability.
+\end{proof}
+
+\begin{theorem}[Seven simultaneous tests]\label{ho:seven}
+Suppose the alternating two-step ratio of largest non-Perron modulus is simple positive $r^2$ and the extensive pair of coefficients below is nonzero. Under all late wins and positive full parity rates, a ratio exceeding two requires one parity on which all first-interaction curvature terms of base greater than $r^2$ vanish. On such a parity the seven expressions below give a necessary test at squared order, sufficient with positive slack above the error. If every other per-bond modulus is strictly below $r^2$, a ratio above two requires one of the seven rational functions to vanish identically.
+\end{theorem}
+\begin{proof}
+\emph{Transfer and errors.}
+A transfer stores finitely many pending occupied vertices; an empty run clears them and boundedly many columns reach any retained state, so fixed-length products are positive at $\rho>0$ (and surviving states forget at $\rho=0$), giving uniform exponential forgetting, summable derivatives, compactness, finite edits, and saturation as in Theorem~\ref{ho:ladder}. Tilt every signed event by $\exp(\pm sc)$ for its oriented score coefficient $c$ in the two treatments so $\partial_s|_{s=0}$ of summed log pressure is the score. Normalize both bulk transfers by the square root of the two-step Perron eigenvalue; in matching Perron coordinates, a core and stretch take the form
+\[
+ h_i\begin{pmatrix}1&B_i\\ C_i&E_i\end{pmatrix},\qquad \operatorname{diag}(1,D_i),
+\]
+ordered by repeated bit $k=\pm1$ (after length $m$, bit $(-1)^{m+1}k$). A row $(1,z)$ maps to $z'=(B'+zDE')/(1+zDC')$ with added log factor $\log(1+zDC')$. Core scalar log derivatives sum to $A$, and the first loss is $\ell_m=-\partial_s\sum_k B_0D_0C_1|_{s=0}$. For a simple mode with common multiplier $\lambda=\sigma r_j$ (absorbing half-core powers into $B_k,C_k$),
+\[
+ \begin{aligned}
+ P_{j,p}&=\sigma^p\sum_{k=\pm1}B_kC_{(-1)^{p+1}k},&
+ g_j&=-\partial_s\log r_j,\\
+ a_{j,p}&=g_jP_{j,p},\qquad
+ h_{j,p}=-\dot P_{j,p},&
+ L_{j,m}&=(ma_{j,p}+h_{j,p})r_j^m
+ \end{aligned}
+\]
+(dropping $j$ on the leading mode). On each parity, $\ell_m$ is an exponential polynomial (allowing Jordan blocks); split it at $Q$ into $l_m$ (bases $>r^2$), $v_m$ (base $r^2$), and a smaller exponential remainder.
+
+For $\theta>r$ close, rows and tilt derivatives contract by $O(\theta^m)$ across a length-$m$ gap, so uniform losses are $\ell_m+O(\theta^{2m})$ and unequal joins (or periodic cuts) of shorter length $n$ cost $O(\theta^{2n})$. On offsets $m_i=d+i$ ($i,j\in\{-1,0,1\}$), inserting $B'+BD(E'-C'B')$ into the next log and expanding to degree $2$ gives the leading-mode second loss
+\[
+ Q_{ij}=-\partial_s\sum_k\Bigl[B_0D_0(E_1-C_1B_1)D_1C_2-\tfrac12(B_0D_0C_1)^2\Bigr]_{s=0},
+\]
+so $Q_{ij}/u^2$ is affine in $d$ at $Q$. All further terms (third passages $\theta^{3d}$ or smaller modes $(\theta\theta')^d$) have base $<r^2$; subtracting the uniform remainder leaves this error per nonzero offset, even across arbitrarily long zero runs (discrepancies contract once from $O(\theta^{d-1})$ and sum to $O(\theta^{3(d-1)})$).
+
+\emph{Localization.}
+Completing the scale square on adjacent tests gives $|x|=O(d\theta^d)$, optimal shift $O(|x|/d+\theta^d)$, and $\widehat G_d=\ell_d(Q)+O(\theta^{2d})$. Nonnegative curvature at wins forces $(r+r^{-1})a_{\bar p}-2a_p\ge0$ and alternation optimality gives $a_p\ge0$; hence both $a_p>0$, at least one curvature is strict, first decreases are $\asymp du$, and $x=O(d^2u)$. Any surviving curvature of base $b>r^2$ and top degree $k$ has magnitude $\ge cd^kb^d$ on a subsequence (grouping coincident unit phases gives positive Cesàro mean of the normalized modulus squared), positive by wins; freezing adjacent $\ell(Q)$ bounds gives middle-third deficits $\gtrsim d^kb^d\gg\theta^{2d}$ and physical widths $\ge cd^{k+1}b^d$, while the strict parity has order $d^2u$. This proves the necessary cancellation.
+
+\emph{The balanced tests.}
+On the remaining parity assume $\Delta^2 l_d\equiv0$. Set
+\[
+ B_d^l=(d+1)l_d-dl_{d+1},\qquad x_c=\bigl((d+1)L_d-dL_{d+1}\bigr)/\kappa,\qquad z=(A_*-B_d^l)/(du^2),
+\]
+so $x=B_d^l/\kappa+O(\theta^{2d})$ and $x-x_c$ has base $<r$. On the three offsets $\{-1,0,1\}$, the possible simple directed cycles are the \emph{three loops} $(-),(0),(+)$, the \emph{three two-cycles} $(-,0),(0,+),(-,+)$, and the \emph{two directed triangles} $(-,0,+),(-,+,0)$. For any simple cycle $c$ with mean offset $s_c=\langle i\rangle_c$, define at threshold (omitting the quotient outside an interior optimum)
+\[
+ \begin{aligned}
+  K&=-J_{\rho\rho},\qquad H=A_{\rho\rho},\qquad M_c=d+s_c-H/K,\\
+  U_i&=(x_c\partial_x A_{\rho,*}-\partial_\rho L_{m_i})/u,\qquad D_c=E_c-(1+s_c/d)E_0,\\
+  E_c&=\bigl\langle(v_{m_i}+x_c\partial_x L_{m_i,*}+Q_{ij})/u^2\bigr\rangle_c-\frac{\langle U_i\rangle_c^2}{2KM_c},
+ \end{aligned}
+\]
+where $0$ is the target loop. Completing the square on the cycle (optimal shift $O(du)$) gives optimized cycle deficit per gap divided by $u^2$ equal to $s_c z+D_c+O(\lambda^d)$ ($\lambda<1$).
+
+Removing the target loop leaves three zero-mean cycles $c\in\{(-,+),(-,0,+),(-,+,0)\}$, two negative-mean cycles $a\in\{(-),(-,0)\}$, and two positive-mean cycles $b\in\{(+),(0,+)\}$. Eliminating $z$ yields the seven tests:
+\[
+ D_c\quad(s_c=0,\ c\ne0),\qquad F_{ab}=\frac{s_bD_a-s_aD_b}{s_b-s_a}\quad(s_a<0<s_b).
+\]
+A negative value beyond the error excludes $d$; if all seven exceed $m\gg\lambda^d$, there is a $z$-interval of length $\gtrsim m$ (physical width $\gtrsim du^2m$). With $u_c=\langle U\rangle_c$, $u_T=\langle U\rangle_{\rm tri}$, and $M_T=d-H/K$, counting off-diagonal edges gives $3(D_{-0+}+D_{-+0})=2D_{-+}+4F_{-0,0+}$ at fixed scale, whereas at an interior optimum left minus right is the weighted-variance loss
+\[
+ \sum_{c\in\{-+,-0,0+\}}\frac{M_c}{K}\left(\frac{u_c}{M_c}-\frac{u_T}{M_T}\right)^2\ge0,
+\]
+vanishing iff all three two-cycles share a common optimal displacement.
+
+For global sufficiency at a common competing scale, decompose a closed walk into simple cycles: each non-target cycle pays at least its separately optimized approximate deficit, target loops retain their exact nonnegative common-scale deficit, and the remainder bound per nonzero offset absorbs all errors. Competing scales satisfy $|\rho-\rho_*|^2=O(|x|)$ (by Lemma~\ref{ho:obstruct} and quadratic bulk loss), freezing powers through $2d$. Outside offsets $|i|\ge2$ have deficit $\gtrsim du$ (fixed), $\gtrsim er^e$ (below $d-K_0$), or $\gtrsim(e-d)du$ (above $d+K_0$), absorbing isolation/closure costs $O(\theta^{2e}+\theta^{2(d-1)})$; padded closure extends to invariant laws.
+
+Without modes at base $r^2$, the seven tests are rational functions on the parity: unless one vanishes identically, each is eventually sign-definite with at least inverse-polynomial magnitude, giving exclusion or squared base. Even with phases, evaluate the gain polynomials at $h_*=H/K$ and put $V=U_0(h_*)$, $L=U_{-1}(h_*)+U_1(h_*)-2V$: if $V\ne0$ and $L\notin\{0,-4V,-6V\}$, every test has nonzero formal residue at $d=h_*$ ($V^2/(2K)$ for opposed pairs; $[V^2-(V+L/j)^2]/(2K)$ for zero-mean cycles of length $j=2,3$). Clearing distinct shifted denominators and multiplying leaves a phase-independent nonzero constant at $h_*$, so after grouping equal phases the product is nonzero and the mean-square argument gives a subsequence where all seven tests have at least inverse-polynomial magnitude (positive by wins), forcing squared base. Failure of the residue test (or any finite-order cancellation) alone yields no full-order identity.
+\end{proof}
+
+\subsection{Two different physical cancellations}
+
+\begin{theorem}[Coincident loop bounds and a mixed tie]\label{ho:real}
+Let $4h^3-17h^2+11=0$, $.90<h<.91$, $Q=1/h-h$, $r=2/3$, $R=4/9$, $b=3/8$. There exist connected finite-width positive matching strips with one driven edge per cell, ordinary partner TV at all vertices, and a simple decreasing wall zero at $Q$. At fixed ceiling and with scale optimization their global widths for $q<Q$ have these orders on both residues of each parity.
+\[
+ \begin{array}{c|cc}
+ &\text{odd}&\text{even}\\\hline
+ \text{coincident loops}&d^2 b^d&d^2r^d\\
+ \text{mixed tie, positive resolution}&d^2r^d&d^2R^d\\
+ \text{mixed tie, negative resolution}&d^2r^d&\text{absent}
+ \end{array}
+\]
+In particular the first ratio is $\log(8/3)/\log(3/2)>2$. These are implicit positive parameter families. No onset index is claimed.
+\end{theorem}
+\begin{proof}
+\emph{Reference and stability.}
+Substituting $l=1/h-1$ into the unit-reference excess yields the stated cubic (opposite endpoint signs, negative derivative on $[.90,.91]$), giving the same $Q$ as Theorem~\ref{ho:tangent}; write $x=Q-q$.
+
+We use a recurring stability principle: near a rigid reference, compactness forces a large minimum gap on maximizing supports and on all finite-edit optima at the fixed ceiling. If $A(Q)=0$ and cyclic losses at $Q$ dominate a positive sum of single-gap charges, then $Q$ is rigid: a finite-edit optimum has bounded one-sided loss tails (replacing long intervals by alternation costs only bounded ends), so each bounded gap occurs finitely often; closing any remaining finite gap inside growing alternating buffers by alternation or a single zero-excess wall yields vanishing cut error by summable variation, contradicting finite-edit optimality. Uniformly positive alternating scale slope (up to $O(1/N)$ or small errors) then gives saturation.
+
+Start with the hard auxiliary score $c|\Delta p_i|+\tfrac12|\Delta(f_i+\eta p_i)|$, taking small $\eta>0$ off the countable isolated-zero set and $c$ near $1$ so $A(Q)=0$ (its coefficient is $-2\sum L_i<0$). Wall slopes converge to the reference slope (Theorem~\ref{ho:hard}); edge terms supply extensive loss $\gtrsim ea_f^e$ ($a_f=\sqrt t$), while the free combination has interior superposition $\eta j+(-D_i-\eta L_i)+(D_{e-i}-\eta L_{e-1-i})$ with opposite increments (no $|\cdot|$ gain): on each parity the sign changes at most once by geometric monotonicity, crossover positions differ by $O(1)$, and comparing ratios with $4$ makes signed mixed vacancy differences telescope on boundedly many runs with $O(a_f^e)$ error, giving uniform charges for rigidity. Replace each hard site by $A,C,B$ ($AC=s_f, CB=s_f^2$, bridge ceiling $(1+s_f+s_f^2)^2/[(1+s_f)(1+s_f^2)]$, large $s_f$ with small independent perturbations), add degree-$2$ centers linked to $A_i,A_{i+n}$ ($n=1,2,3$) by small positive weights, and retune $c$. The leading fast base stays simple near $a_f<.213$ while extra modes tend to $0$, preserving rigidity. Choosing generic perturbations (setting one internal weight to $0$ checks nontrivial analyticity) and one dominant spoke per new center makes all physical labels of this fixed fast graph strict on alternation and at every isolated site.
+
+\emph{Three paths.}
+Attach three disjoint homogeneous paths of $n_j$ sites per cell and edge weights $z_j/(1-z_j)^2$, giving cell multipliers $\lambda_j=(-z_j)^{n_j}$ with $z_j^{n_j}=r,R,b$ and $(n_1,n_2,n_3)=(3,3,3)$ (case~A: coincident loops) or $(4,3,3)$ (case~B: mixed tie). At disconnection these three modes are simple and all others lie strictly below $b$ (including $rR=r^3$); the diagonal Jacobian in path weights keeps $(r,R,b)$ exact at $(Q,\rho=1)$ under small couplings.
+
+A unit pendant leaf at a source vertex (doubling old incident weights) supplies vacancies $f/2,1-f/2$; linking them to a path site with weights $\epsilon(D\pm c')$ ($D>|c'|$) imposes first-order vacancy field $D-c'+c'f$. Moreover, for a degree-$2$ center $Z$ joined to $V,W$ by weights $u,v$,
+\[
+ f_Z+uf_V+vf_W=1+2uv\,\Pr(V,W\text{ vacant})
+\]
+(also inside disjoint vacancy indicators), so fast sources span the singleton and three pair signals ($0\le n\le3$). We claim each path's unmarked core entries in Theorem~\ref{ho:seven}'s coordinates can be prescribed to first order as
+\[
+ B_k=\epsilon(S+kT)+O(\epsilon^2),\qquad C_k=\epsilon(U+kV)+O(\epsilon^2),\qquad E_k=1+O(\epsilon),
+\]
+together with arbitrary first $x$-derivatives of $(S,T,U,V)$. Indeed, for a source signal $F_i^k$ on the wall repeating $k$, form $\mathcal B_k(y)=\sum_i y^i F_i^k$ (summing periodic tails geometrically; bilateral periodic continuations vanish). Path vacancy convolution with covariance $\propto\lambda^{|N-i|}$ (at one microscopic edge, joint vacancy exceeds squared vacancy via $p=z_j/(1+z_j)$, $f=(1-z_j)/(1+z_j)$) makes first row/column variations nonzero constant multiples of $\mathcal B_k(1/\lambda)$ and $\mathcal B_k(\lambda)$. By \texttt{walljets.py}, for $F_i^k=\Pr(i,i+n\text{ vacant})$ ($0\le n\le3$) in the hard reference, the four columns
+\[
+ \bigl(\mathcal B_++\mathcal B_-,\;\mathcal B_+-\mathcal B_-,\;
+ \partial_h(\mathcal B_++\mathcal B_-),\;\partial_h(\mathcal B_+-\mathcal B_-)\bigr)^{\mathsf T}
+\]
+have rank $4$ at $y=\lambda,1/\lambda$ for $\lambda=\pm2/3,-4/9,-3/8$: incorporating exterior odds $L,R'$ via endpoint monomer weights $1+L,1+R'$ ($1/(1+L+R')$ at $n=0$, advancing $L$ by $w_i/(1+L)$), exact one-sided propagation gives $a+c't^m$ on $i=k'+2m\ge0$ (reflected on $i<0$), and evaluation at $h=234+\zeta$ ($\zeta^2=0$) modulo $1013$ (where the irreducible cubic vanishes at $234$) gives pivots in columns $0,1,2,3$ for every argument. This persists for the fast graph and $x$-derivatives ($dx/dh\ne0$), and shifting sources by $1$ multiplies by $y$, separating $\lambda$ from $1/\lambda$. Adding translates of the fast $A$ signal by $(Y-\lambda)(Y-1/\lambda)$ preserves the prescribed data while acting nontrivially on alternation (nonzero at $-1$; geometric covariance sums give nonzero factors $[-z_j-(-z_j)^{n_j-1}]/[1+(-z_j)^{n_j}]$ for vacancies and $[1-(-z_j)^{n_j-1}]/[1+(-z_j)^{n_j}]$ for edges), making all physical path and link labels strict for small $\epsilon>0$ after avoiding finitely many hyperplanes and isolated sites.
+
+\emph{Independent tilt controls.}
+With drive indicator $P_i$, path-site-$0$ vacancy $Y_{j,i}$, and first-word sign $\chi_i=\pm1$, add to the auxiliary score (absorbed into reserved pieces $c'|\Delta p_i|$ so carrier signs hold on sparse inputs)
+\[
+ \sum_{i,j}\Bigl[t_j\chi_i\Delta\mathbb E(P_iY_{j,i})
+ +\sum_{l=0,1}v_{jl}\frac{\chi_i+\chi_{i-1}}{2}\Delta\mathbb E Y_{j,i+l}\Bigr].
+\]
+Adjusting $c$ restores the fast score at disconnection, while $g_j=t_j(p_H-p_L)(1-z_j)/(1+z_j)$ (mean sublattice tilt $t_j(p_H-p_L)/2$ scales log modulus by $-2(1-z_j)/(1+z_j)$). Allowing also wall impulses with centered $Y_{j,i+l}$ times a translated fast vacancy (four independent source positions, $l=0,1$; two-direction determinant $\propto\lambda-1/\lambda$) freely prescribes disconnected $\dot B_\pm,\dot C_\pm$ and their first $x$-derivatives near $0$.
+
+\emph{Exact equations.}
+Let $p$ be the proposed narrow parity (odd in A, even in B). Set
+\[
+ \mathcal U=(r+r^{-1})a_{\bar p}-2a_p,\qquad
+ \mathcal V=(r+r^{-1})h_{1,\bar p}-2h_{1,p}+(r-r^{-1})a_{\bar p},
+\]
+and $T_{ij}=(L_{2,d+i}+Q_{ij})/R^d$. At $(Q,\rho=1)$ impose the three base equations, $A=0$, $\mathcal U=\mathcal U_x=\mathcal V=\mathcal V_x=0$ (so $L_{1,d+i}$ and its $x$-derivative are affine in $i$), and both affine coefficients of
+\[
+ (T_{--}+T_{++})/2-T_{00}\equiv0\quad(\text{A}),\qquad (T_{-+}+T_{+-})/2-T_{00}\equiv0\quad(\text{B}).
+\]
+Put $k_0=(r+r^{-1})/2$ and $w=(k_0-1)/(k_0+1)=1/25$, fix small $g_1>0$, and take limiting first-path data
+\[
+ \begin{array}{c|cc}
+ &(S,T,U,V)&(S_x,T_x,U_x,V_x)\\\hline
+ A&(1,1,-w,-1)&(0,0,w,1)\\
+ B&(1,1,1,-w)&(0,0,-1/w,1)
+ \end{array}
+\]
+Since $P_o/\epsilon^2\to2\sigma(SU+TV)$ and $P_e/\epsilon^2\to2(SU-TV)$, both entries are positive with stationary ratio $k_0$ (three entries including $r^i$ are $(72,52,32)/25$), and $(U,U_x)$ gives a triangular nonzero diagonal for $(\mathcal U,\mathcal U_x)/\epsilon^2$. Zeroing limiting projected tilts on paths $1,2$, varying $\dot B_k=kD$ shifts $(h_{1,o},h_{1,e})/\epsilon$ by $(-2\sigma_1DV,2DV)$, giving a nonzero diagonal for $(\mathcal V,\mathcal V_x)/\epsilon$. On paths $2,3$ take $(0,1,0,-1)$ with zero derivatives ($P_p/\epsilon^2\to2$); the affine identity's slope/constant vary nontrivially with $g_2$ (by $R+R^{-1}-2>0$) and the second endpoint tilt. With $a=2\lim a_{1,o}/\epsilon^2>0$, the two-passage slopes in units $a\epsilon^2$ are $-r^{i+j}$ (equal offset parities) and $-r^{i+j}/k_0$ (unequal) in A, and $r^{i+j}$ (equal) and $k_0r^{i+j}$ (unequal) in B; choosing $2g_2=a$ (in A, adding $r^{2i}$) or $g_2=0$ (in B) yields the balanced test slopes:
+\[
+ \begin{array}{c|cc}
+ &A&B\\\hline
+ (-,+)&25/72&0\\
+ (-,0,+),(-,+,0)&25/108&25/216\\
+ F_{(-),(+)}&0&25/72\\
+ F_{(-),(0,+)}&25/351&25/108\\
+ F_{(-,0),(+)}&25/156&25/108\\
+ F_{(-,0),(0,+)}&25/144&25/144
+ \end{array}
+\]
+On path $3$, take small $g_3>0$ (or $g_3<0$ for negative B) and $\dot B_k=kD_3$ ($D_3<0$ small), giving $h_{3,p}/\epsilon\to-2D_3>0$ and $a_{3,p}/\epsilon^2\to2g_3$. Solving the three base equations and $A=0$ first, the remaining six divided equations have triangular invertible Jacobian, so the implicit function theorem gives exact roots with $O(\epsilon)$ shifts and all six strict signs preserved.
+
+\emph{Uniform passage to positive coupling.}
+Before fixing $\epsilon$, the three-mode + leading-pair expansion has remainder $O(\epsilon\sum\xi^{e_i})$ ($\xi<b$, subtracting the disconnected value), while first and third passages supply $(c_2e-C)\epsilon^2r^e$ and $c_3\epsilon b^e-C\epsilon^2(e+1)b^e$ against $O(\epsilon^2(n+1)R^n)$ from the second passage and pair. Thus uniform charges at $Q$ dominate $c_0\sum_i(e_ia_f^{e_i}+\epsilon b^{e_i}+\epsilon^2e_ir^{e_i})$ (even for $g_3<0$, via $D_3<0$). Choosing a large cutoff then small $\epsilon$ yields rigidity, saturation, and negative wall slope; once $\epsilon$ is frozen, leading positive extensive coefficients alone preserve uniform charges under small further perturbations ($\theta^2<r$).
+
+\emph{Ordinary physical labels.}
+Express $P_i$ via $1$ minus vacancy and other incident edges at $B_i$, and each undriven edge probability as its activity times endpoint joint vacancy; every auxiliary term becomes a constant-coefficient linear combination of joint vacancies of $\le3$ vertices. Fresh degree-$2$ centers reduce triples to pairs and then pairs to singles (dominant first spokes preserve strictness, freezing earlier weights before each step). Compensate each $|\Delta\sum c_vf_v|$ with unit leaves and add a collector $H$ with spokes $\tau(D_v\pm c_v)$ ($D_v>|c_v|$), so $\Delta f_H=-\tau\Delta\sum c_vf_v+O(\tau^2)$. Attach a private $L$-vertex path to $H$ with $t_L=1-L^{-2}$, last weight $t_L/(1-t_L)$, remaining weights $t_L/(1-t_L)^2$, and collector spokes scaled by $1/(1-t_L)$: backward odds preserve $H$'s measure while path edge differences $(-1)^{j-1}t_L^j\Delta f_H$ and telescoping absolute vacancy differences (summing to $|\Delta f_H|$) amplify $|\Delta f_H|$ by $M_L=\tfrac12+\sum_{j=1}^L t_L^j\to\infty$. Dividing the full physical sum by $M_L\tau$ suppresses all other finitely many marks without changing winners.
+
+At each stage (and for small $\tau$ followed by large finite integer $L$ at fixed $\tau$), the local deletion identities hold at fixed exterior boundary states, nonconstant collector insertions carry factor $\tau$, extra zero-coupling states are transient, and collector paths integrate exactly inside a cell. Hence normalized transfers, simple projections, and first tilt/physical derivatives converge in $C^1$ in the controls, keeping all strict signs on a bounded core. Solving the three base equations ($z_j^{n_j}$ holding $r,R,b$ exact at $Q,\rho=1$) first to extract the reduced system $F_{\tau,L}(y)=0$ for the remaining seven controls (wall equation $A=0$ plus the six divided affine/curvature equations) near the previous simple root $y_0$ with nonsingular Jacobian $J_0$, define $T(y)=y-J_0^{-1}F_{\tau,L}(y)$. Local $C^1$ convergence yields a radius $s>0$ and $\eta<1$ such that
+\[
+ \sup_{B_s(y_0)}\|DT\|\le\eta<1,\qquad \|J_0^{-1}F_{\tau,L}(y_0)\|\le(1-\eta)s
+\]
+for small $\tau$ and large discrete $L$, so $T$ contracts the closed ball $B_s(y_0)$ into itself and gives a unique retuned exact root preserving positivity, strict signs, negative wall slope, rigidity, and strict margins. Freeze this finite positive network before sending $d\to\infty$.
+
+\emph{Resolution.}
+At the stated parameters $r=2/3$, $R=r^2=4/9$, $b=3/8$, and fixed fast base $a_f<.213$, the spectral gaps satisfy $a_f<r^3=8/27<b<r^2=R$. On the narrow parity, adjacent tests force $x=x_c+O(\operatorname{poly}(d)R^d)$, and with
+\[
+ N_{ij}=L_{1,d+i}+x_c\partial_x L_{1,d+i}+L_{2,d+i}+Q_{ij}+L_{3,d+i},
+\]
+the transition deficit is $N_{ij}-(1+i/d)N_{00}+iA/d$ up to summed error $O(\xi^d)$ ($\xi<b$) per nonzero offset, even across arbitrarily long target runs: moving the second interaction, higher-order $x-x_c$ terms in the first interaction, and three-stretch or smaller-mode pair terms are all bounded by $\operatorname{poly}(d)r^{3d}=o(b^d)$, and Theorem~\ref{ho:seven} supplies the closed-walk and cut estimates. Six balanced margins are $\gtrsim dR^d$; the seventh is
+\[
+ \tfrac12\Delta^2 L_{3,d}=\tfrac12 b^d\bigl[d\bigl((b+b^{-1})a_{3,\bar p}-2a_{3,p}\bigr)+O(1)\bigr],
+\]
+whose leading sign is $\operatorname{sgn}(g_3)$. In A, opposed loop bounds enclose an interval of order $d^2b^d$ in $A$ (hence in $q$ via nonzero slope), while all other margins are larger; in B, the zero-mean test is $A$-independent at this order, leaving width $\asymp d^2R^d$ ($g_3>0$) or excluding $d$ throughout ($g_3<0$). Middle thirds win in the positive cases by Theorem~\ref{ho:seven}, and the other parity has width $\asymp d^2r^d$. Finally, any $\gamma\in(2,3)$ is realized in A by taking $r$ near $2/3$, $R=r^2$, $b=r^\gamma$: then $a_f<r^3<b<r^2$ persists, and varying $r$ avoids finitely many rational-determinant zeros of the rank test while preserving all six strict signs, nonzero Jacobians, and spectral error gaps.
+\end{proof}
+
+\subsection{Tests that need fewer spectral assumptions}
+
+\begin{corollary}[A direct projection criterion]\label{ho:project}
+Keep the strict-sign, rigidity and scale hypotheses of Theorem~\ref{ho:seven} and its simple leading mode, without assuming any wins. Positive $a_p$ and strictly positive $(r+r^{-1})a_{\bar p}-2a_p$ on both parities suffice for all late global widths to have order $d^2 r^d$. In two states with positive one-step traces and nonzero leading pair, all late wins force these strict inequalities.
+\end{corollary}
+\begin{proof}
+For $F_d=da_pr^d$, $\Delta^2F_d\asymp dr^d$ and telescoping gives $F_d-F_{d+1}=\sum_{j>d}\Delta^2F_j\asymp dr^d$; middle thirds of frozen adjacent intervals have margins $\asymp dr^d$, so Theorem~\ref{ho:seven}'s offset, far, and cut bounds apply without assuming wins. Choosing cyclic bases $R_k$ with leading blocks $(1,\mu_k)$ ($\mu_H\mu_L=r^2$) and letting $b_k,c_k$ be the $(0,1),(1,0)$ entries of $R_{\bar k}^{-1}R_k$ divided by its $(0,0)$ entry,
+\[
+ a_o=-(\partial_s\log r)(b_H\mu_Hc_H+b_L\mu_Lc_L)/r,\qquad a_e=-(\partial_s\log r)(b_Hc_L+b_Lc_H).
+\]
+In two states (Theorem~\ref{ho:bound}), $a_o/a_e=(X+Y)/(2r)$ with $XY=r^2$ and $X,Y<1$ from positive traces; late wins force $a_p>0$, hence $X,Y>0$ and $2r\le X+Y<1+r^2$, giving strictness. If the raw tilted determinant factors into a common label factor times a fixed monomial in the driven activity, opposite log derivatives cancel and $\partial_s\log r=-J$.
+\end{proof}
+
+\begin{theorem}[First interaction with several dominant modes]\label{ho:multi}
+Keep the strict signs, rigidity, scale and late-win assumptions, now allowing arbitrary multiplicities, phases and Jordan blocks. Let $\alpha\in(0,1)$ be the square root of the largest non-Perron two-step modulus after normalization. Form $\ell_d$ by the full complementary block in Theorem~\ref{ho:seven}. After grouping equal phases on each parity let $\gamma$ be its largest surviving per-bond base and $\nu_p$ that of $\Delta^2\ell_d$ on parity $p$, zero for an empty expansion. If $\gamma>\alpha^2$, both widths are bounded by $\exp(o(d))\gamma^d$, some $\nu_p=\gamma$, and every $\nu_p>\alpha^2$ equals the width base on that parity whenever its full limit exists.
+\end{theorem}
+\begin{proof}
+For $\theta>\alpha$ close, put $v_i=\theta^{e_i}$ and let $\xi_i$ be the norm of the uniform-row discrepancy (including tilt derivative) on the full complementary block. Then $\xi_{i+1}\le Cv_i\xi_i+C\mathbf{1}_{e_i\ne e_{i+1}}(v_i+v_{i+1})$; multiplying by $v_{i+1}$ and summing bounds join errors by $O(v_i^2+v_{i+1}^2)$. Completing the scale square gives
+\[
+ \widehat G_d=\ell_d+O_\theta(\theta^{2d}+|x|\theta^d+x^2/d),
+\]
+so adjacent tests force $|x|=O_\theta(\theta^d)$, wins give $\ell_d,\Delta^2\ell_d\ge -C_\theta\theta^{2d}$, and outer widths are $O(d|\Delta^2\ell_d|)+O_\theta(\theta^{2d})$.
+
+Put $L_d=d^k\gamma^d$ for the leading size (highest degree $k$). Writing the normalized leading part as $\sum c_j\zeta_j^d$ with distinct unit phases $\zeta_j$ and passing to converging subsequences $\zeta_j^d\to z_j$, the limit $\gamma^n\sum c_jz_j\zeta_j^n$ of $\ell_{d+n}/L_d$ is nonnegative, convex, and tends to $0$ as $n\to\infty$; any zero or flat step would force a zero forward tail, contradicting the Vandermonde determinant. By compactness, $\ell_d,\ell_d-\ell_{d+1}\asymp L_d$; since $\gamma\zeta_j\ne1$, second differencing preserves top terms, so some $\nu_p=\gamma$.
+
+For $\theta^2<\nu_p$, Theorem~\ref{ho:seven}'s mean-square argument gives $\Delta^2\ell_d\gtrsim d^j\nu_p^d$ infinitely often ($j$ top degree). On the middle third of the $\ell$-thresholds (at $x\asymp dL_d$), adjacent deficits dominate $\theta^{2d}$, bounded offsets lose at most $O_\theta(\theta^{2d})$, and far gaps give $\gtrsim(e-d)L_d$ ($e\ge d+K_0$) or $\gtrsim L_e$ ($N\le e\le d-K_0$), paying all unequal-join errors at a common competing scale. Hence widths exceed $cd^{j+1}\nu_p^d$ along this subsequence, matching the outer bound.
+\end{proof}
+
+\begin{corollary}[Two polynomial coefficients before the full cycle test]\label{ho:moving}
+In Theorem~\ref{ho:seven} suppose all other modes have per-bond bases strictly below $r^2$ and $\Delta^2 L_d=0$ identically on parity $p$ at threshold. Define
+\[
+ \mathcal T_i=L_{d+i}+x_c\partial_x L_{d+i,*}
+ -\frac{u^2 U_i^2}{2[K(d+i)-H]} .
+\]
+Omit the last term outside an interior optimum. In $(\mathcal T_{-1}+\mathcal T_1-2\mathcal T_0)/u^2$ the polynomial part has degree at most three. The cubic coefficient is
+\[
+ \frac{D}{\kappa}\,\partial_x\bigl[(r+r^{-1})a_{\bar p}-2a_p\bigr]_*
+ -\frac{D^2}{K}(\partial_\rho\log r)^2,\qquad D=a_p-r a_{\bar p},
+\]
+with the same omission. Inspect the cubic and then the quadratic coefficient. If the first nonzero one has degree $j$, a negative sign excludes the parity, while a positive sign gives widths of order $d^{j+1}r^{2d}$.
+\end{corollary}
+\begin{proof}
+At $\Delta^2L_d\equiv0$, differentiating $r^d$ contributes $0$ to the chord and $x_c\sim Dd^2u/\kappa$. The leading terms $U_i/d^2$ form an arithmetic progression of step $D\partial_\rho\log r$, whose squared second difference gives the second term (while $H$ stays in the denominator for degree $2$). Since every balanced non-target cycle on $\{-1,0,1\}$ assigns equal positive masses to $\pm1$, all seven tests at degrees $2,3$ are positive multiples of the same second difference (and $Q_{ij}/u^2$ is only affine). Theorem~\ref{ho:seven} then yields exclusion or width $\asymp d^{j+1}r^{2d}$; at lower degrees, separate directed costs must be retained.
+\end{proof}

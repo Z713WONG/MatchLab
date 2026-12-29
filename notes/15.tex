@@ -1,0 +1,164 @@
+\section{Signed responses at a single change of phase}
+Can the response to one phase change cancel on every deletion set? A local obstruction and a moving-root test provide separate criteria.
+
+We use the matching strip of Note 12 (connected, finite-width, finite-range periodic lift over $\mathbb Z$ with positive orbit-periodic ordinary activities and one driven orbit), together with its exponential locality estimates, projection lemma with infinitely many signs, and polynomial prefix bound for stationary walls. Parallel edges are sampled separately; a mark $\ell$ is an unordered partner pair (alternatives merged, $\omega_\ell=1$) or a vacancy ($\omega_\ell=1/2$), with a fixed anchor per orbit. In two independent treatments, the driven activities at $i$ are $e^{x\pm t\chi_i}$ with $\chi_i=(-1)^i$, $t>0$, $v=e^{x+t}$, $u=e^{x-t}$. A wall replaces $\chi_i$ by $\eta_i\chi_i$, where $\eta_i=1$ for $i\le 0$ and $-1$ for $i>0$.
+
+\begin{lemma}[Changing the law of the union]\label{sw:union}
+On a finite interval, forget sample colors in the combined multigraph while retaining multiplicities. Its alternating law is proportional to
+\[
+ e^{xN}\prod_\alpha w_\alpha^{N_\alpha}\prod_P 2\cosh(tg_P),
+ \qquad g_P=\sum_{e_i\in P\ \mathrm{driven}}\chi_i\tau_{e_i},
+\]
+where $N,N_\alpha$ count driven and ordinary orbit uses and $P$ runs over multiplicity-one components with alternating edge signs $\tau_e$. For a prescribed signed difference of weighted mark totals, let $L_P$ be the signed edge-sign sum minus half the signed incident sign at each path end (using its vacancy signing), and set $S=\sum_P L_P\tanh(tg_P)$. With tildes for the wall and its signing and $R=\prod_P\cosh(t\widetilde g_P)/\cosh(tg_P)$, the change in expected totals is
+\[
+ \frac{E[R(\widetilde S-S)]+\operatorname{Cov}(R,S)}{ER}.
+\]
+\end{lemma}
+\begin{proof}
+Doubled edges have fixed colors. Each remaining nontrivial component is a path or even cycle with weights $e^{\pm tg_P}$, summing to $2\cosh(tg_P)$ with mean sign $\tanh(tg_P)$. At a path end the vacancy has the opposite color to the incident edge, so $S$ is the conditional mean. For independent uncolored draws $1,2$, set $Y=R_1(\widetilde S_1-S_2)$; then
+\[
+ \frac{E(R\widetilde S)}{ER}-ES=\frac{EY}{ER}=\frac{E[R(\widetilde S-S)]+\operatorname{Cov}(R,S)}{ER}.
+\]
+At fixed $t$ and signings, if $D_a$ differentiates in an orbit log weight and $C_a$ counts its total uses in both draws, then with $U^\circ=U-EU$,
+\[
+ D_aEY=E(Y^\circ C_a^\circ),\qquad D_bD_aEY=E(Y^\circ C_a^\circ C_b^\circ),
+\]
+since differentiating centers contributes zero-mean factors.
+\end{proof}
+
+\subsection{One change of activity}
+Let $d_{i\ell}$ and $\chi_i t_\ell$ be the wall and alternating probability differences. Freeze binary signs $\gamma_{i\ell}$ of $\chi_i d_{i\ell}$ and $\sigma_\ell$ of $t_\ell$ (either choice at zero), and set
+\[
+ J=\sum_\ell\omega_\ell|t_\ell|,\qquad A=\sum_{i,\ell}\omega_\ell(|d_{i\ell}|-|t_\ell|),
+\]
+using the signed analytic extensions below for derivatives.
+
+\begin{theorem}[Equal flip masses and path moments]\label{sw:flip}
+In either wall exterior $E$, fix all activities except the drive $e_0$. Give each simple path or even cycle $P$ through $e_0$ (including parallel two-cycles) alternating signs $\tau_e$ with $\tau_{e_0}=+1$. Define $\Delta_{i\ell}(P)$ as the sum of $\tau_e$ over partner alternatives, $-\tau_e$ for an endpoint vacancy, and $0$ for other vacancies. With $Z_{E,w}$ the partition sum at central activity $w$, set
+\[
+ b_{E,P}=(v-u)\prod_{e\in P\setminus\{e_0\}}w_{E,e}\frac{Z_E(G-V(P))^2}{Z_{E,v}Z_{E,u}}
+\]
+(limits on increasing free intervals). Both exteriors share total mass
+\[
+ \delta=\sum_P b_{E,P}=\frac{(v-u)r}{(1+vr)(1+ur)},
+\]
+where $r$ is the probability that both endpoints are vacant after deleting only $e_0$ in either exterior.
+
+Define integers $a_{i\ell}$ by $a_{i\ell}-a_{i-1,\ell}=\gamma_{i\ell}$ with
+\[
+ a_{0\ell}=\begin{cases}\tfrac12\sum_i(\eta_i\gamma_{i\ell}-\sigma_\ell),& t_\ell\ne 0,\\0,& t_\ell=0,\end{cases}
+\]
+and set $(j(P),a(P))=\sum_{i,\ell}\omega_\ell\chi_i\Delta_{i\ell}(P)(\sigma_\ell/2,a_{i\ell})$. Then $(J,A)=\sum_{E,P}b_{E,P}(j(P),a(P))$. With $p=b/(2\delta)$ and $h=\partial_x\log p$, the frozen equations $J_x=A=A_x=0$ at $J>0$ are equivalent to
+\[
+ E_p a=E_p(ah)=0,\qquad \partial_x\log\delta=-E_p(jh)/E_pj.
+\]
+\end{theorem}
+\begin{proof}
+Flipping only $e_0$ in both treatments shifts the swapped wall one step left, so $K_{i\ell}=d_{i\ell}+d_{i+1,\ell}$ sums the two low-to-high effects. Cross-multiplying probabilities on a finite interval, pairs agreeing on $e_0$ cancel; putting the occupied copy first leaves $v-u$, and swapping colors outside the disagreement component $P$ cancels external mark differences while locking $V(P)$, yielding $Z_E(G-V(P))^2$. Passing to the limit gives $K_{i\ell}=\sum_{E,P}b_{E,P}\Delta_{i\ell}(P)$, and the unmerged drive marginal $wr/(1+wr)$ gives $\sum_P b_{E,P}=\delta$.
+
+For equality of $r$, normalize the high and low steps $H,L$ by the square root of the leading eigenvalue of $HL$ (indexing drives by earlier endpoint) and transport Perron rays via $Hr_L=r_H$, $Lr_H=r_L$, $l_H H=l_L$, $l_L L=l_H$. Then
+\[
+ \frac{l_H H r_H}{l_H L r_H}=\frac{l_L r_H}{l_H r_L}=\frac{l_L H r_L}{l_L L r_L},
+\]
+with positive contractions by locality and empty clearing; each ratio equals $(1+vr)/(1+ur)$, strictly increasing in $r$.
+
+Each weight is $(1-u/v)$ times the probability of $P$ with $e_0$ used only in sample 1 at $(v,u)$. A length-$n$ path spans $\ge cn-O(1)$ cells; uniformly positive local clearing at disjoint cuts gives an exponential tail in $n$. Each deleted partition ratio is a product of vacancy probabilities bounded below individually, and Note 12's locality applies with incident weights masked to zero, so fixed positive-order derivatives of $\log b_{E,P}$ are $O(1+n)$ on compact positive boxes ($v>u$), justifying limits and termwise differentiation even with $\operatorname{poly}(n)$ factors.
+
+Finally, $m_i=\chi_i d_{i\ell}$ satisfies $\chi_i K_{i\ell}=m_i-m_{i+1}$ and $m_i\to\pm t_\ell$ exponentially at $\mp\infty$, so $\sum_i\chi_i K_{i\ell}=2t_\ell$. Summing by parts against $a_{i\ell}$ after subtracting $\eta_i t_\ell$ gives
+\[
+ \sum_i a_{i\ell}\chi_i K_{i\ell}=\sum_i\gamma_{i\ell}(m_i-\eta_i t_\ell)+2a_{0\ell}t_\ell,
+\]
+with finite correction for $t_\ell\ne 0$. Holding signs and $a_{i\ell}$ fixed defines the analytic extension agreeing with $A$ at the base point; the product rule yields the moment equations.
+\end{proof}
+
+\begin{theorem}[Obstruction on a bounded vertex set]\label{sw:parity}
+Suppose the ordinary orbit weights are algebraically independent over $\mathbb Q$ (a full-measure condition). For any binary signs and integer constants $a_{0\ell}$, there is a finite vertex set $V$ (lying in a ball depending only on the strip) such that
+\[
+ \sum_{P:\,V(P)=V,\ P\text{ uses only }e_0}b_{E,P}a(P)
+\]
+is nonzero with the same sign in both exteriors. Moreover, in each exterior some set $V$ in that ball has nonzero unrestricted sum over $V(P)=V$ or nonzero frozen $x$-derivative thereof.
+\end{theorem}
+\begin{proof}
+Set $D_{i\ell}=\chi_i a_{i\ell}$ and $f_{xy}=D_{\{x,y\}}-(D_x+D_y)/2$; interior cancellation gives $a(P)=\sum_{e\in P}\tau_e f_e$. Since consecutive charges sum to a binary sign, vacancy colors $D_x\bmod 2$ flip under unit translation, and $f_{xy}=0$ forces equal endpoint colors. Deleting all drives except $e_0=AB$, its component meets every ordinary orbit (follow ordinary edges to the first drive and translate it to $e_0$). If $f$ vanished on $AB$ and all these representatives, color equality would translate to every edge, contradicting connectedness and parity flip; hence some $f_e\ne 0$ occurs within a fixed radius.
+
+Dividing out the positive exterior factor turns the one-drive sum on $V$ into a $\mathbb Q$-polynomial in ordinary weights, identical in both exteriors. Assume these vanish on a large fixed ball. On $\{A,B\}$, two-cycles cancel, forcing $f_{AB}=0$. Adding $X$ forces $f_{AX}=f_{BX}=0$ by comparing coefficients unless $AX,BX$ share an orbit—i.e., one vertex type with $A=0,X=h,B=2h$ and $f_{AX}+f_{BX}=0$. Adding $Y=-h$ (where $f_{YA}=0$), the square of the displacement-$h$ weight appears only on $\{Y,A,B,X\}$ with coefficient $-f_{BX}$, resolving this exception.
+
+At minimal remaining line-graph distance $d\ge 2$ of a nonzero $f_e$, take $AB$, a shortest route to the nearer endpoint of $e$, and $e$ itself. This set has one vertex per intermediate distance layer from $\{A,B\}$, with the endpoints of $e$ in layers $(d-1,d)$ or both in $d-1$; only $e$ and its parallels have distance $d$, always carrying sign $(-1)^d$ (including a four-cycle when both endpoints lie in layer $1$). Thus all nonzero terms share one sign and the chosen path contributes.
+
+For unrestricted sums, repeat in the full graph. On the two- and three-vertex tests and the four-vertex midpoint set, at most one extra drive can appear (drives are disjoint or paths of one displacement, so only $YX$ can be added in the midpoint case). Vanishing of both sum and $x$-derivative kills the $e^x$-constant and linear parts separately, forcing $f=0$ on the extra three-vertex drive; the distance-$d\ge 2$ step needs no further separation. Finitely many distances and midpoint enlargements suffice. (Cancellation across different sets is not precluded.)
+\end{proof}
+
+\begin{proposition}[Prescribed occupations]\label{sw:cond}
+Assume the ordinary graph (all drives removed) has an infinite component and drives are disjoint or join translates at even displacement. Outside a null set of ordinary weights, for every canonical wall signing, every $r\ge 2$, and every distance cutoff, there exist $r$ mutually farther compatible drives with nonzero mixed difference in the signed total (prescribing their occupations, setting all other drives empty, using global signs of $d_{i\ell}$ with a fixed tie rule, and subtracting the all-empty reference termwise). For disjoint drives and even $r$, the same holds on adding the corresponding difference for freeing those drives from full occupation.
+\end{proposition}
+\begin{proof}
+Prescribing occupied set $S\subset I$ deletes its endpoints from the ordinary graph; sum over $S\subset I$ with weight $(-1)^{r-|S|}$. Exponential locality gives analytic differences with exponential prefix approximation (including derivatives) down to zero ordinary weights. By Note 12's projection lemma (no auxiliary variables) and polynomial prefix bound, over countably many $I,r$, and cutoffs, simultaneous vanishing outside a null set implies identities for the same frozen signs, extending analytically to the origin.
+
+Eliminating vacancies by conservation gives ordinary edge coefficients $c_{xy}=\beta_{xy}-(\beta_x+\beta_y)/2$ (from global signs $\beta$); direct driven terms are linear and drop out. Differentiating ordinary log partition under formal tilt $w_e e^{sc_e}$ at $s=0$, Note 12's connected-list expansion yields, for every monomial,
+\[
+ \sum_H b_H\sum_{e\in H}c_e=0,\qquad b_H>0,
+\]
+since inclusion-exclusion selects lists $H$ touching all endpoint sets in $I$ with common factor $(-1)^r$ times the degree sign (the full-background difference selects lists touching those drives and no others, adding positive multiplicity for even $r$); only finitely many placements occur at fixed degree.
+
+Push the cutoff past all finite-component spans (finitely many translation classes). Translating $I$ yields linear recurrence rows in the shift on the finitely many infinite-component edge orbits; at shift $1$, each row is the multiplicity vector times $\sum b_H$. For each orbit, join a representative by ordinary paths to $r$ distant drive endpoints in its component (a repeated vertex type supplies a stabilizing shift, and connectedness supplies an incident drive); comparing this list with the same list repeating the representative once shifts the normalized shift-$1$ row by that coordinate vector. Thus some square minor has nonzero determinant at $1$, and its adjugate gives a nonzero scalar recurrence on each coefficient sequence with nonzero extreme coefficients after shifting. Finiteness of the alphabet forces periodicity (repeated blocks propagate uniquely both ways).
+
+Take a common period $T$ preserving each component. Across any ordinary edge, exactly one endpoint sign cannot flip under $T$ (else the partner sign difference would be odd), so all vacancy signs either flip or persist per component, and $2T$ preserves every sign there. Opposite wall phases at $\pm\infty$ then force every alternating contrast in the component to vanish, contradicting Note 12's staggered variance bias for the combined drive partner (at an incident endpoint, either an ordinary alternative is present—already impossible—or the one or two driven terms share one strict sign, violating conservation).
+\end{proof}
+
+\subsection{Analytic tests on a moving graph}
+Let $F(q,z),B(q,z)$ be a real analytic family indexed by sign tables, both vanishing identically on their graphs $q=Q(z)$ over a common box (e.g., frozen excess and its partial scale derivative along an optimizing scale). All results below assume these graph identities and concern tables differing only on finitely many infinite rays of binary signs, with uniform fixed-derivative bounds on smaller boxes and exponential closeness of rows and graphs (in fixed derivatives) for tables sharing a depth-$m$ prefix on every ray. Write $j^L$ for all derivatives through order $L$ at an interior point $z_0$.
+
+\begin{lemma}[Visibility of a sum of frequencies]\label{sw:vis}
+Assume polynomially many prefixes of depth $n$. On each graph, let a real ray term have expansion
+\[
+ e_n(z)=\sum_j P_j(n,z)\lambda_j(z)^n+O((\theta R(z))^n),
+ \qquad |\lambda_j|=R\in(0,1),\quad 0<\theta<1,
+\]
+with finitely many analytic bases, polynomial amplitudes with analytic coefficients, the same uniform derivative/prefix bounds, and exponentially smaller remainders in fixed derivatives. If $R$ stays bounded away from $0$ and $1$, some highest-degree coefficient stays bounded away from $0$, and the directional log derivatives $D\log(\lambda_j/R)$ are uniformly separated along one real direction $D$, then a.e. simultaneously over these graphs, $|e_n|\ge R^n n^{-D_0}$ eventually for some fixed $D_0$.
+\end{lemma}
+\begin{proof}
+Normalize by $R^n n^p$ ($p$ maximal degree) and set $z_j=D\log(\lambda_j/R)$. Applying $n^{-k}D^k$ ($0\le k<s$) yields, up to $O(1/n)$, the invertible Vandermonde matrix $(z_j^k)_{k,j}$ times the leading-coefficient vector with unit phases, bounding some entry away from $0$. By the next derivative bound, this persists on an interval of length $c/n$, where the sublevel set $\{|\cdot|\le\delta\}$ has length $O(\delta^{1/s}/n)$: empty for $k=0$ and small $\delta$, while for $k\ge 1$ a set of length $l$ contains $k+1$ points spaced by $l/(2k+2)$ whose divided difference is $O(\delta/l^k)$ yet $\gtrsim n^k$ by Rolle's theorem. Covering each line by $O(n)$ intervals and integrating transversely gives volume $O(\delta^{1/s})$. Prefix representatives approximate normalized values exponentially (powering unit phases costs $\le n$); summing over polynomially many representatives with $\delta=2n^{-D_0}$ is summable for large $D_0$.
+\end{proof}
+
+\begin{theorem}[Isolation with shared exponential modes]\label{sw:mode}
+Assume a uniformly simple root in $q$, and compare table $1$ with tables $2$ approaching it in prefixes. Let $n_\ell$ be the first changed index on each changed ray, $m=\min n_\ell$, $M=\max R_\ell(z_0)^{n_\ell}\ge e^{-Cm}$, and let $f,g$ be the table-$2$ minus table-$1$ row differences evaluated on graph $1$. Assume $|f(z_0)|\ge cMm^{-D}$ (which follows from Lemma~\ref{sw:vis} at visible points when differences sum sign changes times $e_n$ and table $1$ has physical signs, as changes share one weak sign and maximizing depth is $O(m)$).
+
+Assume finitely many groups with nonzero analytic bases $\mu_d$ ($|\mu_d|<1$), integers $N_d\ge cm$, and $M_d=|\mu_d(z_0)|^{N_d}\le M$ such that, up to $O_L(Me^{-c'm})$ in every fixed jet,
+\[
+ f=\sum_d\mu_d^{N_d}U_d,\qquad g=\sum_d\mu_d^{N_d}(N_d\xi_d+\mathcal D_d)U_d,
+\]
+where $\xi_d(z_0)\ne 0$, $\mathcal D_d$ are fixed finite-order analytic linear differential operators, and $\|j^L U_d\|\le C_L N_d^p$ for a common $p$. Require the covectors $d\log\mu_d/(-\log|\mu_d|)$ at $z_0$ to be nonzero and distinct, and the pre-substitution row differences on graph $1$ to be $O_L(Mm^{C_L})$ in all fixed partial derivatives. Then table $1$ is isolated.
+\end{theorem}
+\begin{proof}
+Set $b=B_{1,q}/F_{1,q}$ on graph $1$. Factoring row $2$ at $Q_2$ writes $f,g$ as $Q_1-Q_2$ times divided differences; since the first divided difference is a uniform unit, $Q_1-Q_2=O_L(Mm^{C_L})$ in fixed jets, so both divided differences match row-$1$ slopes to that order and $G=g-bf=O_L(M^2m^{C'_L})$.
+
+Suppose a sequence of comparisons exists; pass to subsequences with limits for $N_d/m$ and $-\log M/m$. Groups with strictly faster limiting decay are exponentially negligible in fixed jets. Remaining groups have $N_d\asymp m$ and distinct nonzero limits for $a_d=(N_d/m)\partial_v\log\mu_d(z_0)$ along a generic real direction $v$.
+
+For any group with $M_d\ge Mm^{-D-p-2}$, set $Y_d=(N_d\xi_d+\mathcal D_d-b)U_d$. We show every fixed jet of $Y_d$ is $o(m^{-K})$ for all $K$. Apply $\prod_{i\ne d}(\partial_v/m-a_i)^H$ (over remaining groups) to $G$. Dividing by $\mu_d^{N_d}$, each interfering group $i\ne d$ contributes $O_L(m^{2p+L+D+3-\lceil H/2\rceil})$ through jet order $L$: applying its own factor last (after conjugating out $\mu_i^{N_i}$), its undifferentiated multiplier vanishes at $z_0$, so $\ge\lceil H/2\rceil$ differentiations are needed for the value (costing $\le m^{\lfloor H/2\rfloor}$ before dividing by $m^H$), while each jet derivative costs at most one power of $m$.
+
+On group $d$, conjugation replaces $\partial_v/m$ by $\partial_v/m+(N_d/m)\partial_v\log\mu_d$, yielding a uniformly invertible multiplier plus $\sum_{a\ge 1}m^{-a}D_a$ ($\operatorname{ord}D_a\le a$, bounded fixed jets). Left-inverting through order $J-1$ in $1/m$ leaves a residual $O(m^{p+1-J})$ on $Y_d$. Choosing $J$ first and then $H$ suppresses interference through order $L+J$, proving rapid decay of $j^L Y_d$. Dividing $(N_d\xi_d+\mathcal D_d-b)U_d=Y_d$ by $N_d\xi_d$ and iterating gains one power of $1/m$ per step on $U_d$'s polynomial jet bounds, forcing $U_d(z_0)=o(m^{-D})$. Sub-cutoff groups contribute $O(Mm^{-D-2})$ and faster groups are exponentially negligible, contradicting $|f(z_0)|\ge cMm^{-D}$.
+\end{proof}
+
+\begin{corollary}[A sufficient amplitude test]\label{sw:amp}
+The grouped expansion of Theorem~\ref{sw:mode} holds for finite sums of sign changes multiplying pairs in group $d$ of the form
+\[
+ (c,\,b_0+nk\xi_d c)\,n^p(\zeta\mu_d^k)^n,\qquad k\in\mathbb N_{>0},\quad |\zeta|=1,
+\]
+with constant $\zeta$ and $|\mu_d|^k=R_\ell$ on the corresponding ray, provided there exist a vector field $V$ with $V\log\mu_d=\xi_d$ and an analytic operator $T$ differentiating only along level sets of $\mu_d$ such that $Tc=b_0-Vc$ for every amplitude pair in group $d$.
+\end{corollary}
+\begin{proof}
+Set $N_d=\min k n_\ell$ over participating series. Factoring out $\mu_d^{N_d}$, summing against remaining powers of modulus $<1$ absorbs all fixed powers of $kn-N_d$ from differentiation and leaves polynomial jet bounds. Applying $V+T$ before removing $\mu_d^{N_d}$ gives $\mathcal D_d=V+T$ since tangency makes $T$ commute with all powers of $\mu_d$. A full-column-rank minor of tangential derivatives of the amplitudes solves for the coefficients of $T$ by matrix inversion.
+\end{proof}
+
+\begin{lemma}[Comparing root displacements]\label{sw:move}
+On rescaled balls $z=z_i+y/m_i$ ($m_i\to\infty$), suppose two common root graphs satisfy
+\[
+ f/M_i\longrightarrow P(y),\qquad g/(m_iM_i)\longrightarrow\Re\sum_j c_j e^{L_j y}
+\]
+uniformly, with $M_i$ exponentially small and $P$ nonpolynomial. Assume uniform analytic bounds, a common root order $d$ in $F$ with order-$d$ derivatives bounded away from $0$ between roots, and order-$(d-1)$ derivative difference $O(M_im_i^C)$ there. Then $d=1$, and for distinct covectors $L_j$ with positive imaginary part along a common direction, all $c_j=0$.
+\end{lemma}
+\begin{proof}
+By the mean value theorem on the $(d-1)$st derivative, root separation is $O(M_im_i^C)$. If $d>1$, Taylor expansion forces $f=o(M_i)$, impossible. Hence $d=1$, separation is $O(M_i)$ directly from $f$, and $g=O(M_i)$ from the common zeros. Including conjugates and restricting to a generic line, distinct exponentials are linearly independent via Vandermonde inversion of derivatives at $0$, forcing all $c_j=0$.
+
+There is also a finite-dimensional obstruction: analytic functions $H_i$ with uniformly bounded derivatives vanishing on graph $1$ and having normal slopes bounded away from $0$ there cannot have restrictions to graph $2$ lying in spans of a bounded number of uniformly smooth basis functions with a uniformly invertible minor of derivatives through fixed order $L$ at $z_i$. Along a subsequence, $H_i|_{Q_2}/M_i$ tends to a nonzero multiple of $P$ via divided differences. Yet any combination with coefficient vector $a$ has rescaled degree-$L$ Taylor polynomial of sup norm $\ge cm_i^{-L}\|a\|$ (by the minor and norm equivalence) and remainder $O(m_i^{-L-1}\|a\|)$, forcing $\|a\|=O(M_im_i^L)$ and a polynomial limit, contradiction.
+\end{proof}

@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[margin=26mm,footskip=14mm]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={Zhaolin Wang},pdftitle={Occupancy and competition in matching and bridge models}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{calculation}[theorem]{Calculation}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\arsinh}{arsinh}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=9000
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil\small\thepage\hfil}
+\def\ps@firstnote{\def\@oddhead{\small Zhaolin Wang\hfil Occupancy and competition}}
+\makeatother
+\begin{document}

@@ -1,0 +1,460 @@
+\section{Optimal partner patterns on a cycle}
+
+Maximize mean partner variation on even cycles under identical count laws. Just below the alternating threshold, every sufficiently large spacing is optimal on an interval.
+
+\subsection{Removing the finite constraints}
+
+Fix $1\le B<\infty$ and $0<q<1$. On a simple even cycle, assign each matching probability proportional to the product of its edge weights. From a constant baseline $W>0$, two treatments apply the same two multipliers in $(1,1/q]$ with identical multiplicities and all weights at most $B$. Require identical matching-size polynomials, inequivalence under rotations and reflections, strict increases of mean size and nonempty probability, and strictly opposite changes at a preassigned edge. Let $D$ be the vertex-averaged total variation (TV) between the two treated laws of left partner, right partner, and vacancy; for a three-state law, TV equals the largest absolute component change since changes sum to zero.
+
+On the line, consider aligned pairs of binary sequences at scale $0\le b\le B$ with weights $a=bq,b$. A ray beginning with weight $w$ has odds $x=w/(1+x')$ in terms of the remaining ray, because occupying its first edge forbids the next. Conditioning at the central site gives the law $(x,y,1)/(1+x+y)$ for left and right rays $x,y$. Write $F$ for local TV and $M(b,q)$ for its maximum expectation over jointly shift-invariant pair laws at scale $b$.
+
+\begin{theorem}[Finite supremum and effective approximation]\label{cy:bulk}
+Put $M_*=\max_{0\le b\le B}M(b,q)$. Every admissible finite pair satisfies
+\[
+ D\le\eta M_*<M_*,\qquad
+ \eta=\sqrt{1-4\prod_i w_i/Z^2},
+\]
+using either treatment and its partition function $Z$. Both $D$ and $D/\eta$ have supremum $M_*$. For integers $r,m\ge1$, $K\ge2r$, the path bound $H$ below satisfies
+\[
+ 0\le H-M_*\le
+ 4\log(1+B)\left(\frac B{1+B}\right)^r
+ +\frac{4(1+B)B}{m}+\frac{2r-1}{K}.
+\]
+\end{theorem}
+\begin{proof}
+We establish the upper variational comparison and path bound $H$ here; strictness ($\eta M_*<M_*$) and admissible finite realization are proved separately in Proposition~\ref{cy:real} after the threshold analysis.
+
+\emph{Transfer reduction.} With $T(w)=\left(\begin{smallmatrix}1&w\\1&0\end{smallmatrix}\right)$, $\operatorname{tr}\prod_i T(zw_i)$ enumerates circular nonadjacent ones, weighted by $zw_i$ per one. At $z=1$ the positive product has distinct positive eigenvalues $\Lambda_\pm=Z(1\pm\eta)/2$. Their logarithmic $w_i$-derivatives sum to $1$, while $\widehat p_i=w_i\partial_{w_i}\log\Lambda_+=\lim_{k\to\infty}\frac1k w_i\partial_{w_i}\log(\Lambda_+^k+\Lambda_-^k)$ is the periodic-limit marginal; hence $p_i=(1-\eta)/2+\eta\widehat p_i$. Identical counts and multiplicities give the same $\eta$ in both treatments, scaling TV by $\eta$.
+
+\emph{Log-odds contraction.} In $z=\log(1+x)$, the ray map $R_w(z)=\log(1+we^{-z})$ satisfies
+\[
+ |\partial_z R_w|\le\gamma=\frac B{1+B},\qquad
+ |\partial_w R_w|\le1,\qquad
+ |\Delta z_r|\le\gamma^r\log(1+B)+\frac\delta{1-\gamma}
+\]
+for weight errors at most $\delta$ (likewise with blocked ends). Site partials in $z$ are bounded by $1$, so $F$ is continuous with line weight error at most $4(1+B)\delta$. Compactness yields both maxima, and repeating a sampled $N$-block costs $O_B(\sum_{k\ge0}\gamma^k)=O_B(1)$ at its ends, so periodic means suffice.
+
+\emph{Endpoint randomization (upper bound).} On an even repeat, round each $w_i\in[bq,b]$ independently to $\{bq,b\}$ with unchanged mean, yielding $W'$. Multilinearity gives
+\[
+ E Z(W')=Z(w),\qquad
+ P_w(M)=E\!\left[\frac{Z(W')}{Z(w)}P_{W'}(M)\right].
+\]
+TV convexity for independent mixtures plus uniform $o(1)$ ray contraction to the line (with $W\ge bq$) proves $D\le\eta M_*$ and shows $M(b,q)$ decreases weakly in $q$.
+
+\emph{Path bound $H$.} Partition $[0,B]$ into $m$ equal closed cells $[L,U]$. On the overlap graph of $(2r-1)$-words over the four paired letters, each arc shifts by appending one letter. On its $2r$ letters, read the two central rays inward from $[0,U]$ via
+\[
+ [x_-,x_+]\mapsto\bigl[Lc/(1+x_+),Uc/(1+x_-)\bigr],\qquad c\in\{q,1\},
+\]
+enclosing both rays by monotonicity. Each ray's log-diameter after $r$ steps is at most $\gamma^r\log(1+B)+(1+B)B/m$; four rays yield the first two error terms. Set each arc weight to the maximum component difference across the four-corner ranges, and let $H$ be the maximum mean weight over $K$-step paths and all cells. Stationary averaging gives $M_*\le H$; repeating the $K$ appended letters at $b=U$ alters at most $2r-1$ windows, giving the lower estimate. Maximizing cycle mean instead removes $(2r-1)/K$ by simple-cycle decomposition.
+\end{proof}
+
+\subsection{The critical curve}
+
+For $b>0$ define $l(1+h)=a$, $h(1+l)=b$ with $0<l<h$, and set
+\[
+ \begin{gathered}
+ R=1+l+h,\quad p=lh,\quad u=\frac l{1+l},\quad v=\frac h{1+h},\quad s=u+v,\quad t=uv,\\
+ j_b=\frac{h-l}R=\frac{b(1-q)}{\sqrt{1+2b(1+q)+b^2(1-q)^2}},\\
+ E=\frac{1-s-(8+3s)t-t^2}{(1+s+t)(1-t)}
+   =\frac{R-16p^2-12pR+4p}{R(1+2l)(1+2h)} .
+ \end{gathered}
+\]
+Here $u=qv$ and $b=v/[(1-qv)(1-v)]$ increases from $0$ to $\infty$ on $v\in(0,1)$, giving unique odds. At fixed $b$, $du/(1-u)=-dv/[v(1-v)]$ with $dv/dq<0$, so $s,t$ increase strictly in $q$ (and in $b$ at fixed $q$). At $b=B$, the numerator of $E$ is positive at $q=0$ and negative at $q=1$ (already at $B=1$); write $Q(B)$ for its unique zero. Opposite alternation attains TV $j_b>0$ everywhere using extreme rays $l,h$, and $[l,h]$ is update-invariant.
+
+\begin{lemma}[A local potential and its equality cases]\label{cy:potential}
+At any scale, $M(b,q)\le j_b\max(1,1+E)$. At $B,Q(B)$ the only maximizing invariant law is opposite alternation with uniform phase.
+\end{lemma}
+\begin{proof}
+\emph{Case $p\le1/6$.} With exterior odds $x,y$ excluding an edge of weight $w$, set
+\[
+ P(x,w,y)=\frac{K(w)(y-x)}{R^2((1+x)(1+y)+w)},\qquad
+ K(a)=ah(1+2l),\quad K(b)=-bl(1+2h).
+\]
+At a site with incident weights $w,z$ and exterior odds $x,y$, put $A=w(1+y)$, $C=z(1+x)$, $G=(1+x)(1+y)$, $D'=A+C+G$; the law is $(A,C,G)/D'$ and the right-minus-left potential difference is
+\[
+ L=\frac{K(z)(y(1+x)-w)-K(w)(z-x(1+y))}{R^2D'} .
+\]
+Subtracting $L$ from the signed components (left, $-$left, vacancy, $-$vacancy), the maximizing corners in bits $(x,w,z,y)$ for $0<p\le1/6$ are
+\[
+ \{0100,0101\},\quad\{1010,1011\},\quad\{1001\},\quad\{0110\},
+\]
+with right entries by reflection. Each ratio is a convex combination of corners (multilinear weights times positive corner denominators). Opposite maxima sum to $j_b$ (edges) and $j_b(1+E)$ (vacancies), so $F\le j_b\max(1,1+E)+L^X+L^Y$, whose last two terms telescope in expectation.
+
+\emph{Case $p\ge1/6$.} For adjacent sites sharing $w$ with exterior odds $x,y$, summing the five weights $1,x,y,xy,w$ yields
+\[
+ (P_0,f_1,f_2,P_L,P_R)=
+ \frac{(w,1+y,1+x,x(1+y),y(1+x))}{(1+x)(1+y)+w}.
+\]
+Edge ranges are at most $j_b$. If the first TV uses vacancy, the two-site TV sum is bounded by the largest oscillation of $f_1\pm e$ ($e\in\{P_0,f_2,P_R\}$). Corners suffice; all six oscillations are at most $2j_b$, and averaging concludes.
+
+\emph{Finite integer check (\texttt{corners.py}).} Compare the four proposed maxima against all 16 corners, and subtract every ordered distinct corner difference for the six oscillations from $2j_b$ (336 tests). Clear denominators, divide exactly by $h-l$, let $e=\max\min(i,k)$ (or $0$ if empty), and replace each $l^ih^k$ ($m=\min(i,k)$) by
+\[
+ 6^{e-m} l^{i-m}h^{k-m}(1+z)^a,\qquad
+ (a,z)=\begin{cases}
+ (e-m,\;1/(6p)-1), & \text{first list (times }p^{-e}\text{)},\\
+ (m,\;6p-1), & \text{second list (times }6^e\text{)}.
+ \end{cases}
+\]
+Every collected coefficient is nonnegative, and the zero polynomials are exactly the six listed ties (including self-comparisons), with no small-$p$ cutoff.
+
+\emph{Equality at $(B,Q(B))$.} The second formula for $E$ gives $p<1/8$. Nonpositivity of $F-j_B-L^X-L^Y$ at equality forces complementary incident bits. Equal incident bits in one word define a wall, where equality requires extreme exterior rays in each bath; attaining $l$ or $h$ propagates strictly by alternation. Thus zero loss everywhere allows only opposite alternation or a single aligned complementary wall with alternating tails (both attain zero loss, using outward edges away from the wall). Stationarity assigns mass zero to a lone wall at any fixed site.
+\end{proof}
+
+\begin{theorem}[Value above the threshold and strict improvement below]\label{cy:critical}
+For $q\ge Q(B)$ one has $M_*=j_B$, with strict loss at each $b<B$. For $0<q<Q(B)$ one has $M_*>j_B$.
+\end{theorem}
+\begin{proof}
+Since $j_b$ increases strictly in $b$, for $q\ge Q(B)$ it suffices to bound $j_b(1+E)$ where $E>0$ and $b<B$:
+\[
+ j_b(1+E)=2(1-q)vW_1,\qquad
+ W_1=\frac{1-4t-2st-t^2}{(1+s+t)(1-t)^2}.
+\]
+\emph{Case $q\le1/5$.} Here $s^2\ge36t/5$ and $E\ge0$ imply $t<.045$. With $\mathcal D=u\partial_u+v\partial_v$,
+\[
+ \begin{aligned}
+ \mathcal D(vW_1)&=\frac{v(1-P)}{(1+s+t)^2(1-t)^3},\\
+ P&=t^4+4t^3s+2t^2(s^2-2t)+18t^3+16t^2s\\
+  &\quad+6t(s^2-2t)+20t^2+12ts+10t .
+ \end{aligned}
+\]
+Setting $s=1-8t$ yields $97t^4+242t^3-166t^2+28t$, increasing and $<1$ on $[0,.045]$. Follow the ray radially to the first zero of $E$ (at most $B$).
+
+\emph{Case $q\ge1/5$.} Fix $v$ and decrease $u\to0$; throughout, $t\le1/8$, $E\ge0$, and the numerator of $W_1$ lies in $(0,1]$ with $\partial_u\le-4v$. Hence $\partial_u\log W_1\le-1/(1+u)$ and $W_1\le1/(1+v)$. The ratio to $j_1$ is $2vW_1\sqrt{4+q^2}<1$ for $v\le.28$; for $v>.28$ it decreases in $q$ since $q/(4+q^2)\le1/5<v/(1+u)$, reducing to $q=1/5$ at ceiling $1$ (where $E(1,1/5)<0$).
+
+\emph{Below threshold.} For $0<q<Q(B)$, Lemma~\ref{cy:gaps} gives positive excess $j_B E$ for widely separated walls.
+\end{proof}
+
+\begin{proposition}[Strict realization by cyclic words]\label{cy:real}
+Every periodic input needed to approximate $M_*$ has admissible finite approximants. This completes Theorem~\ref{cy:bulk}.
+\end{proposition}
+\begin{proof}
+We now construct admissible finite cycles approaching $M_*$ from below, independent of Theorem~\ref{cy:bulk}'s upper randomization. Below threshold, $p<1/8$ at $B$ implies $Bq=p+p/(B-p)<2$; pick an $n$-periodic pair $(A_1,A_2)$ at $b>0$ and set $W=bq$. At or above threshold, take opposite alternation at $B$. Use high weight $b$ and low weight $a'=We^\delta$ ($0<\delta<-\log q$). For $k\ge2$ and $J=nk+10$, define
+\[
+ U=0^J1110(01)^k1(1A_1^k1)^k011,\qquad
+ V=0^J1110(10)^k1(1A_2^k1)^k011,
+\]
+and encode $001011$ and its complement via $0\mapsto UV$, $1\mapsto VU$ (even length $12|U|$, matching multiplicities).
+
+\emph{Count-law equality and inequivalence.} The cell matrices for $UV$ and $VU$ have equal trace and determinant in fugacity. Simultaneous interchange preserves the trace of every word in them: rotate an adjacent repeat to the front and apply Cayley--Hamilton inductively (repeat-free cyclic words alternate or have length $\le1$). Thus matching-size laws agree. The unique longest zero runs $0^J$, preceded by $11$ and followed by $111$, fix block origins and exclude reflection. Adjacent equal blocks occur only across cell boundaries, forcing cell rotation, and no rotation of $001011$ equals its complement.
+
+\emph{Strict edge and nonempty signs.} Every nonempty product increases. At zero-based edge $J+4+2\lfloor k/2\rfloor$, the limiting pad marginals are
+\[
+ \begin{gathered}
+ \tfrac12\bigl(1-(1+\Delta)/R'\bigr),\qquad \tfrac12\bigl(1+(\Delta-1)/R'\bigr),\\
+ \Delta=b-a',\qquad R'=\sqrt{1+2(a'+b)+\Delta^2}.
+ \end{gathered}
+\]
+At $a'=W$ they straddle $p_0=(1-f_0)/2$, $f_0=1/\sqrt{1+4W}$, since $R'>1/f_0$ and $(1+\Delta)^2/f_0^2-(R')^2=4W(2\Delta+\Delta^2)>0$; small $\delta>0$ preserves strictness. Alternating payloads have limiting vacancy $1/R'<f_0$, giving strict mean-size gain.
+
+\emph{Mean-size gain for general payloads ($W<2$).} Here $p_0<1/3$. Set $\rho=(1-f_0)/(1+f_0)$ and $\lambda=(1+1/f_0)/2$. The path recurrence $Z_s=Z_{s-1}+WZ_{s-2}$ ($Z_0=Z_1=1$) has roots $\lambda,-\rho\lambda$, so for $s\ge1$,
+\[
+ \begin{aligned}
+ Z_s&=f_0\lambda^{s+1}\bigl(1-(-\rho)^{s+1}\bigr),\\
+ W\partial_W\log Z_s-(s-1)p_0
+ &=2p_0^2-\frac{(s+1)f_0(-\rho)^{s+1}}{1-(-\rho)^{s+1}}\ge0,
+ \end{aligned}
+\]
+using $W\partial_W\log\lambda=p_0$, $W\partial_W\log\rho=f_0$, negative sign for even $s$, and for odd $s$ equality at $s=1$ plus decrease of $x/(\rho^{-x}-1)$ ($x>0$, strict convexity of $\rho^{-x}$). Expanding $w_i=W+(w_i-W)$ on the $N$-cycle, conditioning on $t>0$ increment edges leaves at most $t$ paths on $N-2t$ vertices, so the matching size $K$ satisfies
+\[
+ E[K\mid\text{increments}]\ge t+(N-3t)p_0=Np_0+t(1-3p_0)
+\]
+(likewise at $t=0$ by even-cycle correction). Deleting endpoints bounds relative mass without edge $i$ by $(1+B)^2$, and conditional on occupation its increment has probability $(w_i-W)/w_i$; hence
+\[
+ \frac{Et}{N}\ge\min_i\frac{w_i-W}{(1+B)^2+w_i}
+ \ge\frac{W(e^\delta-1)}{(1+B)^2+B}>0.
+\]
+Fixing $\delta$ first, untreated density tends to $p_0$, giving strict gain.
+
+\emph{Limit.} Aligned payloads fill a fraction tending to $1$ even after removing any fixed neighborhood of breaks. Choose $\delta>0$ small for accuracy and strict pad signs, then $k$ large. Contraction yields both suprema in Theorem~\ref{cy:bulk}, while $\eta<1$ precludes finite attainment.
+\end{proof}
+
+\subsection{Long alternating intervals}
+
+Take $b=B$ unless varied explicitly, and set $j=j_B$, $\alpha=\sqrt t$, $\lambda=-\frac14\log t$, $A=jE$. Within a complementary pair, wall spacing $d$ counts edges. Uniform spacing $d$ has score $C_d$ and primitive bit period $d$ (odd $d$) or $2d$ (even $d$), since the initial bit flips only across even gaps and every period preserves walls.
+
+\begin{lemma}[Rigidity near the threshold]\label{cy:rigid}
+For each fixed $d_0$, sufficiently close to $Q=Q(B)$ from below, every maximizing invariant law uses $b=B$ and is supported on complementary pairs with no two walls within $d_0$.
+\end{lemma}
+\begin{proof}
+Compactness and strict radial loss at $Q$ (Theorem~\ref{cy:critical}) force maximizing scales to tend uniformly to $B$.
+
+\emph{Edit resistance.} Every support point resists any finite edit (total $\Delta F\le0$). Indeed, $\Delta F$ is continuous by summable tails; if positive, it is uniformly positive on a positive-probability cylinder. Repeating a long sampled block shifts total score by $O(1)$, whereas greedy disjoint cylinder occurrences grow linearly (losing at most twice the cylinder length). Centering a period on each edit makes all other copies' effect exponentially small, contradicting optimality.
+
+\emph{Forbidden patterns.} Center any persistent forbidden pattern and pass to a configuration limit at $(B,Q)$; edit optimality persists. Subtract $j$ and the telescoping potential differences of Lemma~\ref{cy:potential} (unchanging total edit gains). The resulting loss is nonnegative and summable, since replacing any long interval by opposite alternation costs $O(1)$ at the ends. Every translated limit at $\pm\infty$ has zero loss everywhere, hence arbitrarily long opposite-alternating buffers by Lemma~\ref{cy:potential}. Splicing between far buffers on both sides using opposite alternation and at most one central wall sends interior loss and exterior change to $0$ by geometric summation, forbidding positive loss at any site.
+
+\emph{Scale saturation.} Two rays sharing $k$ steps have log-scale derivatives differing by $O((k+1)\gamma^{k-1})$ (differentiating the contraction with bounded second derivatives). Deep inside complementary alternating runs, active edge slopes lie within this summable error of $\partial_b j_b>0$ and vacancy cannot maximize; near walls, slopes are bounded. Integrating Lipschitz scores and averaging incurs cost $O(\text{wall density})$, arbitrarily small here, so $b<B$ is strictly suboptimal.
+\end{proof}
+
+\begin{lemma}[Gap and midpoint expansion]\label{cy:gaps}
+Put $D_k=k/(1+2k)$ for $k=h,l$ and define
+\[
+ \begin{aligned}
+ L_{2i}&=j(D_l+D_h)t^i,& L_{2i+1}&=j(vD_l+uD_h)t^i,\\
+ F_{2i+1}&=2L_i,& F_{2i+2}&=L_i+L_{i+1}.
+ \end{aligned}
+\]
+Then $U_d=d(C_d-j)=A-F_d+O(d\alpha^d)$. In particular $A>0$ gives strict improvement. All estimates below are uniform on a small compact neighborhood of $Q$ at fixed $B$ and also valid locally at any fixed $0<q<1$.
+\end{lemma}
+\begin{proof}
+For $k\in\{h,l\}$ with opposite odds $k'$ and $\sigma_h=1$, $\sigma_l=-1$, set
+\[
+ c_k=\frac k{1+k'},\quad w_k=\frac{h-l}{1+2k},\quad
+ P=\frac{(h,l)}R,\quad M=\begin{pmatrix}0&c_l\\c_h&0\end{pmatrix},\quad M^2=tI.
+\]
+Represent exterior odds $x$ by $\sigma_k(x-k')/(x+1+k)$. Alternating updates apply $M$ (including coordinate swap), and an isolated wall supplies column $w$; hence $PM^iw=L_i$ and $j-2\sum_{i\ge0}L_i=A$.
+
+In a length-$d$ gap with end seeds $x,y$, set $X=M^ix$, $Y=M^{d-1-i}y$ ($0\le i<d$). Inverting the coordinates gives
+\[
+ p_{i,k}=P_k\frac{(1-\sigma_kX_k)(1-\sigma_kY_k)}{1+J_{i,k}},
+ \qquad J_{i,k}=c_kX_kY_k.
+\]
+The entries of $J$ swap at each step, with symmetric sum $S_d(x,y)=\sum_k c_k x_k(M^{d-1}y)_k$. Define
+\[
+ K=\operatorname{diag}\!\left(\frac{R^2}{(1+2k)^2}\right),\qquad
+ j_d=\bigl(c_k(M^{d-1}w)_k\bigr)_k\ \text{(row)},\qquad Y_d=Kj_d^{\mathsf T}.
+\]
+Across a wall after length $e$, the next seed is $\Psi(M^{e-1}x_{\mathrm{prev}})$; at $0$ the equal-bit step gives odds $k$ with derivative $-\sigma_kRc_k$ and coordinate derivative $\sigma_kR/(1+2k)^2$, so $\Psi(0)=w$ and $\Psi'(0)=-K\operatorname{diag}(c_k)$. Bounded seeds on $[l,h]$ and $O(\alpha^e)$ contraction give uniform fixed seeds $x^*(d)=w-Y_d+O(\alpha^{2d})$.
+
+Expanding $(1+J_{i,k})^{-1}$ once for $z_i=p_{i,h}-p_{i,l}$ gives ($a_k=P_k(1/c_k-1)$, $a_h-a_l=-2j$)
+\[
+ z_i=j-P(X+Y)+a_hJ_{i,h}-a_lJ_{i,l}
+ +O\!\left(\alpha^d(\alpha^i+\alpha^{d-1-i}+\alpha^d)\right),
+\]
+with the same bound for first seed derivatives (by $\|M^i\|=O(\alpha^i)$); $z_i>0$ for large gaps since $j>L_0$. Summing (allowing one unpaired term) gives
+\[
+ \sum_{i=0}^{d-1} z_i=dj-H(x+y)-djS_d(x,y)+O(\alpha^d),
+ \qquad H=P(I-M)^{-1}.
+\]
+TV adds incident magnitudes at walls and takes their maximum between walls, so the gap contribution is $z_0+z_{d-1}+\sum_{i=1}^{d-1}\max(z_i,z_{i-1})$. For equal gaps or lengths in $\{n,n+1,n+2\}$, seeds are $w+O(\alpha^d)$, so $z_i-z_{i-1}=r_i-r_{d-i}+O(\alpha^d)$ with $r_i=L_{i-1}-L_i$. Since $r_{i+2}=tr_i$ and $L_1/L_0=t(2+s)/(s+2t)$, the differences $r_1,r_2$ are proportional to $(1-t)(s-2t)$ and $t(1-t)(2-s)$, keeping $r_{i+1}/r_i$ strictly inside $(0,1)$; thus every noncentral slope has magnitude $\gtrsim\alpha^{d/2}$.
+
+Consequently the gap sum adds one central maximum to $\sum z_i$, with smooth part $j-g_d(x+y)+O(\alpha^d)$ where
+\[
+ g_{2i+1}=PM^i,\qquad g_{2i+2}=PM^i(I+M)/2,
+\]
+and for even $d$ adds $\frac12|-b_d(x-y)+O(\alpha^d)\|x-y\||$, $b_{2i+2}=PM^i(I-M)$ (remainder vanishes at $x=y$ by reflection; smooth errors hold for first seed derivatives). Substituting $x=y=x^*(d)$ yields
+\[
+ C_d=j+\frac{A-F_d}{d}-jS_d(w,w)+O(\alpha^d/d).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Loss at a change of spacing]\label{cy:interface}
+For odd $n=2m+1$ sufficiently large, take any cyclic gap list in $\{n,n+1,n+2\}$ of total length $N$, doubling if necessary to close the bit phase. With $I_0$ unequal adjacent pairs its line mean $\widehat D$ satisfies
+\[
+ N\widehat D\le\sum_i d_i C_{d_i}-c_B n t^n I_0
+\]
+for some $c_B>0$.
+\end{lemma}
+\begin{proof}
+Put $a=\alpha^n$, $\Delta_{i,\pm}=Y_{d_{i\pm1}}-Y_{d_i}$, and $\xi_i=x_i-x^*(d_i)$. Each gap contracts by at most $Ca$, and only length changes shift $x^*(d)$ (by $O(a)$). Absorption gives
+\[
+ (1-Ca)\sum_i\|\xi_i\|\le CaI_0\implies \sum_i\|\xi_i\|=O(aI_0),
+\]
+with $\|\xi_i\|=O(a)$ in maximum norm. Subtracting the preceding fixed seed and using $x^*(d)=w-Y_d+O(a^2)$ at changes (and symmetrically backwards for $y_i$) yields the change-of-seed recursion
+\[
+ \begin{aligned}
+ x_i-x^*(d_i)&=-\Delta_{i,-}+\varepsilon_i^-,&
+ y_i-x^*(d_i)&=-\Delta_{i,+}+\varepsilon_i^+,\\
+ \sum_i(\|\varepsilon_i^-\|+\|\varepsilon_i^+\|)
+ &=O(a^2 I_0).
+ \end{aligned}
+\]
+
+Subtracting the pure totals from Lemma~\ref{cy:gaps} (smooth derivative bounds, vanishing even central difference at equal seeds, and $S_d$-derivatives equal to $j_d+O(a^2)$, giving $O(na^3I_0)$ error) yields
+\[
+ \begin{aligned}
+ N\widehat D-\sum_i d_i C_{d_i}
+ &=\sum_i(H+g_{d_i}+d_i j j_{d_i})(\Delta_{i,-}+\Delta_{i,+})\\
+ &\quad+\tfrac12\sum_{d_i\ \text{even}}
+ |b_{d_i}(\Delta_{i,-}-\Delta_{i,+})|+O(a^2 I_0).
+ \end{aligned}
+\]
+Group by adjacent pairs. The $H$ terms telescope. For unequal odd lengths, $(g_{n+2}-g_n)(Y_n-Y_{n+2})<0$ since $g_{n+2}=g_nM$, $Y_{n+2}=tY_n$, and $P(I-M)=(c_h,c_l)/R>0$. For odd $o$ and even $e$ with $Z=Y_o-Y_e$ and $D_c=\operatorname{diag}(c_k)$,
+\[
+ \begin{array}{c|cc}
+ &g_e-g_o&Z\\\hline
+ e=o+1&-b_e/2&t^{(o-1)/2}KD_c(I-M)w\\
+ e=o-1& b_e/2&-t^{(o-3)/2}KD_c M(I-M)w .
+ \end{array}
+\]
+Since $(I-M)w>0$ and $b_e=PM^{e/2-1}(I-M)>0$ entrywise, splitting the absolute value by the triangle inequality bounds each mixed pair's midpoint contribution by $(g_e-g_o)Z+|b_e Z|/2=0$.
+
+For every unequal pair $(d,e)$, $Y_d=Kj_d^{\mathsf T}$ leaves the quadratic pair loss
+\[
+ \begin{aligned}
+ j(dj_d-ej_e)(Y_e-Y_d)
+ &=-nj(j_d-j_e)K(j_d-j_e)^{\mathsf T}+O(a^2)\\
+ &\le -c_B n a^2=-c_B n t^n,
+ \end{aligned}
+\]
+since $\|j_d-j_e\|\asymp a$ uniformly near $Q$ (from the table and $Y_{n+2}=tY_n$), $j>0$, and $K$ is positive definite. Doubling for phase closure doubles both totals and $I_0$; no lower bound on change density is needed.
+\end{proof}
+
+\begin{theorem}[Successive spacings and widths]\label{cy:width}
+For each fixed $B$ the maximizing spacings visit every successive integer on some left neighborhood of $Q$. At a switch the maximizing invariant laws are precisely mixtures of the neighboring orbit laws, including exchanges. Elsewhere only one spacing is allowed. As $q\uparrow Q$,
+\[
+ M_*-j=\frac{\lambda A}{\log(1/A)+\log\log(1/A)+O_B(1)} .
+\]
+For odd $n=2m+1$, write $T=t(B,Q)$, $\kappa=-A'(Q)>0$ and
+\[
+ \Gamma=\left.j\left[\frac{1+t}{2}(c_hw_h^2+c_lw_l^2)-2tw_hw_l\right]\right|_{q=Q}.
+\]
+The width in $q$ of the spacing $n+1$ interval is asymptotic to $2(n+1)^2\Gamma T^m/\kappa$.
+\end{theorem}
+\begin{proof}
+Set $T_m=2L_m+(2m+1)r_{m+1}\downarrow0$ and pick $m$ with $T_m\le A\le T_{m-1}$. Since slopes $F_d-F_{d+1}$ equal each $r_k$ twice in succession, $h=(A-F_n)/n\in[r_{m+1},r_m]$ supports $F_d$ from below:
+\[
+ G_d=F_d-F_n+(d-n)h\ge0,\qquad h\asymp L_m,\quad A\asymp n L_m.
+\]
+Near $Q$, $T_m'=O(m^2e^{-cm})$ and $A'(Q)<0$ give unique roots $q_m^0$ of $A=T_m$, with $Q-q_m^0\sim T_m(Q)/\kappa$, consecutive separation $\asymp nL_m(Q)$, and $L_m(q)/L_m(Q)\to1$ (logarithmic derivative $O(m)$).
+
+\emph{Discarded-gap margins.} Outside every window $|q-q_m^0|\le K_1 n^2T^m$ retain only odd $n$; inside one window retain $\{n,n+1,n+2\}$ (using $h=r_{m+1}$ at $q$ in $G_d$). Let $C_*$ be the best retained branch. For any fixed large $K_2$, choosing $d_0,K_1$ then $n$ large ensures that every discarded $d\ge d_0$ satisfies
+\[
+ d(C_*-j)-U_d>K_2(\alpha^d+\alpha^n).
+\]
+Indeed, $G_d$ is bounded below by: $cL_m$ at bounded distance outside the triple inside a window; $|d-n|\cdot cK_1nT^m$ outside windows; $F_d/2$ for large $k=n-d$ ($F_d\gtrsim L_m e^{\lambda k}$ dominates $F_n+kh=O((1+k)L_m)$); and $c kL_m$ for large $k=d-n$. Uniform-branch errors $O(d\alpha^d+d\alpha^n)$ plus window errors $O((n^2+dn)T^m)$ (from $A-T_m$) are absorbed by these margins, using $\alpha^n\asymp T^m\asymp L_m^2$, $d\alpha^d/F_d\to0$ on the shorter side, and $(n^2+dn)T^m/(kL_m)=O(n^2L_m)$ on the longer side.
+
+\emph{Replacement and transfer.} Replace discarded gaps by one retained length, centering totals at $C_*$. Unchanged blocks shift by $O(\sum_{\text{disc}}(\alpha^d+\alpha^n))$ (align by exchange; boundary rays match for the lesser adjacent length, then $M^2=tI$ and summable propagation). Discarded gaps differ from their uniform scores by $O(\alpha^d+\alpha^{d_-}+\alpha^{d_+})$, inserted gaps cost $O(\alpha^n)$, and each neighbor is charged at most twice. The margins absorb all replacements; Lemma~\ref{cy:interface} controls the retained list and penalizes every original unequal retained adjacency (outside windows the retained list is uniform).
+
+Transfer to invariant laws via Lemma~\ref{cy:rigid}: close long sampled blocks by an alternating pad of length $d_0+1$ or $d_0+2$ (doubling if needed; $O(1)$ boundary cost). Taking expectations preserves positive loss for any discarded gap, losing gap, or unequal retained adjacency of positive probability. Stationarity excludes first/last walls and wall-free components ($j<C_*$), establishing orbit classification once pure winners are ordered. The envelope satisfies $M_*=j+(A-F_n)/n+O(L_m^2)$ (also inside windows, where retained leading scores differ by $O(T^m)$ since reciprocal lengths differ by $O(n^{-2})$); $A\asymp ne^{-\lambda n}$ and $F_n/A=O(1/n)$ yield the two-logarithm formula.
+
+\emph{Crossings and widths.} On $\{n,n+1,n+2\}$, $S_d(w,w)/t^m$ equals $U,2tw_hw_l,tU$ ($U=c_hw_h^2+c_lw_l^2$), cancelling leading terms in the length-weighted chord:
+\[
+ C_{n+1}-\frac{nC_n+(n+2)C_{n+2}}{2(n+1)}\sim\Gamma T^m,
+\]
+with bracket $\ge\sqrt t(1-\sqrt t)^2w_hw_l>0$ by AM--GM. Differentiating the uniform seed equation gives $(x^*(d)-w)'=O(d\alpha^d)$ (bounded contraction inverse, $(M^k)'=O((k+1)\alpha^k)$), whence $C_d'=j'+A'/d+O(d^2\beta^d)$ ($\sup\sqrt\alpha<\beta<1$; even central maximum tied identically). Thus $(C_d-C_e)'\sim-\kappa(e-d)/(de)$ for $d<e$. Increasing $K_1$ gives unique crossings in the window; at the odd crossing, $C_{n+1}$ exceeds $C_n=C_{n+2}$ by $\sim\Gamma T^m$, placing the left and right switches at distances $\sim n(n+1)\Gamma T^m/\kappa$ and $(n+1)(n+2)\Gamma T^m/\kappa$, summing to $2(n+1)^2\Gamma T^m/\kappa$. Wall density jumps $1/d\to1/(d+1)$, attaining intermediate values only via mixtures at ties; no continuous selection exists near $Q$.
+\end{proof}
+
+\subsection{The intermediate bound on two sites}
+
+\begin{proposition}[Sharp adjacent threshold]\label{cy:adjacent}
+On every admissible finite cycle the sum of any two adjacent TVs is at most $2\eta j_B$ precisely in the parameter region
+\[
+ s+(5+s)t\ge1\quad\text{at } b=B .
+\]
+Below it, even the bound $2j_B$ fails on some admissible cycles.
+\end{proposition}
+\begin{proof}
+\emph{Sufficiency.} In Lemma~\ref{cy:potential}'s adjacent comparison (bits $x,y,w$), the low-product test in \texttt{corners.py} applied to the six oscillations bounds 325 ordered differences by $2j_b$, ten by $C$, and one equals $F_0$:
+\[
+ \begin{aligned}
+ C&=(f_1+P_R)_{010}-(f_1+P_R)_{101}=\frac{(v-u)(3+s)}{1+s+t},\\
+ F_0&=(f_1+f_2)_{000}-(f_1+f_2)_{111}
+ =\frac{2(h-l)(R+1)}{(hR+2h+1)(lR+2l+1)} .
+ \end{aligned}
+\]
+Now $C\le2j_b\iff s+(5+s)t\ge1\iff 8p^2+7pR-2p-R\ge0$ (implying $p>1/7$), with $\mathcal D C=(v-u)(3+2s+s^2-3t)/(1+s+t)^2>0$. Also $F_0\le2j_b\iff p(R+2)^2\ge1$, and $\operatorname{sign}(\mathcal D F_0)=\operatorname{sign}(1-p(R+2))$, so $F_0$ increases until satisfied by the ceiling. Separate linear fractionality in $w$ extends the finite corrected comparison to intermediate levels.
+
+\emph{Necessity.} In Proposition~\ref{cy:real} with alternating payloads at $B$, lengthen the guard after $0^J$ to $1110(10)^k(01)^k$ in $U$ and $1110(01)^k(10)^k$ in $V$ (preserving the longest-run test; shift the target index by $+2k$ into the second pad). Choosing the second zero of the central $00$ in $U$ as shared edge puts low left exterior, high right exterior, and all three bits reversed in $V$. The two-site sum is at least the signed difference defining $C$ as $k\to\infty$ then $\delta\downarrow0$, maintaining strict ceiling violation together with all finite admissibility conditions.
+\end{proof}
+
+\subsection{Early spacings and finite certificates}
+
+Write $p_i$ for right-edge marginal and $f_i$ for vacancy. Stationarity equates mean TV to mean $|\Delta p_i|+\frac12|\Delta f_i|$ (used below only after summation). Decimal interval endpoints denote rationals.
+
+\begin{calculation}[Scalar comparisons at unit ceiling]\label{cy:scalar}
+One has $.19558470003<Q(1)<.19558470004$. At $b=1$ each difference $C_d-C_e$ below has a unique zero for $0\le q\le.195585$, positive to the left and negative to the right. In each row the zero lies strictly between $x$ and $x+10^{-10}$:
+\[
+ \begin{array}{c|ccccc}
+ (d,e)&(3,5)&(5,7)&(7,8)&(8,9)&(7,9)\\
+ x&.0975465259&.1436260994&.1825865422&.1826126048&.1825979461
+ \end{array}
+\]
+No pure spacing $1,2,4,6$ at any scale can maximize below $Q(1)$.
+\end{calculation}
+\begin{proof}
+At $b=1$, $h(h+q)=1$ gives $h=2/(\sqrt{q^2+4}+q)$; \texttt{scalar.py} encloses the numerator of $E$. For periodic words, read whole periods from both directions with at least 75 ray updates from $[0,1]$, propagating derivatives via $x_{\mathrm{new}}'=(w'-x_{\mathrm{new}}x')/(1+x)$ with invariant initial bounds $[-2,2]$ ($\partial_q$) and $[0,1]$ ($\partial_b$) for $q<1/5$, $b\le1$ (hull at unsigned zeros; exact center vacancy tie for even gaps). Each bracket has strictly negative difference derivative; outside, 512 cells/side use midpoint value plus slope enclosure, bisecting inconclusive boxes (extending $10^{-13}$ into brackets).
+
+At $b=1$, the same test gives $C_3>\max(C_1,C_2)$, $\max(C_3,C_5)>C_4$, and $\max(C_5,C_7)>C_6$. On $b\in[.333,1]$, bisecting $20\times64$ $(q,b)$-cells along the longest side certifies either score $<.4$ or $\partial_b>0$ for each discarded spacing. For $b\le1/3$, $\mathrm{TV}\le\max(b/(1+b),2b/(1+2b))\le.4<j_1$ (by squaring at $.195585$). All endpoints use binary64 arithmetic rounded outward by one adjacent representable value (including square root), with shared split endpoints.
+\end{proof}
+
+\begin{theorem}[Three closed rectangles]\label{cy:rectangles}
+For $1\le B\le1+\epsilon$, $|q-q_0|\le\epsilon$ in the rows below, $M_*=C_n(B,q)$, attained in the bulk only at $B$ on that complementary orbit up to shifts, exchange and mixtures.
+\[
+ \begin{array}{c|ccccc}
+ n&q_0&\epsilon&d&r& C_n(1,q_0)\\ \hline
+ 3&.04&.00005&.529&6&[.516192194,.516192199]\\
+ 5&.12&.00001&.5025&7&[.447913656,.447913661]\\
+ 7&.16&.0000001&.50065&8&[.421723116,.421723122]
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Use the one-word upper score $S=|p-c|+|f-d|/2$, whose sum over both words bounds the objective for any $c,d$. On the two reference motifs (first starting high) with right marginals $p,y$ and vacancies $f,g$, set $\sigma_i=(-1)^i$, $\tau_i=\operatorname{sign}(f_i-d)$, and
+\[
+ c=\tfrac12\sum_{i=0}^{n-1}\bigl[\sigma_i(p_i+y_i)+\tau_i(f_i+g_i-2d)/2\bigr].
+\]
+\texttt{rectangles.py} checks strict opposite separation by $c,d$; since $\sum\sigma_i=1$, both mean scores equal $C_n/2$. Enumerating nonadjacent circular masks ($Z$ total, $A_i$ marked, $H=-\prod w_i$) gives
+\[
+ p_i=\tfrac12\Bigl(1+(2A_i-Z)/\sqrt{Z^2-4H}\Bigr),
+\]
+and multiplying each mask term by its size differentiates in log scale, certifying $\partial_b C_n>0$ on $1-14\epsilon\le b\le1+\epsilon$.
+
+On $2r$-bit vertices with shift transitions, center weights by $C_n/2$. Nonreference windows use corner upper bounds on $S$ (separately linear fractional) plus $10^{-9}$. Distinct reference windows (each with a unique reference successor) use upward-rounded centered scores normalized by subtracting their cycle sum at the first vertex; entering a reference run charges the maximum surplus plus $7$ times the maximum reference ray-enclosure width (full turns cancel; exterior effects cost at most $3/(1-1.01/2.01)<7$ times width by contraction and log-coordinate Lipschitz constant $3/2$). A fixed point of
+\[
+ v_i\leftarrow\max\bigl(v_i,W_i+\max_{i\to j}(a_{ij}+v_j)\bigr)
+\]
+telescopes with $O(1)$ end error on long samples, forcing zero nonreference frequency; triangle-inequality equality forces opposite edge signs, hence complementary bits.
+
+Max side lengths $(8000,4000,100)\cdot10^{-9}$ give $(1222,190,30)$ closed boxes in the strip. Below it, target the lower endpoint of $C_n(1,q_0+\epsilon)$ and descend by $\min(\frac12(1-b),.05)$ to the cutoff, enclosing $[L,U]$ by high $U$ and ratio $\lfloor(q_0-\epsilon)L/U\rfloor$ (arbitrary centers or strict reference test). Rows 1–2 stop at $\lfloor1/3\rfloor$; row 3 stops at $.45$, using $[.049,.45]$ on $[1/3,.45]$ (extreme-ray widths $<.41$). Outward integer arithmetic and integer square roots keep vector products $\le1.01\cdot10^{18}$ and iterations $<15000\cdot10^9$ (within signed 64-bit range).
+\end{proof}
+
+\begin{theorem}[A globally optimal even spacing]\label{cy:eight}
+For $B=1$, $|q-.182598|\le10^{-9}$ the unique maximizing invariant input has $b=1$ and is uniform on the shifts of $1010101001010101$ against its complement (shift by eight). In particular this is the first even spacing in increasing order of spacing that ever wins below threshold. The crossing of seven and nine lies outside this tiny interval.
+\end{theorem}
+\begin{proof}
+This narrow global certificate applies only on $[.182597999,.182598001]$, where the pure $7/9$ crossing upper bracket $.1825979462$ from Calculation~\ref{cy:scalar} lies strictly outside by $.182597999-.1825979462=.0000000528>0$; the winning orbit has spacing $8$ and primitive period $16$.
+
+\texttt{eight.py} uses $S=|p-c|+|f-d|/2$ with $c$ nearest binary64 to $.15217331$ and $d=f_4=f_{12}$ at $b=1$ (equal by reflection; 40 ray steps from the full interval). Edge signs match bits and opposite-phase vacancies strictly straddle $d$ except at the two exact center ties, giving $T=C_8/2>.2039$ with no triangle loss and complementarity at equality.
+
+\emph{Lower scales.} Scales $b\le1/3$ satisfy the $.4$ bound. On $[1/3,1-10^{-5}]$, deficits $1-b$ increase geometrically from $10^{-5}$ to $10^{-4},10^{-3},.6667$ with ratios $(1.3,1.2,1.2)$ and radii $(11,9,7)$, using balanced $7/9$ centers and the strict padded fixed-point test against the lower bound of $T$.
+
+\emph{Near ceiling.} Put $t_0=10^{-5}$, $t=1-b\in[0,t_0]$, $\epsilon=4\cdot10^{-6}$, $\theta=.0012$. Radius-9 upper weights $W\ge S_b-T$ and potential $v$ give nonnegative slacks $s_{ij}=v_i-v_j-W_i+\epsilon$. Retain 26-bit windows whose eight internal 19-bit arcs have slack $\le\theta$, allowing shifts that keep the new arc $\le\theta$. At $b=1$, the radius-13 reference test gives potential $v_0$ and entry charge $a$. Independent scale-derivative propagation (Calculation~\ref{cy:scalar}) gives lower bounds $D_i$ for the a.e.\ derivative of $S_b$ and a potential $v_1$ with $.02-D_i\le v_{1,i}-v_{1,j}$ (binary64 $.02$); thus $v_0+tv_1$ gains at least $.019t$ per site.
+
+On a circular walk with $k>0$ arcs above $\theta$, use the fine bound when the 26-bit window and its next shift stay retained, and the coarse bound otherwise. Each excluded arc causes at most $9$ coarse sites (including its own) and there are at most $k$ fine runs, each costing at most $a+\omega$ where $\omega=\max_{t\in\{0,t_0\}}\operatorname{osc}(v_0+tv_1-v)$ (convexity gives the endpoint test; $v$ evaluated on central 18 letters). The verifier checks $\theta-\omega-a-27\epsilon>10^{-8}$, giving strict net cost per excluded arc; $k=0$ uses the fine bound directly. Long-segment closure forces zero excluded frequency, then zero nonreference frequency and $t=0$.
+
+\emph{Precision.} Vector intervals use outward binary64 neighbors; adjacent strip endpoints are shared and enlarged outward. Lower strips use integer units $10^{-12}$ (padded by $10^{-12}$, sums $<2^{53}$); the upper strip uses integer units $2^{-44}$ (potentials $<200\cdot2^{44}$). Scalar subtractions are padded by $10^{-13}$ (except directly enclosed reference differences, covering two final additions on values $<4$). The final reserve $10^{-8}$ covers $<20$ operations on values $<10^3$.
+\end{proof}
+
+\begin{proposition}[Restricted comparison across the neighboring crossings]\label{cy:restricted}
+For $B=1$, $.18250\le q\le.18265$, every complementary input has mean scale slope at least $.001$ on $[1/4,1]$ in the integrated sense. At $b=1$ and with all gaps in $\{7,8,9\}$,
+\[
+ N\widehat D\le\sum_i d_i C_{d_i}-10^{-12}I_0 .
+\]
+\end{proposition}
+\begin{proof}
+This restricted comparison does not by itself settle the global maximization. In \texttt{interfaces.mjs}, 72 scale cells of width $1/96$ cover $[1/4,1]$; on all $4096$ 12-bit words, the lower derivative bound for twice the site score exceeds $.002$ plus a potential difference between 11-bit prefix and suffix. Edge signs are fixed since $q(1+b)^2<1$ ($b/((1+b)^2+b)>bq/(1+bq)$), and vacancy uses both slopes where needed. Summation and integration prove the first claim ($b\le1/4$ has direct bound $1/3<C_8(1,q)$).
+
+For the second claim, treat all $3^7$ seven-gap windows as arcs on six-gap overlaps, enclosing the central sum minus its uniform reference via 3 gaps/side (6 for lower reference) from $[0,1]$. For $q=(18250+15z)/10^5$ ($0\le z\le1$), propagate quartics with uniform error: $P\approx X/Y$ ($Y\ge1$) takes error
+\[
+ \bigl(\|P_X-P P_Y\|_1+e_X+\|P\|_1 e_Y\bigr)/\inf Y
+\]
+(coefficient sums, residual through degree 8). In the quartic Bernstein basis (nonnegative, summing to $1$), upper $|\cdot|$ takes absolute coefficients plus error, and lower takes signed polynomial minus error or $0$. All-equal windows use $0$, paying tail charges at entry and exit: if $\delta_d$ bounds ray diameter after 3 repeated gaps, each further gap contracts by $\le q^3<1/125$, so one run end costs $\le 3d\delta_d/(1-q^3)<4d\delta_d$ (both baths). Adding both end charges and $10^{-12}$ per change, a telescoping upper potential is verified on every arc for all five Bernstein coefficients, including endpoints.
+\end{proof}
+
+\subsection{Scope of a wider proposed diagram}
+
+\begin{proposition}[Two-resolution certificate criterion]\label{cy:conditional}
+Let $T(q)=\max_{d\in S}C_d(1,q)$ for a finite list $S$. The following tests suffice on each parameter cell to establish the global value $T$ with only its winning orbit laws and their mixtures at scale one.
+\end{proposition}
+\begin{proof}
+Require $T>.4$ and cover $[1/3,1]$ by closed strips. A strict upper potential for joint score minus $T$ settles any strip directly. Otherwise require:
+\begin{enumerate}
+\item Coarse radius-$r$ weights $W_i$ on paired windows with slack $s_i=v_i-v_{i+1}-W_i+\epsilon\ge0$, at least $\theta$ when the appended letter is noncomplementary. For fine radius $R\ge r$,
+\[
+ E_i=\sum_{k=0}^{R-r-1}(W_{i+k}-\epsilon)+v_{i+R-r}
+ \implies W_i=\epsilon+E_i-E_{i+1}-s_{i+R-r}.
+\]
+\item Fine upper potential $u$ on complementary windows for the centered score (strict off reference windows), entry charge $a$ as in Theorem~\ref{cy:eight}, unique reference successors, strict increase of each reference branch to $b=1$, and complete turns normalized to $0$ or a certified negative upper sum.
+\end{enumerate}
+
+\emph{Box interpolation.} Subtract one reference branch as lower bound for $T$, and bound the difference at $(q_c,b_0)$ together with its partial derivatives on the box. In $q$, the upper contribution is affine on each side of $q_c$. For $\partial_b\in[L,U]$ and $b=(1-s)b_-+sb_+$ ($0\le s\le1$), convexity of a maximum of affine functions yields the endpoint chord bound
+\[
+ H(b)=\max\{L(b-b_0),U(b-b_0)\}
+ \le (1-s)H(b_-)+sH(b_+);
+\]
+for $L=-1,U=1$, $H(b)=|b-b_0|$ has an interior kink. Apply product weights from both coordinates simultaneously to all potential inequalities ($\epsilon,\theta,a,u,E$), complete turns, and partial-run charges; the six vertex tests (including at $q_c$) therefore suffice. Pairwise differences give $\operatorname{osc}(\sum_v t_v f_v)\le\sum_v t_v\operatorname{osc}(f_v)$, preserving strict slack below.
+
+\emph{Combined bound.} Use the fine bound at site $i$ when all $2R+1$ letters $i-R,\dots,i+R$ are complementary. Each noncomplementary letter forces at most $2R+1$ coarse sites (including where its shifted slack is charged), and each fine run costs at most $\operatorname{osc}(u-E)+a$. If $\theta>(2R+1)\epsilon+\operatorname{osc}(u-E)+a$, noncomplementary frequency vanishes at equality, and the strict fine bound restricts equality to winning orbit laws by the same stationary argument.
+\end{proof}
+
+The proposed wider application at unit ceiling would give successive spacings $3,5,7$ up to $.1825861$ (switching at the first two scalar roots), $8$ on $[.1825876,.1826115]$, and $9$ on $[.182614,.190885]$. This application is conditional because the broad potential tables are missing. Even with such a cover, the gaps $(.1825861,.1825876)$ and $(.1826115,.182614)$ and the transition above $.190885$ to the asymptotic regime remain unresolved, and pure crossings involving $8$ alone cannot settle global comparisons.

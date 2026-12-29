@@ -1,0 +1,145 @@
+\section{Identical count laws and a sharp edge discrepancy}
+For two treatments with the same matching-size law, maximize the occupancy gap at a labelled edge. The sharp, unattained supremum is
+\[
+ J_B(q)=\frac{B(1-q)}{\sqrt{1+2B(1+q)+B^2(1-q)^2}}.
+\]
+
+\subsection{The experiment}
+On a finite connected simple graph $G=(V,E)$ with $E\neq\emptyset$, a matching $M$ is a set of disjoint edges. Positive weights $w$ define
+\[
+ P_w(z)=\sum_M z^{|M|}\prod_{e\in M}w_e,\quad Z=P_w(1),\quad
+ m=P'_w(1)/Z,\quad p_e=w_e\partial_{w_e}\log Z.
+\]
+Normalizing by $Z$ gives the matching law, with nonempty probability $1-1/Z$. Since $P_w(0)=1$, equal size laws are equivalent to $P_X=P_Y$.
+
+Fix $B\ge1$, $0<q<1$. In baseline $0$ and treatments $X,Y$, every vertex has incident weight sum at most $B$ after omitting any one incident edge. Gains $w_e^X/w_e^0,w_e^Y/w_e^0$ lie in $(1,1/q]$ with equal multisets. Require
+\[
+ P_X=P_Y,\quad m_X=m_Y>m_0,\quad Z_X=Z_Y>Z_0,\quad
+ p_e(X)<p_e(0)<p_e(Y)
+\]
+at a fixed edge $e$, with no graph automorphism transporting $X$ to $Y$.
+
+\begin{lemma}[Trace interchange]\label{eq:trace}
+For $2\times2$ matrices $A,B$ over a commutative ring with $\operatorname{tr}A=\operatorname{tr}B$ and $\det A=\det B$, exchanging $A,B$ in any word preserves its trace. Hence exchanging the entries of every cell $(a,b)$ or $(b,a)$ on a cycle of $m\ge2$ cells preserves $P_w(z)$.
+\end{lemma}
+\begin{proof}
+Lengths $\le1$ are immediate. If a cyclic repeat occurs, rotate it to the front; $A^2=(\operatorname{tr}A)A-(\det A)I$ reduces both words identically to shorter ones. Otherwise the word alternates cyclically and one rotation exchanges $A,B$. With
+\[
+ T(x)=\begin{pmatrix}1&x\\1&0\end{pmatrix},\qquad
+ P_w(z)=\operatorname{tr}\prod_i T(zw_i),
+\]
+rows and columns record occupation of consecutive edges, forbidding adjacent occupied edges while the trace closes the cycle. The cell products $T(za)T(zb)$ and $T(zb)T(za)$ are cyclic shifts, hence share trace and determinant.
+\end{proof}
+
+\begin{example}[A twenty-edge experiment]\label{eq:twenty}
+Index edges $0,\ldots,19$ around $C_{20}$. Take $B=3$, $q=1/3$, $w^0\equiv1$, $e=10$, and map $0\mapsto2$, $1\mapsto3$ in
+\[
+ X=01101001010101101010,\qquad Y=\overline X.
+\]
+Each level occurs ten times, meeting budgets and gains. The four alternating cell runs have lengths $1,2,4,3$, separated by the unique equal-neighbour seams. Any cycle automorphism acts dihedrally and must preserve the ordered seam spacings $(1,2,4,3)$, fixing each seam and hence $C_{20}$; the identity does not send $X$ to $Y$.
+
+For path edges $i,\ldots,j$, splitting on $j$ yields $F_{ij}=F_{i,j-1}+zw_jF_{i,j-2}$ (empty intervals $1$). Splitting on $e$ gives $P_w(z)=F_{e+1,e+19}+zw_eF_{e+2,e+18}$, with common ascending coefficients
+\[
+ (1,50,1063,12520,89189,393670,1059157,1638140,1284046,383460,15552)
+\]
+and marked values (from the second term at $z=1$):
+\[
+\begin{array}{c|rrr}
+ & Z & Zp_e & Zm\\ \hline
+ 0&15127&4181&83620\\
+ X&4876848&1121040&34065792\\
+ Y&4876848&2331504&34065792
+\end{array}
+\]
+Cross multiplication verifies all strict inequalities. Any estimator $T$ based on independent size samples has the same law under $X$ and $Y$, so
+\[
+ \max_{i\in\{X,Y\}}E_i|T-p_i|\ge\tfrac12 E(|T-p_X|+|T-p_Y|)
+ \ge\frac{2331504-1121040}{2\cdot4876848}=\frac{467}{3763},
+\]
+attained by the midpoint; the occupancy gap is $934/3763$.
+\end{example}
+
+\subsection{Two residual ratios}
+\begin{lemma}[Deletion inequalities]\label{eq:delete}
+Write $r(v,H)=Z(H)/Z(H-v)$. At any recursive call whose root has lost an incident edge, set $x=r_X$, $y=r_Y$, and define $v\in(0,1)$ uniquely by
+\[
+ u=qv,\qquad B=\frac{v}{(1-u)(1-v)},\qquad S=\frac{1-u}{1-v},\qquad k=\frac{S}{q}.
+\]
+Then $x<Sy$ and $x-1\le k(y-1)$, and symmetrically with $x,y$ exchanged; the affine bound is strict at nonisolated roots.
+\end{lemma}
+\begin{proof}
+Partitioning by the partner of $i$ and dividing by $Z(H-i)$ gives
+\[
+ r(i,H)=1+\sum_{j\sim i}\frac{w_{ij}}{r(j,H-i)}.
+\]
+Each child $j$ misses edge $ij$. Induct on $|V(H)|$; an isolated root has $x=y=1$. For weights $a_j,b_j$ in $X,Y$, $a_j\le b_j/q$ and $y_j<Sx_j$ yield $x-1<k(y-1)$ at nonisolated roots. Moreover,
+\[
+ x-Sy\le 1-S+\sum_j a_j\left(\frac1{x_j}-\frac{Sq}{1+k(x_j-1)}\right).
+\]
+With $D=1+k(z-1)$,
+\[
+ (S-1)zD+SqBz-BD=\frac{v(v-u)(1-(1-u)z)^2}{u(1-u)(1-v)^2}\ge0,
+\]
+so each bracket is at most $(S-1)/B$. Equality in both steps requires $x_j=1/(1-u)>1$ and $y_j=D$, excluded by strictness at the nonisolated child. Summing with $\sum_j a_j\le B$ gives $x<Sy$; swap $X,Y$ for the reverse.
+\end{proof}
+
+\begin{theorem}[Strict bound on every edge]\label{eq:upper}
+Every edge $ab$ satisfies $|p_{ab}(Y)-p_{ab}(X)|<J_B(q)$.
+\end{theorem}
+\begin{proof}
+A lone edge cannot straddle with $P_X=P_Y$. Otherwise one endpoint has another edge, so $w=w^Y_{ab}\le B$. Splitting on $ab\in M$ gives
+\[
+ p_{ab}=\frac{w_{ab}}{w_{ab}+r(a,G-ab)r(b,G-a)},
+\]
+where $G-ab$ deletes only $ab$. Let $(x_1,y_1),(x_2,y_2)$ be these two calls and set $\tau_i=\max(1,(1-u)y_i)$. Lemma~\ref{eq:delete} gives $s_i\in[0,1]$ with
+\[
+ \frac{y_i}{\tau_i}=\frac{1-s_iu}{1-u},\qquad
+ \frac{x_i}{\tau_i}\le\frac{1-s_iv}{1-v}
+\]
+(affine bound when $\tau_i=1$, ratio bound with $s_i=0$ otherwise; strict for a nonbare arm). Write $s,t$ for $s_1,s_2$ and $\omega=w/(B\tau_1\tau_2)\in(0,1]$. Dividing by $\tau_1\tau_2$ and using $w^X_{ab}\ge qw$ gives
+\[
+\begin{aligned}
+ A&=(1-su)(1-tu),& D&=(1-sv)(1-tv),\\
+ N&=\omega v(1-u),& M&=\omega u(1-v),\\
+ E&=N+(1-v)A,& F&=M+(1-u)D,\\
+ p_{ab}(Y)&=N/E,& p_{ab}(X)&\ge M/F.
+\end{aligned}
+\]
+With $p=uv$, $\delta=(1-u)(1-v)$, $m_*=(1-s)(1-t)$, we have $J_B(q)=(v-u)/(1-p)$ and
+\[
+ J_B(q)-\frac{N}{E}+\frac{M}{F}=\frac{(v-u)\delta}{(1-p)EF}\,Q,\qquad
+ Q=AD-\omega b+\omega^2p,
+\]
+where $b=1+p-(s+t)(u+v)+st(u^2+p+v^2-p^2)$. Substituting $u+v=1+p-\delta$ yields $Q=c_0+c_1\delta+c_2\delta^2$ with
+\[
+\begin{aligned}
+ c_2&=st(1-\omega),\\
+ c_1&=(1-\omega)[s(1-t)(1-tp)+t(1-s)(1-sp)]+\omega stp(s+t),\\
+ c_0&=p(\omega-m_*)^2+m_*(1-p)(1-\omega-stp).
+\end{aligned}
+\]
+Only $c_0$ needs checking, and only when $z=1-\omega<stp$. Setting $g=\sqrt{st}$ gives $m_*\le(1-g)^2$ and $1-m_*\ge g$, hence
+\[
+ p(1-m_*-z)^2\ge pg^2(1-gp)^2\ge pg^2(1-g)^2\ge m_*(1-p)(stp-z),
+\]
+so $c_0\ge0$. A nonbare arm makes $p_{ab}(X)>M/F$; two bare arms have $s=t=1$ and $c_0=p\omega^2>0$. Exchanging $X,Y$ yields the opposite bound.
+\end{proof}
+
+\begin{theorem}[Sharpness at fixed parameters]\label{eq:sharp}
+The set of admissible positive discrepancies is nonempty with unattained supremum $J_B(q)$.
+\end{theorem}
+\begin{proof}
+Set $W=qB$, pick $W<a<b=B$, start at $w^0\equiv W$, and repeat each cell of Example~\ref{eq:twenty} $n$ times with levels $a,b$. Seam rigidity and Lemma~\ref{eq:trace} persist; budgets, gains, and strict growth of $Z$ hold. Edge $10n$ is a first edge deep in the third run.
+
+For a cell product $C$ at $z=1$ set
+\[
+ R=\sqrt{1+2(a+b)+(b-a)^2},\quad \lambda_\pm=\frac{1+a+b\pm R}{2},\quad
+ f=\frac{1}{R},\quad j=\frac{b-a}{R}.
+\]
+Then $\lambda_+^{-l}C^l=H+\rho^l(I-H)$ with $\rho=\lambda_-/\lambda_+<1$ and positive rank-one projector $H=(C-\lambda_-I)/R$ (as $\lambda_-$ lies below both diagonal entries of $C$). Normalized full traces converge to the trace of a product of four positive projectors, hence stay strictly positive. Marking an $a$-edge replaces $C$ by $a\partial_a C$; deep inside a run, its limiting insertion is $H(a\partial_a C)H/\lambda_+=H\,a\partial_a\log\lambda_+$ (differentiate $CH=\lambda_+H$ and multiply by $H$), and analogously for $b$. Thus
+\[
+ p_a\to\frac{1-f-j}{2},\qquad p_b\to\frac{1-f+j}{2},\qquad
+ \frac{m}{20n}\to\frac{1-f}{2}.
+\]
+For fixed $a,b$, each seam contributes $O(\sum_{k\ge0}\rho^k)=O(1)$ to total error, so dividing by $20n$ gives the density limit. Baseline has $a=b=W$, $f_0=(1+4W)^{-1/2}$. At $a=W$, $j=J_B(q)$ and $0<f_0-f<j$ (the second follows by writing $d=b-W>0$ and squaring $R<(1+d)\sqrt{1+4W}$). Given $\varepsilon>0$, first choose $a>W$ close enough to keep strict signs and lose less than $\varepsilon/2$, then choose $n$ large enough for strict mean growth, straddling, and the remaining $\varepsilon/2$. Thus $\lim_{a\downarrow W}\lim_{n\to\infty}$ achieves $J_B(q)$ with strict gains at every finite stage.
+\end{proof}
